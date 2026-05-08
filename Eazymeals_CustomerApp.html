@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>EazyMeals Mobile</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#111;min-height:100vh;display:flex;align-items:center;justify-content:center;font-family:-apple-system,'SF Pro Text',sans-serif;padding:40px 20px}
+.ios-device{width:393px;height:852px;background:#000;border-radius:54px;position:relative;box-shadow:0 0 0 1.5px #555,0 0 0 3px #222,0 50px 120px rgba(0,0,0,.9),inset 0 0 0 1px #666;overflow:hidden;flex-shrink:0}
+.ios-device::before{content:'';position:absolute;left:-3px;top:120px;width:3px;height:36px;background:#2a2a2a;border-radius:2px 0 0 2px;box-shadow:0 52px 0 #2a2a2a,0 100px 0 #2a2a2a}
+.ios-device::after{content:'';position:absolute;right:-3px;top:160px;width:3px;height:80px;background:#2a2a2a;border-radius:0 2px 2px 0}
+.ios-screen{position:absolute;inset:0;border-radius:54px;overflow:hidden;background:#FBF5EB;display:flex;flex-direction:column}
+.dynamic-island{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:20px;z-index:999;pointer-events:none}
+.status-bar{flex-shrink:0;height:59px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 32px 8px;background:rgba(255,255,255,.95);z-index:99}
+.s-time{font-size:15px;font-weight:700;color:#1A1A1A;letter-spacing:-.3px}
+.s-icons{display:flex;align-items:center;gap:6px}
+
+/* APP fills remaining height */
+.app{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
+
+:root{--or:#D4600A;--orl:#FEF0E7;--cr:#FBF5EB;--ink:#1A1A1A;--cl:#7A6A55;--tu:#E8C090;--gn:#2B7A5E;--wh:#fff;--tbh:82px}
+
+/* HEADER */
+.hdr{flex-shrink:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--tu);padding:10px 18px;display:flex;align-items:center;justify-content:space-between}
+.hl{display:flex;align-items:center;gap:8px;flex:1;min-width:0;cursor:pointer}
+.pin{width:34px;height:34px;border-radius:10px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.al{font-size:10px;font-weight:700;color:var(--cl);text-transform:uppercase;letter-spacing:.6px}
+.ar{display:flex;align-items:center;gap:3px;margin-top:1px}
+.at{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:175px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;border:none;cursor:pointer;letter-spacing:-.2px}
+
+/* SCROLL CONTENT */
+.scroll{flex:1;display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.scroll::-webkit-scrollbar{display:none}
+
+/* OFFER */
+.offer{margin:10px 16px 0;background:linear-gradient(135deg,#B84A06,#D97018);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;flex-shrink:0}
+.offer::after{content:'';position:absolute;right:-16px;top:-16px;width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.otag{background:rgba(255,255,255,.22);border-radius:7px;padding:4px 8px;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.ot{font-size:13px;font-weight:700;color:#fff;line-height:1.25}
+.os{font-size:10px;color:rgba(255,255,255,.78);margin-top:1px;font-weight:600}
+
+/* ANIM CARD - fills remaining space */
+.ac{margin:10px 16px 0;background:var(--wh);border-radius:20px;padding:12px 13px 10px;border:1px solid var(--tu);box-shadow:0 2px 12px rgba(212,96,10,.07);flex:1;display:flex;flex-direction:column;min-height:0}
+.albl{font-size:9px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--cl);text-align:center;margin-bottom:4px;flex-shrink:0}
+.pw{display:flex;justify-content:center;flex:1;min-height:0;align-items:center}
+.pw svg{max-height:100%;width:auto}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;flex-shrink:0}
+.mb{background:var(--cr);border-radius:10px;padding:8px 4px;text-align:center;border:1px solid var(--tu)}
+.mv{font-size:15px;font-weight:900;color:var(--ink);line-height:1}
+.mlb{font-size:9px;font-weight:700;color:var(--cl);text-transform:uppercase;letter-spacing:.4px;margin-top:3px}
+.mbar{height:3px;background:#eee;border-radius:2px;margin-top:5px;overflow:hidden}
+.mf{height:100%;border-radius:2px;width:0%;transition:width .5s}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:8px;border-top:1px solid var(--tu);flex-shrink:0}
+.pi{font-size:12px;color:var(--cl);font-weight:700}
+.pt{font-size:22px;font-weight:900;color:var(--or);letter-spacing:-.5px}
+
+/* SOCIAL */
+.sr{margin:8px 16px 10px;display:flex;align-items:center;gap:7px;flex-shrink:0}
+.sd{width:7px;height:7px;border-radius:50%;background:var(--gn);flex-shrink:0;animation:pd 2s infinite}
+@keyframes pd{0%,100%{box-shadow:0 0 0 0 rgba(43,122,94,.4)}50%{box-shadow:0 0 0 4px rgba(43,122,94,0)}}
+.st{font-size:11px;color:var(--cl);font-weight:600}
+.st b{color:var(--ink)}
+
+/* USP CARDS - web style scrolling cards */
+.usp-section{flex-shrink:0;background:var(--ink);padding:11px 0;cursor:pointer;overflow:hidden;position:relative}
+.usp-section::after{content:'';position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(to right,transparent,rgba(26,26,26,.95));pointer-events:none;z-index:2}
+.usp-chevron{position:absolute;right:0;top:0;bottom:0;width:36px;display:flex;align-items:center;justify-content:center;z-index:3;pointer-events:none}
+.usp-track{display:flex;gap:10px;padding:0 16px;animation:uspscroll 18s linear infinite;width:max-content}
+@keyframes uspscroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.usp-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:8px;flex-shrink:0;white-space:nowrap}
+.usp-icon{width:26px;height:26px;border-radius:7px;background:rgba(212,96,10,.3);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.usp-text .ut{font-size:11px;font-weight:700;color:#fff;line-height:1.2}
+.usp-text .us{font-size:9px;color:rgba(255,255,255,.6);margin-top:1px;font-weight:500}
+
+/* TAB BAR */
+.tb{flex-shrink:0;height:var(--tbh);background:var(--wh);border-top:1px solid var(--tu);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:14px;overflow:visible}
+.tbi{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:none;cursor:pointer;font-family:inherit;padding:10px 4px 0;overflow:visible}
+.ti{width:42px;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:transparent;transition:background .15s;overflow:visible}
+.tbi.on .ti{background:var(--orl)}
+.tbi.on .tl{color:var(--or)}
+.tl{font-size:10px;font-weight:700;color:var(--cl)}
+
+/* OVERLAY SCREENS - contained within ios-screen */
+.ov-screen{display:none;position:absolute;inset:0;background:var(--cr);flex-direction:column;overflow:hidden;border-radius:54px}
+.ov-screen.show{display:flex}
+.ov-hdr{flex-shrink:0;background:var(--wh);border-bottom:1px solid var(--tu);padding:14px 18px;display:flex;align-items:center;gap:12px}
+.ov-back{width:32px;height:32px;border-radius:9px;background:var(--cr);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ov-title{font-size:16px;font-weight:800;color:var(--ink)}
+.ov-scroll{flex:1;overflow-y:auto;padding:14px 16px;scrollbar-width:none}
+.ov-scroll::-webkit-scrollbar{display:none}
+.ov-footer{flex-shrink:0;background:var(--wh);border-top:1px solid var(--tu);padding:12px 16px 18px}
+.ov-sec{font-size:10px;font-weight:700;color:var(--cl);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 8px}
+.ov-sec:first-child{margin-top:0}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.mode-card{border:2px solid var(--tu);border-radius:12px;padding:12px;cursor:pointer;text-align:center;background:var(--wh)}
+.mode-card.on{border-color:var(--or);background:var(--orl)}
+.mode-em{font-size:22px;margin-bottom:4px}
+.mode-lbl{font-size:12px;font-weight:700;color:var(--ink)}
+.mode-sub{font-size:10px;color:var(--cl);margin-top:2px}
+.addr-pick{border:1.5px solid var(--tu);border-radius:11px;padding:11px 12px;margin-bottom:7px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;background:var(--wh)}
+.addr-pick.on{border-color:var(--or);background:var(--orl)}
+.addr-radio{width:14px;height:14px;border-radius:50%;border:2px solid var(--tu);flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.addr-pick.on .addr-radio{border-color:var(--or)}
+.addr-radio-dot{width:6px;height:6px;border-radius:50%;background:var(--or);display:none}
+.addr-pick.on .addr-radio-dot{display:block}
+.coup-row{display:flex;gap:8px;margin-bottom:6px}
+.coup-input{flex:1;padding:9px 12px;border:1.5px solid var(--tu);border-radius:9px;font-size:12px;font-family:inherit;color:var(--ink);outline:none;text-transform:uppercase;background:var(--wh)}
+.coup-input.valid{border-color:#2B7A5E}
+.coup-btn{padding:9px 14px;background:var(--or);color:#fff;border:none;border-radius:9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.coup-msg{font-size:11px;margin-bottom:8px;padding:5px 9px;border-radius:7px;font-weight:600}
+.coup-ok{background:#E1F5EE;color:#2B7A5E}
+.coup-err{background:#FEE8E8;color:#E53935}
+.order-summ{background:var(--wh);border:1px solid var(--tu);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.oi{display:flex;justify-content:space-between;font-size:12px;color:var(--cl);margin-bottom:4px}
+.oi.disc{color:#2B7A5E}
+.oi.total-row{font-size:14px;font-weight:800;color:var(--ink);border-top:1px solid var(--tu);padding-top:8px;margin-top:4px}
+.pay-sel{border:1.5px solid var(--tu);border-radius:11px;padding:12px 14px;margin-bottom:7px;cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--wh)}
+.pay-sel.on{border-color:var(--or);background:var(--orl)}
+.pay-em{font-size:18px;flex-shrink:0}
+.pay-lbl{font-size:12px;font-weight:700;color:var(--ink)}
+.pay-sub2{font-size:10px;color:var(--cl);margin-top:1px}
+.upi-btns{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px 36px}
+.upi-opt{font-size:10px;padding:4px 10px;border-radius:20px;border:1.5px solid var(--tu);background:var(--wh);color:var(--cl);cursor:pointer;font-family:inherit;font-weight:600}
+.upi-opt.on{border-color:var(--or);color:var(--or);background:var(--orl)}
+.place-btn{width:100%;padding:14px;background:var(--or);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+.sub-steps{display:flex;margin:12px 16px;border-radius:8px;overflow:hidden;border:1px solid var(--tu)}
+.sub-step-item{flex:1;padding:7px 4px;text-align:center;font-size:9px;font-weight:700;color:var(--cl);background:var(--wh);border-right:1px solid var(--tu)}
+.sub-step-item:last-child{border-right:none}
+.sub-step-item.on{background:var(--orl);color:var(--or)}
+.sub-step-item.done{background:#E1F5EE;color:#2B7A5E}
+.sub-footer{flex-shrink:0;background:var(--wh);border-top:1px solid var(--tu);padding:12px 16px 18px;display:flex;gap:8px}
+.sub-back-btn{flex:1;padding:13px;background:var(--cr);border:1.5px solid var(--tu);border-radius:12px;font-size:13px;font-weight:700;color:var(--cl);cursor:pointer;font-family:inherit}
+.sub-next-btn{flex:2;padding:13px;background:var(--or);color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+.dur-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dur-card{border:2px solid var(--tu);border-radius:11px;padding:12px;cursor:pointer;background:var(--wh);text-align:center;position:relative}
+.dur-card.on{border-color:var(--or);background:var(--orl)}
+.dur-badge{position:absolute;top:-9px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;background:var(--or);color:#fff;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.dur-price{font-size:18px;font-weight:900;color:var(--or);letter-spacing:-.5px}
+.dur-save{font-size:9px;color:#2B7A5E;font-weight:700;margin-top:2px}
+.allergen-btn{font-size:10px;padding:5px 10px;border-radius:20px;border:1.5px solid var(--tu);background:var(--wh);color:var(--cl);cursor:pointer;font-family:inherit;font-weight:600}
+.allergen-btn.on{border-color:var(--or);color:var(--or);background:var(--orl)}
+.day-btn{font-size:10px;padding:5px 9px;border-radius:8px;border:1.5px solid var(--tu);background:var(--wh);color:var(--cl);cursor:pointer;font-family:inherit;font-weight:700}
+.day-btn.on{border-color:var(--or);background:var(--or);color:#fff}
+.pref-in{width:100%;padding:9px 12px;border:1.5px solid var(--tu);border-radius:9px;font-size:13px;font-family:inherit;color:var(--ink);outline:none;background:var(--wh);box-sizing:border-box;margin-bottom:10px}
+.sub-active{background:#E1F5EE;border:1px solid #9FE1CB;border-radius:14px;padding:14px;margin-top:14px}
+.screen{display:none;flex:1;flex-direction:column;overflow:hidden;min-height:0}
+.screen.active{display:flex}
+.scr-scroll{flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:14px 16px}
+.scr-scroll::-webkit-scrollbar{display:none}
+.scr-hdr{flex-shrink:0;padding:14px 16px 10px;background:var(--wh);border-bottom:1px solid var(--tu)}
+.scr-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.4px}
+.scr-sub{font-size:12px;color:var(--cl);margin-top:2px}
+
+/* MEAL BUILDER */
+.nf-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.nfp{font-size:10px;padding:5px 10px;border-radius:20px;border:1.5px solid var(--tu);background:var(--wh);color:var(--cl);cursor:pointer;font-family:inherit;font-weight:700}
+.nfp.on{background:var(--ink);color:var(--wh);border-color:var(--ink)}
+.cat-pills{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:12px;scrollbar-width:none;padding-bottom:2px}
+.cat-pills::-webkit-scrollbar{display:none}
+.catp{font-size:10px;padding:5px 12px;border-radius:20px;border:1.5px solid var(--tu);background:var(--wh);color:var(--cl);cursor:pointer;font-family:inherit;font-weight:700;white-space:nowrap;flex-shrink:0}
+.catp.on{background:var(--or);color:var(--wh);border-color:var(--or)}
+.items-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.icard{background:var(--wh);border:1.5px solid var(--tu);border-radius:11px;padding:9px 6px;text-align:center;cursor:pointer;position:relative}
+.icard.on{border-color:var(--or);background:var(--orl)}
+.icard-name{font-size:10px;font-weight:700;color:var(--ink);margin:4px 0 1px;line-height:1.2}
+.icard-cal{font-size:9px;color:var(--cl)}
+.icard-price{font-size:11px;font-weight:800;color:var(--or);margin-top:2px}
+.qty-row{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:5px}
+.qty-btn{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--or);background:var(--wh);color:var(--or);font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;line-height:1}
+.qty-n{font-size:11px;font-weight:800;color:var(--or);min-width:14px;text-align:center}
+.add-btn{width:auto;padding:3px 10px;border-radius:8px;border:1.5px solid var(--or);background:var(--wh);color:var(--or);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:5px}
+.mb-bottom{flex-shrink:0;background:var(--wh);border-top:1px solid var(--tu);padding:10px 16px 14px}
+.mb-note{font-size:10px;color:var(--cl);text-align:center;margin-bottom:7px}
+.mb-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mb-cnt{font-size:11px;color:var(--cl);font-weight:600}
+.mb-tot{font-size:18px;font-weight:900;color:var(--or);letter-spacing:-.4px}
+.mb-cta{width:100%;padding:13px;background:var(--or);color:var(--wh);border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;opacity:.5}
+.mb-cta.ready{opacity:1}
+.mb-warn{font-size:10px;color:#993C1D;background:#FEF0E7;padding:5px 8px;border-radius:7px;margin-bottom:7px;text-align:center}
+
+/* ORDERS */
+.ocard{background:var(--wh);border:1px solid var(--tu);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.ocard-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.ocard-id{font-size:12px;font-weight:800;color:var(--ink)}
+.status-prep{font-size:10px;font-weight:700;background:#FEF0E7;color:var(--or);padding:3px 8px;border-radius:20px}
+.status-done{font-size:10px;font-weight:700;background:var(--green-light,#E1F5EE);color:var(--gn);padding:3px 8px;border-radius:20px}
+.ocard-date{font-size:10px;color:var(--cl);margin-bottom:5px}
+.ocard-items{font-size:11px;color:var(--cl);line-height:1.5;margin-bottom:8px}
+.ocard-foot{display:flex;justify-content:space-between;align-items:center}
+.ocard-price{font-size:14px;font-weight:800;color:var(--ink)}
+.ocard-price span{font-size:10px;font-weight:500;color:var(--cl)}
+.reorder-btn{font-size:11px;font-weight:700;color:var(--or);background:var(--orl);border:none;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit}
+.stars{display:flex;gap:3px;margin-top:8px;padding-top:8px;border-top:1px solid #F2E8D4}
+.star{font-size:16px;cursor:pointer;color:#E8C090;transition:color .1s}
+.star.on{color:var(--or)}
+
+/* FAVOURITES */
+.fav-empty{text-align:center;padding:40px 20px}
+.fav-empty-icon{font-size:44px;margin-bottom:12px}
+.fav-empty-title{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:6px}
+.fav-empty-sub{font-size:12px;color:var(--cl);line-height:1.6}
+.fav-card{background:var(--wh);border:1px solid var(--tu);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.fav-name{font-size:13px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.fav-items{font-size:11px;color:var(--cl);margin-bottom:8px;line-height:1.5}
+.fav-foot{display:flex;justify-content:space-between;align-items:center}
+.fav-price{font-size:14px;font-weight:800;color:var(--ink)}
+.fav-order{font-size:11px;font-weight:700;color:var(--or);background:var(--orl);border:none;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit}
+
+/* PROFILE MODAL */
+.profile-modal{display:none;position:absolute;inset:0;background:var(--cr);z-index:300;flex-direction:column;border-radius:54px;overflow:hidden}
+.profile-modal.show{display:flex}
+.pm-hdr{flex-shrink:0;background:var(--wh);padding:16px 18px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--tu)}
+.pm-back{width:32px;height:32px;border-radius:9px;background:var(--cr);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pm-title{font-size:16px;font-weight:800;color:var(--ink);flex:1}
+.pm-avatar-big{width:56px;height:56px;border-radius:50%;background:var(--or);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#fff;margin:16px auto 4px}
+.pm-name{font-size:16px;font-weight:800;color:var(--ink);text-align:center}
+.pm-email{font-size:12px;color:var(--cl);text-align:center;margin-bottom:20px}
+.pm-menu{background:var(--wh);border-radius:16px;overflow:hidden;border:1px solid var(--tu);margin:0 16px}
+.pm-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--tu);cursor:pointer}
+.pm-item:last-child{border-bottom:none}
+.pm-item-icon{width:32px;height:32px;border-radius:9px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pm-item-label{font-size:13px;font-weight:700;color:var(--ink);flex:1}
+.pm-item-chev{color:var(--cl)}
+.pm-logout{margin:12px 16px 0;width:calc(100% - 32px);padding:13px;background:#FEF0E7;border:1.5px solid var(--tu);border-radius:12px;font-size:13px;font-weight:700;color:#993C1D;cursor:pointer;font-family:inherit}
+</style>
+
+<style>
+.sbg{display:none;position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-end}
+.sbg.show{display:flex}
+.sh{background:var(--wh);border-radius:22px 22px 0 0;padding:16px 18px 28px;width:100%;animation:sup .28s cubic-bezier(.32,1,.23,1)}
+@keyframes sup{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.shd{width:32px;height:4px;border-radius:2px;background:#E0D4C0;margin:0 auto 14px}
+.sht{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.adc{border:1.5px solid var(--tu);border-radius:12px;padding:11px 12px;margin-bottom:7px;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:border-color .12s}
+.adc.on{border-color:var(--or);background:var(--orl)}
+.adi{width:30px;height:30px;border-radius:8px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.adl{font-size:12px;font-weight:800;color:var(--ink)}
+.ads{font-size:10px;color:var(--cl);margin-top:2px;line-height:1.4}
+.adnew{width:100%;padding:11px;border:1.5px dashed var(--tu);border-radius:11px;background:none;font-size:12px;font-weight:700;color:var(--cl);cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px}
+.bi{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid #F2E8D4}
+.bi:last-child{border-bottom:none}
+.bic{width:36px;height:36px;border-radius:10px;background:var(--orl);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.bt2{font-size:12px;font-weight:700;color:var(--ink)}
+.bs2{font-size:10px;color:var(--cl);margin-top:1px}
+.scta{width:100%;padding:13px;background:var(--or);color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:12px}
+</style>
+</head>
+<body>
+
+<div class="ios-device">
+  <div class="ios-screen">
+    <div class="dynamic-island"></div>
+
+    <!-- STATUS BAR -->
+    <div class="status-bar">
+      <div class="s-time">9:41</div>
+      <div class="s-icons">
+        <svg width="17" height="12" fill="#1A1A1A"><rect x="0" y="8" width="3" height="4" rx=".5"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".5"/><rect x="9" y="3" width="3" height="9" rx=".5"/><rect x="13.5" y="0" width="3" height="12" rx=".5"/></svg>
+        <svg width="16" height="12" fill="none"><path d="M8 9.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z" fill="#1A1A1A"/><path d="M3.5 7C5 5.3 6.4 4.5 8 4.5s3 .8 4.5 2.5" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/><path d="M1 4C3.2 1.7 5.5.5 8 .5s4.8 1.2 7 3.5" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/></svg>
+        <svg width="25" height="12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1A1A1A" stroke-opacity=".35"/><rect x="1.5" y="1.5" width="17" height="9" rx="2.5" fill="#1A1A1A"/><path d="M23 4v4a2 2 0 000-4z" fill="#1A1A1A" fill-opacity=".4"/></svg>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div class="app">
+
+    <!-- ─── HOME SCREEN ─── -->
+    <div class="screen active" id="screen-home" style="flex-direction:column">
+
+      <!-- HEADER -->
+      <div class="hdr">
+        <div class="hl" id="addr-btn">
+          <div class="pin"><svg width="15" height="15" viewBox="0 0 18 18" fill="none"><path d="M9 1.5a6 6 0 00-6 6c0 4.5 6 9 6 9s6-4.5 6-9a6 6 0 00-6-6z" fill="#D4600A"/><circle cx="9" cy="7.5" r="2.2" fill="#fff"/></svg></div>
+          <div><div class="al" id="addr-type">Home</div><div class="ar"><div class="at" id="addr-txt">Madhapur, Hyderabad</div><svg width="11" height="11" viewBox="0 0 12 12" fill="none" style="flex-shrink:0"><path d="M3 4.5l3 3 3-3" stroke="#D4600A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        </div>
+        <button class="av" id="profile-avatar-btn">AK</button>
+      </div>
+
+      <div class="scroll">
+        <div class="offer">
+          <div class="otag">10% OFF</div>
+          <div><div class="ot">Launch offer — use code EAZY10</div><div class="os">10% off every meal · No minimum basket</div></div>
+        </div>
+        <div class="ac">
+          <div class="albl" id="albl">Building your meal...</div>
+          <div class="pw">
+            <svg id="asvg" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" style="height:100%;width:auto;display:block">
+              <circle cx="160" cy="160" r="152" fill="#C49650"/>
+              <circle cx="160" cy="160" r="144" fill="#DDB870"/>
+              <circle cx="160" cy="160" r="136" fill="#EDD490"/>
+              <circle cx="160" cy="160" r="128" fill="#F5E8BC" stroke="#C49650" stroke-width=".8"/>
+              <g id="asg"></g><g id="afg"></g>
+              <circle cx="160" cy="160" r="46" fill="#EDD490" stroke="#C49650" stroke-width="1.2" id="ac1" opacity="0"/>
+              <circle cx="160" cy="160" r="39" fill="#F0DF9C" id="ac2" opacity="0"/>
+              <g id="acg"></g>
+            </svg>
+          </div>
+          <div class="mg">
+            <div class="mb"><div class="mv" id="mcal">0</div><div class="mlb">Kcal</div><div class="mbar"><div class="mf" id="mfcal" style="background:#5B8DD9"></div></div></div>
+            <div class="mb"><div class="mv" id="mpro">0g</div><div class="mlb">Protein</div><div class="mbar"><div class="mf" id="mfpro" style="background:#C2781A"></div></div></div>
+            <div class="mb"><div class="mv" id="mcarb">0g</div><div class="mlb">Carbs</div><div class="mbar"><div class="mf" id="mfcarb" style="background:#E8A020"></div></div></div>
+            <div class="mb"><div class="mv" id="mfib">0g</div><div class="mlb">Fiber</div><div class="mbar"><div class="mf" id="mffib" style="background:#2B7A5E"></div></div></div>
+          </div>
+          <div class="pr"><div class="pi" id="pitems">0 items</div><div class="pt" id="ptotal">₹0</div></div>
+        </div>
+        <div class="sr"><div class="sd"></div><div class="st">Trusted by <b>2,400+ working professionals</b> in Hyderabad</div></div>
+      </div>
+
+      <div class="usp-section" id="usp-section">
+        <div class="usp-chevron">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4l5 5-5 5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="usp-track">
+          <div class="usp-card"><div class="usp-icon">🚀</div><div class="usp-text"><div class="ut">Free delivery</div><div class="us">On every subscription meal</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🤖</div><div class="usp-text"><div class="ut">AI meal expert</div><div class="us">Builds your week for you</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🔔</div><div class="usp-text"><div class="ut">WhatsApp alerts</div><div class="us">Preview &amp; edit before placing</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🥗</div><div class="usp-text"><div class="ut">Nutrition goals</div><div class="us">Calories, protein &amp; allergens</div></div></div>
+          <div class="usp-card"><div class="usp-icon">❌</div><div class="usp-text"><div class="ut">Cancel anytime</div><div class="us">No lock-in, ever</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🚀</div><div class="usp-text"><div class="ut">Free delivery</div><div class="us">On every subscription meal</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🤖</div><div class="usp-text"><div class="ut">AI meal expert</div><div class="us">Builds your week for you</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🔔</div><div class="usp-text"><div class="ut">WhatsApp alerts</div><div class="us">Preview &amp; edit before placing</div></div></div>
+          <div class="usp-card"><div class="usp-icon">🥗</div><div class="usp-text"><div class="ut">Nutrition goals</div><div class="us">Calories, protein &amp; allergens</div></div></div>
+          <div class="usp-card"><div class="usp-icon">❌</div><div class="usp-text"><div class="ut">Cancel anytime</div><div class="us">No lock-in, ever</div></div></div>
+        </div>
+      </div>
+
+      <div class="tb" id="tab-bar">
+        <button class="tbi on" id="t-home"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#D4600A" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20v-7h6v7" stroke="#D4600A" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl" style="color:#D4600A">Home</div></button>
+        <button class="tbi" id="t-build"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#7A6A55" stroke-width="1.7"/><path d="M7 11h8M11 7v8" stroke="#7A6A55" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="tl">Build meal</div></button>
+        <button class="tbi" id="t-favs"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 19s-8-5-8-11a5 5 0 0110 0 5 5 0 0110 0c0 6-10 11-10 11z" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl">Favourites</div></button>
+      </div>
+
+      <!-- SHEETS (inside home screen) -->
+      <div class="sbg" id="addr-sheet">
+        <div class="sh">
+          <div class="shd"></div>
+          <div class="sht">Saved addresses</div>
+          <div class="adc on" data-s="Madhapur, Hyderabad">
+            <div class="adi"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 12V7a1 1 0 01.4-.8l4-3a1 1 0 011.2 0l4 3A1 1 0 0113 7v5" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/><rect x="6" y="9" width="4" height="3" rx=".5" stroke="#D4600A" stroke-width="1.1"/></svg></div>
+            <div><div class="adl">Home</div><div class="ads">Flat 4B, Silicon Valley Apts, Madhapur</div></div>
+          </div>
+          <div class="adc" data-s="HITEC City, Hyderabad">
+            <div class="adi"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="6" width="12" height="8" rx="1.5" stroke="#D4600A" stroke-width="1.2"/><path d="M5.5 6V5a2.5 2.5 0 015 0v1" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            <div><div class="adl">Office</div><div class="ads">Plot 12, Cyber Towers, HITEC City</div></div>
+          </div>
+          <button class="adnew"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg>Add new address</button>
+        </div>
+      </div>
+      <div class="sbg" id="ben-sheet">
+        <div class="sh">
+          <div class="shd"></div>
+          <div class="sht">Why subscribe?</div>
+          <div class="bi"><div class="bic">🚀</div><div><div class="bt2">Free delivery, every meal</div><div class="bs2">No delivery charges on subscribed meals</div></div></div>
+          <div class="bi"><div class="bic">🥗</div><div><div class="bt2">Set your nutrition goals</div><div class="bs2">Calorie limits, protein targets &amp; allergens</div></div></div>
+          <div class="bi"><div class="bic">🤖</div><div><div class="bt2">AI meal expert</div><div class="bs2">Weekly plan built on your preferences</div></div></div>
+          <div class="bi"><div class="bic">🔔</div><div><div class="bt2">WhatsApp previews</div><div class="bs2">See today's meal before it's placed — edit it</div></div></div>
+          <div class="bi"><div class="bic">♻️</div><div><div class="bt2">Auto-repeat favourites</div><div class="bs2">Never think about lunch again</div></div></div>
+          <div class="bi"><div class="bic">❌</div><div><div class="bt2">Cancel anytime</div><div class="bs2">No lock-in, no questions asked</div></div></div>
+          <button class="scta" id="scta">Subscribe — from ₹199/month</button>
+        </div>
+      </div>
+
+    </div><!-- /screen-home -->
+
+    <!-- ─── BUILD MEAL SCREEN ─── -->
+    <div class="screen" id="screen-build" style="flex-direction:column">
+      <div class="scr-hdr" style="padding:12px 16px 10px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px">
+          <div class="scr-title">Build my meal</div>
+          <button id="mb-cancel-btn" style="font-size:11px;font-weight:700;color:#993C1D;background:none;border:none;cursor:pointer;font-family:inherit;padding:4px 8px;border-radius:8px;background:#FEE8E8">✕ Cancel</button>
+        </div>
+        <div class="scr-sub">Pick items · See macros live · Min. ₹100</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button id="mb-repeat-btn" style="flex:1;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--tu);background:var(--wh);cursor:pointer;font-family:inherit;text-align:left">
+            <span style="font-size:15px">🔁</span>
+            <div><div style="font-size:11px;font-weight:700;color:var(--ink)">Repeat last meal</div><div style="font-size:9px;color:var(--cl)">Dal · Roti ×2 · Palak · Raita</div></div>
+          </button>
+          <button id="mb-suggest-btn" style="flex:1;display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:10px;border:1.5px solid var(--tu);background:var(--wh);cursor:pointer;font-family:inherit;text-align:left">
+            <span style="font-size:15px">🤖</span>
+            <div><div style="font-size:11px;font-weight:700;color:var(--ink)">Suggest for me</div><div style="font-size:9px;color:var(--cl)">3 AI recommendations</div></div>
+          </button>
+        </div>
+      </div>
+      <div style="flex:1;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding:10px 16px 0">
+        <div class="nf-pills">
+          <button class="nfp on" data-nf="">All</button>
+          <button class="nfp" data-nf="protein">💪 High protein</button>
+          <button class="nfp" data-nf="fiber">🌿 High fiber</button>
+          <button class="nfp" data-nf="lowcarb">🥗 Low carb</button>
+        </div>
+        <div class="cat-pills">
+          <button class="catp on" data-cat="all">All</button>
+          <button class="catp" data-cat="staple">Staples</button>
+          <button class="catp" data-cat="dal">Dal</button>
+          <button class="catp" data-cat="sabzi">Sabzi</button>
+          <button class="catp" data-cat="sides">Sides</button>
+          <button class="catp" data-cat="sweet">Sweet</button>
+        </div>
+        <div class="items-grid" id="items-grid"></div>
+      </div>
+      <div class="mb-bottom">
+        <div id="mb-selected-items" style="display:none;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--tu)"></div>
+        <div style="display:flex;gap:7px;margin-bottom:8px" id="mb-fav-actions">
+          <button id="mb-save-fav" style="flex:1;align-items:center;justify-content:center;gap:5px;padding:8px;border-radius:9px;border:1.5px solid var(--tu);background:var(--wh);font-size:11px;font-weight:700;color:var(--cl);cursor:pointer;font-family:inherit;display:none">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 12s-5.5-3.2-5.5-7A3.5 3.5 0 017 2a3.5 3.5 0 015.5 3c0 3.8-5.5 7-5.5 7z" stroke="#7A6A55" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            Save meal
+          </button>
+          <button id="mb-load-fav" style="flex:1;align-items:center;justify-content:center;gap:5px;padding:8px;border-radius:9px;border:1.5px solid var(--or);background:var(--orl);font-size:11px;font-weight:700;color:var(--or);cursor:pointer;font-family:inherit;display:none">
+            <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 12s-5.5-3.2-5.5-7A3.5 3.5 0 017 2a3.5 3.5 0 015.5 3c0 3.8-5.5 7-5.5 7z" fill="#D4600A" stroke="#D4600A" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            Load favourite
+          </button>
+        </div>
+        <div class="mb-note">Min. order ₹100 · Free delivery on subscription</div>
+        <div id="mb-warn-m" class="mb-warn" style="display:none">Add ₹<span id="mb-gap">100</span> more to order</div>
+        <div class="mb-row">
+          <div class="mb-cnt" id="mb-cnt-m">0 items</div>
+          <div class="mb-tot" id="mb-tot-m">₹0</div>
+        </div>
+        <button class="mb-cta" id="mb-cta-m">Add items to your plate</button>
+      </div>
+      <div class="tb">
+        <button class="tbi" id="t-home-2"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20v-7h6v7" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl">Home</div></button>
+        <button class="tbi on" id="t-build-2"><div class="ti" style="background:#FEF0E7"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#D4600A" stroke-width="1.7"/><path d="M7 11h8M11 7v8" stroke="#D4600A" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="tl" style="color:#D4600A">Build meal</div></button>
+        <button class="tbi" id="t-favs-2"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 19s-8-5-8-11a5 5 0 0110 0 5 5 0 0110 0c0 6-10 11-10 11z" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl">Favourites</div></button>
+      </div>
+    </div>
+
+    <!-- ─── ORDERS SCREEN ─── -->
+    <div class="screen" id="screen-orders" style="flex-direction:column">
+      <div class="scr-hdr">
+        <div class="scr-title">My Orders</div>
+      </div>
+      <div class="scr-scroll">
+        <div id="active-orders-section" style="display:none">
+          <div style="font-size:11px;font-weight:700;color:var(--cl);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Active</div>
+          <div id="active-orders-list"></div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:var(--cl);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px" id="past-orders-label">Past orders</div>
+        <div class="ocard">
+          <div class="ocard-top"><span class="ocard-id">#EM2041</span><span class="status-done">✓ Delivered</span></div>
+          <div class="ocard-date">Yesterday, 1:00 PM</div>
+          <div class="ocard-items">Rajma · Rice · Palak · Raita · Papad</div>
+          <div class="ocard-foot"><div class="ocard-price">₹138 <span>total paid</span></div><button class="reorder-btn">Reorder</button></div>
+          <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span></div>
+        </div>
+        <div class="ocard">
+          <div class="ocard-top"><span class="ocard-id">#EM2035</span><span class="status-done">✓ Delivered</span></div>
+          <div class="ocard-date">12 Jul, 12:45 PM</div>
+          <div class="ocard-items">Dal tadka · Rice · Aloo gobi · Papad</div>
+          <div class="ocard-foot"><div class="ocard-price">₹117 <span>total paid</span></div><button class="reorder-btn">Reorder</button></div>
+          <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span></div>
+        </div>
+        <div class="ocard">
+          <div class="ocard-top"><span class="ocard-id">#EM2028</span><span class="status-done">✓ Delivered</span></div>
+          <div class="ocard-date">10 Jul, 1:15 PM</div>
+          <div class="ocard-items">Palak · Dal tadka · Rice · Kheer</div>
+          <div class="ocard-foot"><div class="ocard-price">₹158 <span>total paid</span></div><button class="reorder-btn">Reorder</button></div>
+          <div class="stars"><span class="star on">★</span><span class="star on">★</span><span class="star on">★</span><span class="star">★</span><span class="star">★</span></div>
+        </div>
+      </div>
+      <div class="tb">
+        <button class="tbi" id="t-home-3"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20v-7h6v7" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl">Home</div></button>
+        <button class="tbi" id="t-build-3"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#7A6A55" stroke-width="1.7"/><path d="M7 11h8M11 7v8" stroke="#7A6A55" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="tl">Build meal</div></button>
+        <button class="tbi on" id="t-favs-3"><div class="ti" style="background:#FEF0E7"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 19s-8-5-8-11a5 5 0 0110 0 5 5 0 0110 0c0 6-10 11-10 11z" stroke="#D4600A" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl" style="color:#D4600A">Favourites</div></button>
+      </div>
+    </div>
+
+    <!-- ─── FAVOURITES SCREEN ─── -->
+    <div class="screen" id="screen-favs" style="flex-direction:column">
+      <div class="ov-hdr">
+        <button class="ov-back" id="favs-back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="ov-title">Favourites</div>
+      </div>
+      <div class="scr-scroll">
+        <div class="fav-card">
+          <div class="fav-name">Hyderabadi Power Bowl</div>
+          <div class="fav-items">Rajma · Rice · Palak · Raita · Papad</div>
+          <div class="fav-foot"><div class="fav-price">₹100 · 370 kcal</div><button class="fav-order">Order this</button></div>
+        </div>
+        <div class="fav-card">
+          <div class="fav-name">Light &amp; Lean Thali</div>
+          <div class="fav-items">Salad · Raita · Roti ×2 · Dal · Aloo · Papad · Rice</div>
+          <div class="fav-foot"><div class="fav-price">₹102 · 460 kcal</div><button class="fav-order">Order this</button></div>
+        </div>
+        <div class="fav-card">
+          <div class="fav-name">Comfort Classic</div>
+          <div class="fav-items">Dal tadka · Rice · Aloo gobi · Papad · Palak</div>
+          <div class="fav-foot"><div class="fav-price">₹115 · 365 kcal</div><button class="fav-order">Order this</button></div>
+        </div>
+      </div>
+      <div class="tb">
+        <button class="tbi" id="t-home-4"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 20v-7h6v7" stroke="#7A6A55" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl">Home</div></button>
+        <button class="tbi" id="t-build-4"><div class="ti"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#7A6A55" stroke-width="1.7"/><path d="M7 11h8M11 7v8" stroke="#7A6A55" stroke-width="1.7" stroke-linecap="round"/></svg></div><div class="tl">Build meal</div></button>
+        <button class="tbi on" id="t-favs-4"><div class="ti" style="background:#FEF0E7"><svg width="20" height="20" viewBox="0 0 22 22" fill="none"><path d="M11 19s-8-5-8-11a5 5 0 0110 0 5 5 0 0110 0c0 6-10 11-10 11z" stroke="#D4600A" stroke-width="1.7" stroke-linejoin="round"/></svg></div><div class="tl" style="color:#D4600A">Favourites</div></button>
+      </div>
+    </div>
+
+    <!-- ─── PROFILE MODAL ─── -->
+    <div class="profile-modal" id="profile-modal">
+      <div class="status-bar" style="background:#fff">
+        <div class="s-time">9:41</div>
+        <div class="s-icons">
+          <svg width="17" height="12" fill="#1A1A1A"><rect x="0" y="8" width="3" height="4" rx=".5"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".5"/><rect x="9" y="3" width="3" height="9" rx=".5"/><rect x="13.5" y="0" width="3" height="12" rx=".5"/></svg>
+          <svg width="16" height="12" fill="none"><path d="M8 9.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z" fill="#1A1A1A"/><path d="M3.5 7C5 5.3 6.4 4.5 8 4.5s3 .8 4.5 2.5" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/><path d="M1 4C3.2 1.7 5.5.5 8 .5s4.8 1.2 7 3.5" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <svg width="25" height="12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1A1A1A" stroke-opacity=".35"/><rect x="1.5" y="1.5" width="17" height="9" rx="2.5" fill="#1A1A1A"/><path d="M23 4v4a2 2 0 000-4z" fill="#1A1A1A" fill-opacity=".4"/></svg>
+        </div>
+      </div>
+      <div class="pm-hdr">
+        <button class="pm-back" id="pm-back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="pm-title">Profile</div>
+      </div>
+      <div style="overflow-y:auto;flex:1;padding-bottom:24px">
+        <div class="pm-avatar-big">AK</div>
+        <div class="pm-name">Amit Kumar</div>
+        <div class="pm-email">amit.kumar@gmail.com · 9876543210</div>
+        <div class="pm-menu">
+          <div class="pm-item"><div class="pm-item-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 12V7a1 1 0 01.4-.8l4-3a1 1 0 011.2 0l4 3A1 1 0 0113 7v5" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/><rect x="6" y="9" width="4" height="3" rx=".5" stroke="#D4600A" stroke-width="1.1"/></svg></div><div class="pm-item-label">Saved Addresses</div><svg class="pm-item-chev" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="pm-item"><div class="pm-item-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#D4600A" stroke-width="1.2"/><path d="M5 6h6M5 9h4" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="pm-item-label">My Orders</div><svg class="pm-item-chev" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="pm-item"><div class="pm-item-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="11" height="8" rx="1.5" stroke="#D4600A" stroke-width="1.2"/><path d="M4 4V3a2 2 0 014 0v1" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/><circle cx="13" cy="11" r="2.5" fill="#D4600A"/><path d="M12 11h2M13 10v2" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></div><div class="pm-item-label">Payments</div><svg class="pm-item-chev" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="pm-item"><div class="pm-item-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#D4600A" stroke-width="1.2"/><path d="M8 5v3.5l2 1.2" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/></svg></div><div class="pm-item-label">My Subscriptions</div><svg class="pm-item-chev" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+          <div class="pm-item"><div class="pm-item-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#D4600A" stroke-width="1.2"/><path d="M8 5.5v3M8 10.5v.3" stroke="#D4600A" stroke-width="1.3" stroke-linecap="round"/></svg></div><div class="pm-item-label">Help &amp; Support</div><svg class="pm-item-chev" width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+        </div>
+        <button class="pm-logout" id="pm-logout">Log out</button>
+      </div>
+    </div>
+
+    <!-- ─── CHECKOUT SCREEN ─── -->
+    <div class="ov-screen" id="checkout-screen" style="z-index:250">
+      <div class="status-bar" style="background:#fff;flex-shrink:0;position:relative;z-index:1"><div class="s-time">9:41</div><div class="s-icons"><svg width="17" height="12" fill="#1A1A1A"><rect x="0" y="8" width="3" height="4" rx=".5"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".5"/><rect x="9" y="3" width="3" height="9" rx=".5"/><rect x="13.5" y="0" width="3" height="12" rx=".5"/></svg><svg width="16" height="12" fill="none"><path d="M8 9.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z" fill="#1A1A1A"/><path d="M3.5 7C5 5.3 6.4 4.5 8 4.5s3 .8 4.5 2.5" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/></svg><svg width="25" height="12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1A1A1A" stroke-opacity=".35"/><rect x="1.5" y="1.5" width="17" height="9" rx="2.5" fill="#1A1A1A"/><path d="M23 4v4a2 2 0 000-4z" fill="#1A1A1A" fill-opacity=".4"/></svg></div></div>
+      <div class="ov-hdr"><button class="ov-back" id="co-back"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ov-title">Checkout</div></div>
+      <div class="ov-scroll" id="co-scroll"></div>
+      <div class="ov-footer"><button class="place-btn" id="place-order-btn">Place order</button></div>
+    </div>
+
+    <!-- ─── SUBSCRIPTION SCREEN ─── -->
+    <div class="ov-screen" id="sub-screen" style="z-index:260">
+      <div class="status-bar" style="background:#fff;flex-shrink:0;position:relative;z-index:1"><div class="s-time">9:41</div><div class="s-icons"><svg width="17" height="12" fill="#1A1A1A"><rect x="0" y="8" width="3" height="4" rx=".5"/><rect x="4.5" y="5.5" width="3" height="6.5" rx=".5"/><rect x="9" y="3" width="3" height="9" rx=".5"/><rect x="13.5" y="0" width="3" height="12" rx=".5"/></svg><svg width="16" height="12" fill="none"><path d="M8 9.5a1.5 1.5 0 110 3 1.5 1.5 0 010-3z" fill="#1A1A1A"/><path d="M3.5 7C5 5.3 6.4 4.5 8 4.5s3 .8 4.5 2.5" stroke="#1A1A1A" stroke-width="1.4" stroke-linecap="round"/></svg><svg width="25" height="12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#1A1A1A" stroke-opacity=".35"/><rect x="1.5" y="1.5" width="17" height="9" rx="2.5" fill="#1A1A1A"/><path d="M23 4v4a2 2 0 000-4z" fill="#1A1A1A" fill-opacity=".4"/></svg></div></div>
+      <div class="ov-hdr"><button class="ov-back" id="sub-back-btn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="#1A1A1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ov-title" id="sub-screen-title">My Subscriptions</div></div>
+      <div class="sub-steps" id="sub-steps-bar" style="display:none"><div class="sub-step-item" id="ss1">Preferences</div><div class="sub-step-item" id="ss2">Schedule</div><div class="sub-step-item" id="ss3">Duration</div></div>
+      <div class="ov-scroll" id="sub-scroll"></div>
+      <div class="sub-footer" id="sub-footer" style="display:none"><button class="sub-back-btn" id="sub-prev-btn">← Back</button><button class="sub-next-btn" id="sub-next-btn">Continue →</button></div>
+    </div>
+
+  </div><!-- /ios-screen -->
+</div><!-- /ios-device -->
+
+<script>
+// ── ANIMATION ─────────────────────────────────────────────
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var SLOTS=(function(){var arr=[],R=95,sa=-Math.PI/2;for(var i=0;i<6;i++){var a=sa+i*(2*Math.PI/6);arr.push({x:Math.round(160+R*Math.cos(a)),y:Math.round(160+R*Math.sin(a)),r:27});}return arr;})();
+  var MMAX={cal:700,pro:35,carb:110,fib:18};
+  var SEQ=[{type:'centre',name:'Steamed rice',price:20,cal:130,pro:2.7,carb:28,fib:0.4},{type:'side',idx:0,name:'Dal tadka',price:25,cal:90,pro:6.0,carb:12,fib:3.0},{type:'side',idx:1,name:'Aloo gobi',price:30,cal:120,pro:3.0,carb:22,fib:3.0},{type:'side',idx:2,name:'Palak sabzi',price:35,cal:70,pro:4.0,carb:8,fib:3.5},{type:'side',idx:3,name:'Pickle',price:5,cal:15,pro:0.3,carb:2,fib:0.5},{type:'side',idx:4,name:'Papad',price:5,cal:45,pro:2.0,carb:7,fib:0.8},{type:'side',idx:5,name:'Kheer',price:30,cal:160,pro:4.0,carb:28,fib:0.3}];
+  var tot={cal:0,pro:0,carb:0,fib:0,price:0,count:0},step=0,timer=null,slotEls=[];
+  function g(id){return document.getElementById(id);}
+  function animNum(id,from,to,pfx,sfx){pfx=pfx||'';sfx=sfx||'';var el=g(id),dur=400,t0=null;function tick(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=pfx+Math.round(from+(to-from)*e)+sfx;if(p<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
+  function popIn(parent,html,cx,cy){var grp=document.createElementNS(NS,'g');grp.innerHTML=html;grp.setAttribute('transform','translate('+cx+','+cy+') scale(0) translate(-'+cx+',-'+cy+')');parent.appendChild(grp);var dur=400,t0=null;function tick(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/dur,1),sc=p<0.65?(p/0.65)*1.15:1.15-((p-0.65)/0.35)*0.15;grp.setAttribute('transform','translate('+cx+','+cy+') scale('+sc+') translate(-'+cx+',-'+cy+')');if(p<1)requestAnimationFrame(tick);}requestAnimationFrame(tick);}
+  function foodSVG(name,x,y,r){var s='',lbl=name==='Palak sabzi'?'Palak':name==='Dal tadka'?'Dal':name==='Aloo gobi'?'Aloo':name;if(name==='Dal tadka'){s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#E8961A" stroke="#B07010" stroke-width="1"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.6)+'" fill="#F0A830"/><circle cx="'+(x-r*.27)+'" cy="'+(y-r*.27)+'" r="'+(r*.12)+'" fill="#7B4A00"/><circle cx="'+x+'" cy="'+(y-r*.4)+'" r="'+(r*.12)+'" fill="#7B4A00"/><circle cx="'+(x+r*.27)+'" cy="'+(y-r*.27)+'" r="'+(r*.12)+'" fill="#7B4A00"/>';}else if(name==='Aloo gobi'){s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FDD835" stroke="#F9A825" stroke-width="1"/><circle cx="'+(x-r*.27)+'" cy="'+(y-r*.2)+'" r="'+(r*.29)+'" fill="#F5F5F5" stroke="#E0E0E0" stroke-width=".7"/><circle cx="'+(x+r*.25)+'" cy="'+(y-r*.16)+'" r="'+(r*.25)+'" fill="#F5F5F5" stroke="#E0E0E0" stroke-width=".7"/><circle cx="'+(x-r*.04)+'" cy="'+(y+r*.26)+'" r="'+(r*.25)+'" fill="#F5F5F5" stroke="#E0E0E0" stroke-width=".7"/>';}else if(name==='Palak sabzi'){s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2E7D32" stroke="#1B5E20" stroke-width="1"/><ellipse cx="'+(x-r*.1)+'" cy="'+y+'" rx="'+(r*.5)+'" ry="'+(r*.3)+'" fill="#43A047"/><circle cx="'+(x+r*.4)+'" cy="'+(y-r*.26)+'" r="'+(r*.15)+'" fill="#C8E6C9"/>';}else if(name==='Pickle'){s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFFDE7" stroke="#F9A825" stroke-width="1"/>';[{dx:-.12,dy:-.30,rot:-18},{dx:.30,dy:-.12,rot:15},{dx:.26,dy:.26,rot:-8},{dx:-.28,dy:.20,rot:22},{dx:-.30,dy:-.04,rot:-30}].forEach(function(sl){var sx=(x+r*sl.dx).toFixed(1),sy=(y+r*sl.dy).toFixed(1);s+='<ellipse cx="'+sx+'" cy="'+sy+'" rx="'+(r*.3)+'" ry="'+(r*.11)+'" fill="#F9C74F" stroke="#E6A800" stroke-width=".7" transform="rotate('+sl.rot+','+sx+','+sy+')"/>';});}else if(name==='Papad'){s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.2" stroke-dasharray="'+(r*.16)+','+(r*.09)+'"/>';for(var a=0;a<8;a++){var ang=a*45*Math.PI/180;s+='<circle cx="'+(x+r*.94*Math.cos(ang)).toFixed(1)+'" cy="'+(y+r*.94*Math.sin(ang)).toFixed(1)+'" r="1.8" fill="#F9A825"/>'; }}else if(name==='Kheer'){s='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1"/><circle cx="'+x+'" cy="'+y+'" r="'+(r*.66)+'" fill="#FFF8F0"/><circle cx="'+(x-r*.28)+'" cy="'+(y-r*.22)+'" r="'+(r*.13)+'" fill="#FF8F00"/><circle cx="'+(x+r*.22)+'" cy="'+(y-r*.06)+'" r="'+(r*.1)+'" fill="#FF8F00"/><circle cx="'+(x-r*.06)+'" cy="'+(y+r*.26)+'" r="'+(r*.12)+'" fill="#FF8F00"/>';}return s+'<text x="'+x+'" y="'+(y+r+13)+'" text-anchor="middle" font-size="8" fill="#8B6530" font-family="sans-serif">'+lbl+'</text>';}
+  function riceSVG(cx,cy,R){var s='',bx=cx,by=cy+R*.3,bw=R*1.7,bh=R*.55,hh=R*1.1;s+='<ellipse cx="'+bx+'" cy="'+(by+bh*.15)+'" rx="'+(bw*.52)+'" ry="'+(bh*.28)+'" fill="#E8C87A" stroke="#C4965A" stroke-width="1"/><path d="M'+(bx-bw*.52)+' '+by+' Q'+bx+' '+(by+bh)+' '+(bx+bw*.52)+' '+by+' Z" fill="#D4A850" stroke="#C4965A" stroke-width=".8"/><ellipse cx="'+bx+'" cy="'+by+'" rx="'+(bw*.52)+'" ry="'+(bh*.22)+'" fill="#EDD890" stroke="#C4965A" stroke-width=".8"/>';[[.18,13,R*.096,R*.042,R*.72],[.02,11,R*.1,R*.044,R*.60],[-.14,9,R*.104,R*.046,R*.48],[-.28,7,R*.108,R*.048,R*.36],[-.40,5,R*.11,R*.05,R*.24],[-.50,3,R*.112,R*.052,R*.14],[-.57,1,R*.114,R*.053,0]].forEach(function(row){var baseY=by+row[0]*hh;for(var gi=0;gi<row[1];gi++){var t2=row[1]===1?.5:gi/(row[1]-1),gx=(bx-row[4])+t2*row[4]*2,angle=(t2-.5)*25+(Math.sin(gi*7.3+row[0]*11)*12),jy=Math.sin(gi*3.7)*R*.02;s+='<ellipse cx="'+gx.toFixed(1)+'" cy="'+(baseY+jy).toFixed(1)+'" rx="'+row[2].toFixed(1)+'" ry="'+row[3].toFixed(1)+'" fill="#FAFAF0" stroke="#D4C090" stroke-width=".35" transform="rotate('+angle.toFixed(1)+','+gx.toFixed(1)+','+(baseY+jy).toFixed(1)+')" />';}});return s+'<text x="'+cx+'" y="'+(by+bh+14)+'" text-anchor="middle" font-size="8" fill="#8B6530" font-family="sans-serif">Rice</text>';}
+  function applyItem(item){var pc=tot.cal,pp=tot.pro,pb=tot.carb,pf=tot.fib,pr=tot.price;tot.cal+=item.cal;tot.pro+=item.pro;tot.carb+=item.carb;tot.fib+=item.fib;tot.price+=item.price;tot.count++;animNum('mcal',pc,tot.cal,'','');animNum('mpro',pp,tot.pro,'','g');animNum('mcarb',pb,tot.carb,'','g');animNum('mfib',pf,tot.fib,'','g');animNum('ptotal',pr,tot.price,'₹','');g('pitems').textContent=tot.count+' item'+(tot.count!==1?'s':'');setTimeout(function(){g('mfcal').style.width=Math.min(100,Math.round(tot.cal/MMAX.cal*100))+'%';g('mfpro').style.width=Math.min(100,Math.round(tot.pro/MMAX.pro*100))+'%';g('mfcarb').style.width=Math.min(100,Math.round(tot.carb/MMAX.carb*100))+'%';g('mffib').style.width=Math.min(100,Math.round(tot.fib/MMAX.fib*100))+'%';},60);}
+  function tick(){if(step>=SEQ.length){g('albl').textContent='7 items · 630 kcal · ₹150';timer=setTimeout(astart,5000);return;}var item=SEQ[step];g('albl').textContent=item.name+'  —  ₹'+item.price;if(item.type==='centre'){g('ac2').setAttribute('opacity','0');g('acg').innerHTML='';popIn(g('acg'),riceSVG(160,160,38),160,160);setTimeout(function(){g('ac1').setAttribute('opacity','1');g('ac2').setAttribute('opacity','1');},40);}else{slotEls[item.idx].setAttribute('fill','#F5E8BC');popIn(g('afg'),foodSVG(item.name,SLOTS[item.idx].x,SLOTS[item.idx].y,SLOTS[item.idx].r-2),SLOTS[item.idx].x,SLOTS[item.idx].y);}applyItem(item);step++;timer=setTimeout(tick,item.type==='centre'?950:850);}
+  function astart(){if(timer)clearTimeout(timer);step=0;tot={cal:0,pro:0,carb:0,fib:0,price:0,count:0};slotEls=[];g('asg').innerHTML='';g('afg').innerHTML='';g('acg').innerHTML='';g('albl').textContent='Building your meal...';g('ptotal').textContent='₹0';g('pitems').textContent='0 items';['mcal','mpro','mcarb','mfib'].forEach(function(id){g(id).textContent=id==='mcal'?'0':'0g';});['mfcal','mfpro','mfcarb','mffib'].forEach(function(id){g(id).style.width='0%';});g('ac1').setAttribute('opacity','0');g('ac2').setAttribute('opacity','0');SLOTS.forEach(function(sl){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',sl.x);c.setAttribute('cy',sl.y);c.setAttribute('r',sl.r);c.setAttribute('fill','#E0C888');c.setAttribute('stroke','#C49650');c.setAttribute('stroke-width','1');g('asg').appendChild(c);slotEls.push(c);});var plus=document.createElementNS(NS,'text');plus.setAttribute('x','160');plus.setAttribute('y','165');plus.setAttribute('text-anchor','middle');plus.setAttribute('font-size','20');plus.setAttribute('fill','#C49650');plus.setAttribute('font-family','sans-serif');plus.textContent='+';g('acg').appendChild(plus);g('ac1').setAttribute('opacity','1');g('ac2').setAttribute('opacity','1');setTimeout(tick,700);}
+  astart();
+})();
+
+// ── MEAL BUILDER ───────────────────────────────────────────
+var MB_ITEMS=[
+  {id:'roti',name:'Roti',cat:'staple',price:6,cal:80,pro:2.5,carb:16,fib:1.5,em:'🫓'},
+  {id:'rice',name:'Rice',cat:'staple',price:20,cal:130,pro:2.7,carb:28,fib:0.4,em:'🍚'},
+  {id:'dal',name:'Dal tadka',cat:'dal',price:25,cal:90,pro:6.0,carb:12,fib:3.0,em:'🍲'},
+  {id:'rajma',name:'Rajma',cat:'dal',price:35,cal:110,pro:8.0,carb:18,fib:5.0,em:'🫘'},
+  {id:'rasam',name:'Rasam',cat:'dal',price:20,cal:30,pro:1.5,carb:5,fib:1.0,em:'🥣'},
+  {id:'palak',name:'Palak sabzi',cat:'sabzi',price:35,cal:70,pro:4.0,carb:8,fib:3.5,em:'🥬'},
+  {id:'aloo',name:'Aloo gobi',cat:'sabzi',price:30,cal:120,pro:3.0,carb:22,fib:3.0,em:'🥔'},
+  {id:'raita',name:'Raita',cat:'sides',price:5,cal:60,pro:4.0,carb:5,fib:0.3,em:'🥛'},
+  {id:'salad',name:'Salad',cat:'sides',price:5,cal:35,pro:1.5,carb:6,fib:2.5,em:'🥗'},
+  {id:'pickle',name:'Pickle',cat:'sides',price:5,cal:15,pro:0.3,carb:2,fib:0.5,em:'🫙'},
+  {id:'papad',name:'Papad',cat:'sides',price:5,cal:45,pro:2.0,carb:7,fib:0.8,em:'🫓'},
+  {id:'kheer',name:'Kheer',cat:'sweet',price:30,cal:160,pro:4.0,carb:28,fib:0.3,em:'🍮'},
+  {id:'halwa',name:'Halwa',cat:'sweet',price:30,cal:180,pro:2.0,carb:32,fib:1.0,em:'🍯'},
+];
+var NF_FILTERS={protein:function(i){return i.pro>=4;},fiber:function(i){return i.fib>=2.5;},lowcarb:function(i){return i.carb<=10;}};
+var mbSel={},mbCat='all',mbNF='',mbSavedMeals=[];
+
+function mbTotal(){var t={price:0,count:0};Object.keys(mbSel).forEach(function(id){var it=MB_ITEMS.find(function(i){return i.id===id;});t.price+=it.price*mbSel[id];t.count+=mbSel[id];});return t;}
+
+function mbRender(){
+  var grid=document.getElementById('items-grid');
+  if(!grid)return;
+  var show=MB_ITEMS.filter(function(it){
+    if(mbCat!=='all'&&it.cat!==mbCat)return false;
+    if(mbNF&&NF_FILTERS[mbNF]&&!NF_FILTERS[mbNF](it))return false;
+    return true;
+  });
+  grid.innerHTML='';
+  show.forEach(function(item){
+    var qty=mbSel[item.id]||0;
+    var div=document.createElement('div');
+    div.className='icard'+(qty?' on':'');
+    div.innerHTML='<div style="font-size:22px">'+item.em+'</div>'+
+      '<div class="icard-name">'+item.name+'</div>'+
+      '<div class="icard-cal">'+item.cal+' kcal</div>'+
+      '<div class="icard-price">₹'+item.price+'</div>';
+    if(qty>0){
+      div.innerHTML+='<div class="qty-row"><button class="qty-btn" data-id="'+item.id+'" data-d="-1">−</button><span class="qty-n">'+qty+'</span><button class="qty-btn" data-id="'+item.id+'" data-d="1">+</button></div>';
+    }else{
+      div.innerHTML+='<div style="text-align:center"><button class="add-btn" data-id="'+item.id+'">+ Add</button></div>';
+    }
+    grid.appendChild(div);
+  });
+  grid.querySelectorAll('.qty-btn,.add-btn').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var id=btn.getAttribute('data-id'),d=parseInt(btn.getAttribute('data-d')||'1');
+      mbSel[id]=(mbSel[id]||0)+d;
+      if(mbSel[id]<=0)delete mbSel[id];
+      mbRender();mbUpdateBottom();
+    });
+  });
+}
+
+function mbUpdateBottom(){
+  var t=mbTotal();
+  var cnt=document.getElementById('mb-cnt-m'),totEl=document.getElementById('mb-tot-m'),cta=document.getElementById('mb-cta-m'),warn=document.getElementById('mb-warn-m'),gap=document.getElementById('mb-gap');
+  var selDiv=document.getElementById('mb-selected-items');
+  if(!cnt)return;
+  cnt.textContent=t.count+' item'+(t.count!==1?'s':'');
+  totEl.textContent='₹'+t.price;
+  if(t.price>0&&t.price<100){warn.style.display='block';if(gap)gap.textContent=100-t.price;}else{warn.style.display='none';}
+  if(t.price>=100){cta.classList.add('ready');cta.textContent='Proceed to checkout →';}
+  else if(t.count>0){cta.classList.remove('ready');cta.textContent='Add ₹'+(100-t.price)+' more';}
+  else{cta.classList.remove('ready');cta.textContent='Add items to your plate';}
+  // selected items list
+  if(selDiv){
+    var keys=Object.keys(mbSel);
+    if(keys.length===0){selDiv.style.display='none';selDiv.innerHTML='';}
+    else{
+      selDiv.style.display='block';
+      var parts=keys.map(function(id){
+        var it=MB_ITEMS.find(function(i){return i.id===id;});
+        var qty=mbSel[id];
+        return it.name+(qty>1?' ('+qty+')':'');
+      });
+      selDiv.innerHTML='<div style="font-size:11px;font-weight:600;color:var(--cl);line-height:1.6">'+parts.join(' · ')+'</div>';
+    }
+  }
+  var savBtn=document.getElementById('mb-save-fav'),loadBtn=document.getElementById('mb-load-fav');
+  if(savBtn){savBtn.style.display=t.count>0?'flex':'none';}
+  if(loadBtn){loadBtn.style.display=mbSavedMeals.length>0?'flex':'none';}
+}
+
+// ── SAVE / LOAD FAVOURITES ──────────────────────────────────
+document.getElementById('mb-save-fav').addEventListener('click',function(){
+  var name=prompt('Name this meal:','My favourite');
+  if(!name)return;
+  var desc=Object.keys(mbSel).map(function(id){
+    var it=MB_ITEMS.find(function(i){return i.id===id;});
+    return it.name+(mbSel[id]>1?' ('+mbSel[id]+')':'');
+  }).join(' · ');
+  mbSavedMeals.push({name:name,items:Object.assign({},mbSel),desc:desc});
+  var btn=this;btn.style.color='#2B7A5E';btn.style.borderColor='#2B7A5E';
+  btn.innerHTML='<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M2 7l4 4 6-6" stroke="#2B7A5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Saved!';
+  setTimeout(function(){
+    btn.style.color='';btn.style.borderColor='';
+    btn.innerHTML='<svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M7 12s-5.5-3.2-5.5-7A3.5 3.5 0 017 2a3.5 3.5 0 015.5 3c0 3.8-5.5 7-5.5 7z" stroke="#7A6A55" stroke-width="1.3" stroke-linejoin="round"/></svg> Save meal';
+  },1500);
+  mbUpdateBottom();
+});
+
+document.getElementById('mb-load-fav').addEventListener('click',function(){
+  if(!mbSavedMeals.length)return;
+  var overlay=document.createElement('div');
+  overlay.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:400;display:flex;align-items:flex-end;border-radius:54px;overflow:hidden';
+  var inner='<div style="background:#fff;border-radius:22px 22px 0 0;padding:16px 18px 28px;width:100%">';
+  inner+='<div style="width:32px;height:4px;border-radius:2px;background:#E0D4C0;margin:0 auto 14px"></div>';
+  inner+='<div style="font-size:15px;font-weight:800;color:#1A1A1A;margin-bottom:12px">Load a saved meal</div>';
+  mbSavedMeals.forEach(function(m,i){
+    inner+='<div class="favpick" data-i="'+i+'" style="border:1.5px solid #E8C090;border-radius:12px;padding:11px 13px;margin-bottom:8px;cursor:pointer"><div style="font-size:13px;font-weight:700;color:#1A1A1A;margin-bottom:3px">'+m.name+'</div><div style="font-size:11px;color:#7A6A55;line-height:1.5">'+m.desc+'</div></div>';
+  });
+  inner+='<button id="fav-close-sheet" style="width:100%;padding:11px;border:1.5px solid #E8C090;border-radius:11px;background:none;font-size:12px;font-weight:700;color:#7A6A55;cursor:pointer;font-family:inherit;margin-top:2px">Cancel</button></div>';
+  overlay.innerHTML=inner;
+  document.querySelector('.ios-screen').appendChild(overlay);
+  overlay.querySelectorAll('.favpick').forEach(function(el){
+    el.addEventListener('click',function(){
+      mbSel=Object.assign({},mbSavedMeals[parseInt(el.getAttribute('data-i'))].items);
+      mbRender();mbUpdateBottom();overlay.remove();
+    });
+  });
+  document.getElementById('fav-close-sheet').addEventListener('click',function(){overlay.remove();});
+  overlay.addEventListener('click',function(e){if(e.target===overlay)overlay.remove();});
+});
+
+document.querySelectorAll('.nfp').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.nfp').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mbNF=b.getAttribute('data-nf');mbRender();});});
+document.querySelectorAll('.catp').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.catp').forEach(function(x){x.classList.remove('on');});b.classList.add('on');mbCat=b.getAttribute('data-cat');mbRender();});});
+mbRender();
+
+// ── SMART STRIPS ────────────────────────────────────────────
+var MB_PREV={dal:1,roti:2,palak:1,raita:1};
+var MB_SUGGESTIONS_M=[
+  {name:'Hyderabadi Power Bowl',items:{rajma:1,rice:1,palak:1,raita:1,papad:1},desc:'Rajma · Rice · Palak · Raita · Papad'},
+  {name:'Light & Lean Thali',items:{salad:1,raita:1,roti:2,dal:1,aloo:1,papad:1,rice:1},desc:'Salad · Raita · Roti ×2 · Dal · Aloo · Rice'},
+  {name:'Comfort Classic',items:{dal:1,rice:1,aloo:1,papad:1,palak:1},desc:'Dal · Rice · Aloo gobi · Papad · Palak'},
+];
+
+document.getElementById('mb-repeat-btn').addEventListener('click',function(){
+  mbSel=Object.assign({},MB_PREV);mbRender();mbUpdateBottom();
+});
+
+document.getElementById('mb-suggest-btn').addEventListener('click',function(){
+  var existing=document.getElementById('mb-sug-sheet');
+  if(existing)existing.remove();
+  var sheet=document.createElement('div');
+  sheet.id='mb-sug-sheet';
+  sheet.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.45);z-index:300;display:flex;align-items:flex-end;border-radius:54px;overflow:hidden';
+  var inner='<div style="background:#fff;border-radius:22px 22px 0 0;padding:16px 18px 28px;width:100%">';
+  inner+='<div style="width:32px;height:4px;border-radius:2px;background:#E0D4C0;margin:0 auto 14px"></div>';
+  inner+='<div style="font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px">Suggested for you</div>';
+  inner+='<div style="font-size:12px;color:var(--cl);margin-bottom:14px">Based on your preferences &amp; past orders</div>';
+  MB_SUGGESTIONS_M.forEach(function(s,i){
+    inner+='<div class="mb-sug-card" data-i="'+i+'" style="border:1.5px solid var(--tu);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer;background:#fff">' +
+      '<div style="font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px">'+s.name+'</div>' +
+      '<div style="font-size:11px;color:var(--cl)">'+s.desc+'</div>' +
+    '</div>';
+  });
+  inner+='<button id="mb-sug-close" style="width:100%;padding:11px;background:var(--cr);border:1.5px solid var(--tu);border-radius:11px;font-size:13px;font-weight:700;color:var(--cl);cursor:pointer;font-family:inherit;margin-top:4px">Maybe later</button>';
+  inner+='</div>';
+  sheet.innerHTML=inner;
+  document.getElementById('screen-build').appendChild(sheet);
+  sheet.querySelectorAll('.mb-sug-card').forEach(function(card){
+    card.addEventListener('click',function(){
+      var s=MB_SUGGESTIONS_M[parseInt(card.getAttribute('data-i'))];
+      mbSel=Object.assign({},s.items);mbRender();mbUpdateBottom();sheet.remove();
+    });
+  });
+  document.getElementById('mb-sug-close').addEventListener('click',function(){sheet.remove();});
+  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.remove();});
+});
+
+// ── SCREEN SWITCHING ────────────────────────────────────────
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('screen-'+name);
+  if(el)el.classList.add('active');
+}
+var tabRoutes={
+  't-home':'home','t-home-2':'home','t-home-3':'home','t-home-4':'home',
+  't-build':'build','t-build-2':'build','t-build-3':'build','t-build-4':'build',
+  't-favs':'favs','t-favs-2':'favs','t-favs-3':'favs','t-favs-4':'favs',
+};
+Object.keys(tabRoutes).forEach(function(id){
+  var el=document.getElementById(id);
+  if(el)el.addEventListener('click',function(){showScreen(tabRoutes[id]);});
+});
+
+// ── ADDRESS SHEET ───────────────────────────────────────────
+var addrSheet=document.getElementById('addr-sheet');
+document.getElementById('addr-btn').addEventListener('click',function(){addrSheet.classList.add('show');});
+addrSheet.addEventListener('click',function(e){if(e.target===addrSheet)addrSheet.classList.remove('show');});
+document.querySelectorAll('.adc').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.adc').forEach(function(x){x.classList.remove('on');});c.classList.add('on');document.getElementById('addr-txt').textContent=c.getAttribute('data-s');document.getElementById('addr-type').textContent=c.querySelector('.adl').textContent;setTimeout(function(){addrSheet.classList.remove('show');},280);});});
+
+// ── BENEFITS SHEET ──────────────────────────────────────────
+var benSheet=document.getElementById('ben-sheet');
+document.getElementById('usp-section').addEventListener('click',function(){benSheet.classList.add('show');});
+benSheet.addEventListener('click',function(e){if(e.target===benSheet)benSheet.classList.remove('show');});
+document.getElementById('scta').addEventListener('click',function(){benSheet.classList.remove('show');});
+
+// ── PROFILE MODAL ───────────────────────────────────────────
+var profileModal=document.getElementById('profile-modal');
+document.getElementById('profile-avatar-btn').addEventListener('click',function(){profileModal.classList.add('show');});
+document.getElementById('pm-back').addEventListener('click',function(){profileModal.classList.remove('show');});
+document.querySelectorAll('.pm-item').forEach(function(item){
+  item.addEventListener('click',function(){
+    var label=item.querySelector('.pm-item-label').textContent;
+    if(label==='My Orders'){profileModal.classList.remove('show');showScreen('orders');}
+    else if(label==='Saved Addresses'){
+      profileModal.classList.remove('show');
+      setTimeout(function(){addrSheet.classList.add('show');},100);
+    }
+  });
+});
+document.getElementById('pm-logout').addEventListener('click',function(){profileModal.classList.remove('show');});
+
+// ── CANCEL MEAL BUILDER ────────────────────────────────────
+document.getElementById('mb-cancel-btn').addEventListener('click', function(){
+  if(Object.keys(mbSel).length === 0){ showScreen('home'); return; }
+  var ov = document.createElement('div');
+  ov.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;border-radius:54px;overflow:hidden';
+  ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:24px;width:100%;text-align:center">' +
+    '<div style="font-size:26px;margin-bottom:10px">🍽️</div>' +
+    '<div style="font-size:15px;font-weight:800;color:#1A1A1A;margin-bottom:6px">Discard meal?</div>' +
+    '<div style="font-size:12px;color:#7A6A55;margin-bottom:18px">Your current selection will be lost.</div>' +
+    '<button id="cc-yes" style="width:100%;padding:12px;background:#FCEBEB;border:1.5px solid #F09595;border-radius:10px;font-size:13px;font-weight:700;color:#A32D2D;cursor:pointer;font-family:inherit;margin-bottom:8px">Yes, discard</button>' +
+    '<button id="cc-no" style="width:100%;padding:10px;background:#FBF5EB;border:1.5px solid #E8C090;border-radius:10px;font-size:13px;font-weight:600;color:#7A6A55;cursor:pointer;font-family:inherit">Keep building</button>' +
+  '</div>';
+  document.getElementById('screen-build').appendChild(ov);
+  document.getElementById('cc-no').addEventListener('click', function(){ ov.remove(); });
+  document.getElementById('cc-yes').addEventListener('click', function(){
+    ov.remove(); mbSel = {}; mbRender(); mbUpdateBottom(); showScreen('home');
+  });
+});
+
+// ── FAVOURITES BACK BUTTON ─────────────────────────────────
+document.getElementById('favs-back').addEventListener('click', function(){ showScreen('home'); });
+
+// ── ACTIVE ORDERS ──────────────────────────────────────────
+var activeOrders = []; // populated when order placed
+
+function renderOrders(){
+  var sec = document.getElementById('active-orders-section');
+  var list = document.getElementById('active-orders-list');
+  var pastLbl = document.getElementById('past-orders-label');
+  if(!sec) return;
+  if(activeOrders.length > 0){
+    sec.style.display = 'block';
+    list.innerHTML = activeOrders.map(function(o){
+      return '<div class="ocard" style="margin-bottom:10px">' +
+        '<div class="ocard-top"><span class="ocard-id">'+o.id+'</span><span class="status-prep">⏳ Preparing</span></div>' +
+        '<div class="ocard-date">'+o.date+'</div>' +
+        '<div class="ocard-items">'+o.items+'</div>' +
+        '<div class="ocard-foot"><div class="ocard-price">'+o.price+' <span>total paid</span></div></div>' +
+      '</div>';
+    }).join('');
+    if(pastLbl) pastLbl.style.marginTop = '12px';
+  } else {
+    sec.style.display = 'none';
+  }
+}
+renderOrders();
+
+// ── REORDER ────────────────────────────────────────────────
+var ORDER_ITEMS_MAP = {
+  '#EM2041': {rajma:1,rice:1,palak:1,raita:1,papad:1},
+  '#EM2035': {dal:1,rice:1,aloo:1,papad:1},
+  '#EM2028': {palak:1,dal:1,rice:1,kheer:1},
+};
+document.querySelectorAll('.reorder-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var card = btn.closest('.ocard');
+    var id = card.querySelector('.ocard-id').textContent;
+    if(ORDER_ITEMS_MAP[id]){
+      mbSel = Object.assign({}, ORDER_ITEMS_MAP[id]);
+      mbRender(); mbUpdateBottom();
+      showScreen('build');
+      setTimeout(function(){ openCheckout(); }, 100);
+    }
+  });
+});
+
+// ── CHECKOUT ──────────────────────────────────────────────
+var coMode = 'delivery';
+var coAddr = 0;
+var coCoupon = '';
+var coCouponDiscount = 0;
+var coCouponValid = false;
+var coPayMethod = 'upi';
+var coUpiType = 'gpay';
+var coAddrs = [
+  {label:'Home', addr:'Flat 4B, Silicon Valley Apts, Madhapur'},
+  {label:'Office', addr:'Plot 12, Cyber Towers, HITEC City'},
+];
+var COUPONS_M = {'EAZY10': {type:'percent', value:10, label:'10% off'}};
+
+function coTotal(){
+  var t = mbTotal();
+  var sub = t.price;
+  var disc = coCouponValid ? Math.round(sub * 0.10) : 0;
+  var delivery = coMode === 'delivery' ? 30 : 0;
+  var gst = Math.round((sub - disc + delivery) * 0.05);
+  return {sub:sub, disc:disc, delivery:delivery, gst:gst, total:sub-disc+delivery+gst};
+}
+
+function renderCoScroll(){
+  var t = coTotal();
+  var html = '';
+
+  // Mode
+  html += '<div class="ov-sec">Delivery or pickup?</div>';
+  html += '<div class="mode-grid">';
+  html += '<div class="mode-card '+(coMode==='delivery'?'on':'')+'" data-m="delivery"><div class="mode-em">🛵</div><div class="mode-lbl">Delivery</div><div class="mode-sub">30–40 min · ₹30</div></div>';
+  html += '<div class="mode-card '+(coMode==='pickup'?'on':'')+'" data-m="pickup"><div class="mode-em">🏃</div><div class="mode-lbl">Pickup</div><div class="mode-sub">Ready in 20 min</div></div>';
+  html += '</div>';
+
+  // Address
+  if(coMode === 'delivery'){
+    html += '<div class="ov-sec">Deliver to</div>';
+    coAddrs.forEach(function(a,i){
+      html += '<div class="addr-pick '+(coAddr===i?'on':'')+'" data-a="'+i+'">' +
+        '<div class="addr-radio"><div class="addr-radio-dot"></div></div>' +
+        '<div><div style="font-size:12px;font-weight:700;color:#1A1A1A">'+a.label+'</div><div style="font-size:10px;color:#7A6A55">'+a.addr+'</div></div>' +
+      '</div>';
+    });
+  }
+
+  // Coupon
+  html += '<div class="ov-sec">Coupon</div>';
+  html += '<div class="coup-row"><input class="coup-input'+(coCouponValid?' valid':'')+'" id="co-coup-in" value="'+coCoupon+'" placeholder="Enter code e.g. EAZY10"/><button class="coup-btn" id="co-coup-btn">'+(coCouponValid?'Remove':'Apply')+'</button></div>';
+  if(coCoupon && !coCouponValid) html += '<div class="coup-msg coup-err">Invalid coupon code</div>';
+  if(coCouponValid) html += '<div class="coup-msg coup-ok">✓ 10% off applied — saving ₹'+t.disc+'</div>';
+
+  // Summary
+  html += '<div class="ov-sec">Order summary</div>';
+  html += '<div class="order-summ">';
+  Object.keys(mbSel).forEach(function(id){
+    var it = MB_ITEMS.find(function(i){return i.id===id;}); var qty = mbSel[id];
+    html += '<div class="oi"><span>'+it.em+' '+it.name+(qty>1?' ×'+qty:'')+'</span><span>₹'+(it.price*qty)+'</span></div>';
+  });
+  html += '<div style="height:1px;background:#E8C090;margin:6px 0"></div>';
+  html += '<div class="oi"><span>Subtotal</span><span>₹'+t.sub+'</span></div>';
+  if(t.disc > 0) html += '<div class="oi disc"><span>Coupon (EAZY10)</span><span>−₹'+t.disc+'</span></div>';
+  if(coMode === 'delivery') html += '<div class="oi"><span>Delivery fee</span><span>₹'+t.delivery+'</span></div>';
+  html += '<div class="oi"><span>GST (5%)</span><span>₹'+t.gst+'</span></div>';
+  html += '<div class="oi total-row"><span>Total</span><span>₹'+t.total+'</span></div>';
+  html += '</div>';
+
+  // Payment
+  html += '<div class="ov-sec">Payment method</div>';
+  var payOpts = [
+    {id:'upi', em:'📲', label:'UPI', sub:'GPay · PhonePe · Paytm'},
+    {id:'debit', em:'💳', label:'Debit card', sub:'Add & save your card'},
+    {id:'credit', em:'🏦', label:'Credit card', sub:'Add & save your card'},
+    {id:'cash', em:'💵', label:'Cash on delivery', sub:'Pay when you receive'},
+  ];
+  payOpts.forEach(function(p){
+    html += '<div class="pay-sel '+(coPayMethod===p.id?'on':'')+'" data-pay="'+p.id+'">' +
+      '<div class="pay-em">'+p.em+'</div>' +
+      '<div><div class="pay-lbl">'+p.label+'</div><div class="pay-sub2">'+p.sub+'</div></div>' +
+    '</div>';
+    if(p.id==='upi' && coPayMethod==='upi'){
+      html += '<div class="upi-btns">';
+      [{id:'gpay',label:'GPay'},{id:'phonepe',label:'PhonePe'},{id:'paytm',label:'Paytm'},{id:'other',label:'Other'}].forEach(function(u){
+        html += '<button class="upi-opt '+(coUpiType===u.id?'on':'')+'" data-upi="'+u.id+'">'+u.label+'</button>';
+      });
+      html += '</div>';
+    }
+  });
+
+  document.getElementById('co-scroll').innerHTML = html;
+  document.getElementById('place-order-btn').textContent = 'Place order · ₹'+t.total;
+
+  // Wire mode
+  document.querySelectorAll('.mode-card').forEach(function(c){
+    c.addEventListener('click', function(){ coMode=c.getAttribute('data-m'); renderCoScroll(); });
+  });
+  // Wire address
+  document.querySelectorAll('.addr-pick').forEach(function(c){
+    c.addEventListener('click', function(){ coAddr=parseInt(c.getAttribute('data-a')); renderCoScroll(); });
+  });
+  // Wire coupon
+  var coBtn = document.getElementById('co-coup-btn');
+  if(coBtn) coBtn.addEventListener('click', function(){
+    if(coCouponValid){ coCoupon=''; coCouponValid=false; coCouponDiscount=0; renderCoScroll(); return; }
+    var val = document.getElementById('co-coup-in').value.toUpperCase().trim();
+    coCoupon = val;
+    if(COUPONS_M[val]){ coCouponValid=true; } else { coCouponValid=false; }
+    renderCoScroll();
+  });
+  // Wire payment
+  document.querySelectorAll('.pay-sel').forEach(function(c){
+    c.addEventListener('click', function(){ coPayMethod=c.getAttribute('data-pay'); renderCoScroll(); });
+  });
+  document.querySelectorAll('.upi-opt').forEach(function(b){
+    b.addEventListener('click', function(e){ e.stopPropagation(); coUpiType=b.getAttribute('data-upi'); renderCoScroll(); });
+  });
+}
+
+function openCheckout(){
+  if(mbTotal().price < 100){ alert('Min. order ₹100'); return; }
+  renderCoScroll();
+  document.getElementById('checkout-screen').classList.add('show');
+}
+
+document.getElementById('co-back').addEventListener('click', function(){
+  document.getElementById('checkout-screen').classList.remove('show');
+});
+
+document.getElementById('mb-cta-m').addEventListener('click', function(){
+  if(!this.classList.contains('ready')) return;
+  openCheckout();
+});
+
+document.getElementById('place-order-btn').addEventListener('click', function(){
+  var t = coTotal();
+  var ov = document.createElement('div');
+  ov.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:600;display:flex;align-items:center;justify-content:center;padding:24px;border-radius:54px;overflow:hidden';
+  ov.innerHTML = '<div style="background:#fff;border-radius:16px;padding:28px;width:100%;text-align:center">' +
+    '<div style="width:52px;height:52px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5 9-9" stroke="#2B7A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+    '<div style="font-size:17px;font-weight:800;color:#1A1A1A;margin-bottom:6px">Order placed! 🎉</div>' +
+    '<div style="font-size:12px;color:#7A6A55;margin-bottom:4px">Your meal is being prepared.</div>' +
+    '<div style="font-size:11px;color:#7A6A55;margin-bottom:20px">Track it in My Orders</div>' +
+    '<button id="co-done" style="width:100%;padding:13px;background:#D4600A;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit">Done</button>' +
+  '</div>';
+  document.getElementById('checkout-screen').appendChild(ov);
+  // Record order
+  var now = new Date();
+  var orderItems = Object.keys(mbSel).map(function(id){
+    var it = MB_ITEMS.find(function(i){return i.id===id;}); var qty=mbSel[id];
+    return it.name+(qty>1?' ×'+qty:'');
+  }).join(' · ');
+  var newOrder = {
+    id:'#EM'+Math.floor(1000+Math.random()*9000),
+    date:'Today, '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+    items:orderItems,
+    price:'₹'+t.total,
+  };
+  activeOrders.unshift(newOrder);
+  document.getElementById('co-done').addEventListener('click', function(){
+    ov.remove();
+    document.getElementById('checkout-screen').classList.remove('show');
+    mbSel={}; mbRender(); mbUpdateBottom();
+    coCoupon=''; coCouponValid=false; coCouponDiscount=0;
+    showScreen('orders'); renderOrders();
+  });
+});
+
+// ── SUBSCRIPTION FLOW ──────────────────────────────────────
+var subState = {step:1, prefKcal:'', prefPro:'', allergens:[], scheduleMode:'ai', lunchTime:'12:30', dinnerTime:'19:30', days:['Mon','Tue','Wed','Thu','Fri'], durId:'1m'};
+var activeSub = null;
+var BASE_PM = 199;
+var DURATIONS_M = [
+  {id:'1m', label:'1 Month', months:1, discount:0, badge:''},
+  {id:'3m', label:'3 Months', months:3, discount:5, badge:'5% off'},
+  {id:'6m', label:'6 Months', months:6, discount:10, badge:'10% off'},
+  {id:'1y', label:'1 Year', months:12, discount:15, badge:'Best value'},
+];
+
+function openSubScreen(){
+  document.getElementById('sub-screen').classList.add('show');
+  renderSubScreen();
+}
+
+function renderSubScreen(){
+  var s = subState;
+  var scroll = document.getElementById('sub-scroll');
+  var stepsBar = document.getElementById('sub-steps-bar');
+  var footer = document.getElementById('sub-footer');
+  var title = document.getElementById('sub-screen-title');
+
+  if(activeSub){
+    stepsBar.style.display='none';footer.style.display='none';
+    title.textContent='My Subscriptions';
+    scroll.innerHTML='<div class="sub-active" style="margin-top:14px">' +
+      '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">' +
+        '<div><div style="font-size:14px;font-weight:800;color:#0F6E56">'+activeSub.label+' <span style="font-size:10px;font-weight:700;background:#2B7A5E;color:#fff;padding:2px 8px;border-radius:20px;margin-left:4px">Active</span></div>' +
+        '<div style="font-size:11px;color:#2B7A5E;margin-top:4px">'+activeSub.scheduleMode+' · '+activeSub.lunchTime+' lunch · '+activeSub.dinnerTime+' dinner</div>' +
+        '<div style="font-size:14px;font-weight:800;color:#D4600A;margin-top:6px">₹'+activeSub.totalPrice+'</div></div>' +
+        '<button id="sub-cancel-active" style="font-size:11px;font-weight:700;color:#A32D2D;background:#FCEBEB;border:1.5px solid #F09595;border-radius:8px;padding:6px 12px;cursor:pointer;font-family:inherit;flex-shrink:0">Cancel</button>' +
+      '</div>' +
+      '<div style="font-size:11px;color:#2B7A5E">📅 '+activeSub.days+'</div>' +
+    '</div>' +
+    '<button id="sub-new-plan" style="width:100%;margin-top:14px;padding:13px;background:#D4600A;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit">+ Add another plan</button>';
+    document.getElementById('sub-cancel-active').addEventListener('click',function(){
+      if(confirm('Cancel your subscription?')){ activeSub=null; renderSubScreen(); }
+    });
+    document.getElementById('sub-new-plan').addEventListener('click',function(){
+      activeSub=null; subState.step=1; renderSubScreen();
+    });
+    return;
+  }
+
+  // Steps
+  stepsBar.style.display='flex';footer.style.display='flex';
+  title.textContent='My Subscriptions';
+  ['ss1','ss2','ss3'].forEach(function(id,i){
+    var el=document.getElementById(id);
+    el.className='sub-step-item';
+    if(i+1 < s.step) el.className+=' done';
+    else if(i+1 === s.step) el.className+=' on';
+  });
+  document.getElementById('ss1').textContent = s.step>1?'✓ Preferences':'Preferences';
+  document.getElementById('ss2').textContent = s.step>2?'✓ Schedule':'Schedule';
+  document.getElementById('ss3').textContent = 'Duration';
+
+  var prevBtn = document.getElementById('sub-prev-btn');
+  var nextBtn = document.getElementById('sub-next-btn');
+  prevBtn.style.display = s.step===1 ? 'none' : '';
+  nextBtn.textContent = s.step===3 ? 'Subscribe' : 'Continue →';
+
+  var html = '';
+
+  if(s.step===1){
+    var allgs = ['Gluten','Dairy','Nuts','Soy','Shellfish','Egg'];
+    html = '<div style="margin-top:4px"><div class="ov-sec" style="margin-top:0">Daily calorie limit</div>' +
+      '<input class="pref-in" id="pref-kcal" type="number" placeholder="e.g. 600 kcal" value="'+s.prefKcal+'"/>' +
+      '<div class="ov-sec">Protein goal (g/meal)</div>' +
+      '<input class="pref-in" id="pref-pro" type="number" placeholder="e.g. 20g" value="'+s.prefPro+'"/>' +
+      '<div class="ov-sec">Allergens to avoid</div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+      allgs.map(function(a){return '<button class="allergen-btn'+(s.allergens.indexOf(a)>=0?' on':'')+'" data-a="'+a+'">'+a+'</button>';}).join('')+
+      '</div></div>';
+  } else if(s.step===2){
+    var allDays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    html = '<div style="margin-top:4px">' +
+      '<div class="ov-sec" style="margin-top:0">Schedule type</div>' +
+      '<div class="mode-grid" style="margin-bottom:12px">' +
+        '<div class="mode-card'+(s.scheduleMode==='ai'?' on':'')+'" data-sm="ai"><div class="mode-em">🤖</div><div class="mode-lbl">AI Expert</div><div class="mode-sub">Auto-built weekly</div></div>' +
+        '<div class="mode-card'+(s.scheduleMode==='custom'?' on':'')+'" data-sm="custom"><div class="mode-em">✏️</div><div class="mode-lbl">Build my own</div><div class="mode-sub">I choose meals</div></div>' +
+      '</div>' +
+      '<div class="ov-sec">Meal times</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">' +
+        '<div><div style="font-size:11px;font-weight:600;color:#7A6A55;margin-bottom:5px">🍱 Lunch</div><input id="lt" type="time" value="'+s.lunchTime+'" style="width:100%;padding:8px;border:1.5px solid #E8C090;border-radius:9px;font-size:12px;font-family:inherit;color:#1A1A1A;outline:none"/></div>' +
+        '<div><div style="font-size:11px;font-weight:600;color:#7A6A55;margin-bottom:5px">🌙 Dinner</div><input id="dt" type="time" value="'+s.dinnerTime+'" style="width:100%;padding:8px;border:1.5px solid #E8C090;border-radius:9px;font-size:12px;font-family:inherit;color:#1A1A1A;outline:none"/></div>' +
+      '</div>' +
+      '<div class="ov-sec">Days</div>' +
+      '<div style="display:flex;gap:5px;flex-wrap:wrap">' +
+      allDays.map(function(d){return '<button class="day-btn'+(s.days.indexOf(d)>=0?' on':'')+'" data-d="'+d+'">'+d+'</button>';}).join('')+
+      '</div>' +
+      '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:10px 12px;margin-top:12px;font-size:11px;color:#7A6A55;">🔔 You\'ll get a WhatsApp preview before each meal with 3 alternatives to edit.</div>' +
+    '</div>';
+  } else if(s.step===3){
+    var payLabel = ({upi:'UPI (GPay)', debit:'Debit card', credit:'Credit card', cash:'Cash'})[coPayMethod] || 'UPI';
+    html = '<div style="margin-top:4px">' +
+      '<div class="ov-sec" style="margin-top:0">Choose duration</div>' +
+      '<div class="dur-grid" style="margin-bottom:14px">';
+    DURATIONS_M.forEach(function(d){
+      var base = Math.round(BASE_PM * d.months * (1-d.discount/100));
+      var gst = Math.round(base*0.18);
+      var total = base+gst;
+      html += '<div class="dur-card'+(s.durId===d.id?' on':'')+'" data-dur="'+d.id+'" data-total="'+total+'">' +
+        (d.badge?'<div class="dur-badge">'+d.badge+'</div>':'') +
+        '<div style="font-size:12px;font-weight:700;color:#1A1A1A;margin-bottom:3px">'+d.label+'</div>' +
+        '<div class="dur-price">₹'+total+'</div>' +
+        '<div class="dur-per" style="font-size:9px;color:#7A6A55;">incl. 18% GST</div>' +
+        (d.discount?'<div class="dur-save">Save '+d.discount+'%</div>':'') +
+      '</div>';
+    });
+    var selDur = DURATIONS_M.find(function(d){return d.id===s.durId;});
+    var selBase = Math.round(BASE_PM*selDur.months*(1-selDur.discount/100));
+    var selTotal = selBase+Math.round(selBase*0.18);
+    html += '</div>' +
+      '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:12px;margin-bottom:12px;font-size:11px;color:#7A6A55">Subscription covers free delivery &amp; scheduling. Meal costs billed separately per order.</div>' +
+      '<div class="ov-sec">Payment</div>' +
+      '<div style="border:1.5px solid #E8D5A8;border-radius:10px;padding:11px 13px;display:flex;justify-content:space-between;align-items:center;background:#fff;margin-bottom:4px">' +
+        '<span style="font-size:13px;font-weight:700;color:#1A1A1A">'+payLabel+'</span>' +
+        '<span id="sub-change-pay" style="font-size:11px;color:#D4600A;cursor:pointer;font-weight:700">Change</span>' +
+      '</div>' +
+    '</div>';
+    document.getElementById('sub-next-btn').textContent='Subscribe · ₹'+selTotal;
+  }
+
+  scroll.innerHTML = html;
+
+  // Wire step-specific events
+  scroll.querySelectorAll('.allergen-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=b.getAttribute('data-a'),idx=s.allergens.indexOf(a);
+      if(idx>=0)s.allergens.splice(idx,1);else s.allergens.push(a);
+      renderSubScreen();
+    });
+  });
+  scroll.querySelectorAll('[data-sm]').forEach(function(c){
+    c.addEventListener('click',function(){ s.scheduleMode=c.getAttribute('data-sm'); renderSubScreen(); });
+  });
+  scroll.querySelectorAll('.day-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var lt=document.getElementById('lt'),dt=document.getElementById('dt');
+      if(lt)s.lunchTime=lt.value;if(dt)s.dinnerTime=dt.value;
+      var d=b.getAttribute('data-d'),idx=s.days.indexOf(d);
+      if(idx>=0)s.days.splice(idx,1);else s.days.push(d);
+      renderSubScreen();
+    });
+  });
+  scroll.querySelectorAll('.dur-card').forEach(function(c){
+    c.addEventListener('click',function(){ s.durId=c.getAttribute('data-dur'); renderSubScreen(); });
+  });
+  var scp=document.getElementById('sub-change-pay');
+  if(scp) scp.addEventListener('click',function(){ alert('Go to Payments in your profile to change payment method.'); });
+}
+
+// Sub nav buttons
+document.getElementById('sub-back-btn').addEventListener('click',function(){
+  if(subState.step===1){ document.getElementById('sub-screen').classList.remove('show'); }
+  else { subState.step--; renderSubScreen(); }
+});
+document.getElementById('sub-next-btn').addEventListener('click',function(){
+  var s=subState;
+  if(s.step===1){
+    var k=document.getElementById('pref-kcal'),p=document.getElementById('pref-pro');
+    if(k)s.prefKcal=k.value;if(p)s.prefPro=p.value;
+    s.step=2; renderSubScreen();
+  } else if(s.step===2){
+    var lt=document.getElementById('lt'),dt=document.getElementById('dt');
+    if(lt)s.lunchTime=lt.value;if(dt)s.dinnerTime=dt.value;
+    s.step=3; renderSubScreen();
+  } else if(s.step===3){
+    var selDur=DURATIONS_M.find(function(d){return d.id===s.durId;});
+    var base=Math.round(BASE_PM*selDur.months*(1-selDur.discount/100));
+    var total=base+Math.round(base*0.18);
+    var ov=document.createElement('div');
+    ov.style.cssText='position:absolute;inset:0;background:rgba(0,0,0,.5);z-index:700;display:flex;align-items:center;justify-content:center;padding:20px;border-radius:54px;overflow:hidden';
+    ov.innerHTML='<div style="background:#fff;border-radius:16px;padding:24px;width:100%">' +
+      '<div style="text-align:center;margin-bottom:16px"><div style="width:48px;height:48px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 10px"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 11l4 4 8-8" stroke="#2B7A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<div style="font-size:16px;font-weight:800;color:#1A1A1A">Confirm subscription</div></div>' +
+      '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:12px;margin-bottom:14px;font-size:12px">' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#7A6A55">Plan</span><span style="font-weight:700;color:#1A1A1A">'+selDur.label+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#7A6A55">Schedule</span><span style="font-weight:700;color:#1A1A1A">'+(s.scheduleMode==='ai'?'AI Expert':'Custom')+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#7A6A55">Lunch</span><span style="font-weight:700;color:#1A1A1A">'+s.lunchTime+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid #E8D5A8"><span style="font-weight:700;color:#1A1A1A">Total</span><span style="font-weight:800;font-size:16px;color:#D4600A">₹'+total+'</span></div>' +
+      '</div>' +
+      '<button id="conf-yes" style="width:100%;padding:13px;background:#D4600A;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:8px">Confirm &amp; Subscribe</button>' +
+      '<button id="conf-no" style="width:100%;padding:11px;background:#FBF5EB;border:1.5px solid #E8C090;border-radius:12px;font-size:13px;font-weight:600;color:#7A6A55;cursor:pointer;font-family:inherit">Go back</button>' +
+    '</div>';
+    document.getElementById('sub-screen').appendChild(ov);
+    document.getElementById('conf-no').addEventListener('click',function(){ov.remove();});
+    ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});
+    document.getElementById('conf-yes').addEventListener('click',function(){
+      var now=new Date();now.setMonth(now.getMonth()+selDur.months);
+      activeSub={label:'EazyMeals · '+selDur.label,scheduleMode:s.scheduleMode==='ai'?'AI Expert':'Custom',lunchTime:s.lunchTime,dinnerTime:s.dinnerTime,days:s.days.join(', '),totalPrice:total};
+      subState={step:1,prefKcal:'',prefPro:'',allergens:[],scheduleMode:'ai',lunchTime:'12:30',dinnerTime:'19:30',days:['Mon','Tue','Wed','Thu','Fri'],durId:'1m'};
+      ov.remove();renderSubScreen();
+    });
+  }
+});
+
+// Wire subscription from profile menu
+document.querySelectorAll('.pm-item').forEach(function(item){
+  item.removeEventListener('click', item._handler);
+  item._handler = function(){
+    var label=item.querySelector('.pm-item-label').textContent;
+    if(label==='My Orders'){profileModal.classList.remove('show');showScreen('orders');}
+    else if(label==='Saved Addresses'){profileModal.classList.remove('show');setTimeout(function(){addrSheet.classList.add('show');},100);}
+    else if(label==='My Subscriptions'){profileModal.classList.remove('show');openSubScreen();}
+  };
+  item.addEventListener('click', item._handler);
+});
+
+// ── STARS ───────────────────────────────────────────────────
+document.querySelectorAll('.stars').forEach(function(row){
+  row.querySelectorAll('.star').forEach(function(star,i){
+    star.addEventListener('click',function(){row.querySelectorAll('.star').forEach(function(s,j){s.classList.toggle('on',j<=i);});});
+  });
+});
+</script>
+</body>
+</html>

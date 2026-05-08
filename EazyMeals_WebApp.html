@@ -1,0 +1,2281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EazyMeals — Your Meal. Your Way.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:#FBF5EB;color:#1A1A1A;width:100%}
+
+/* NAV */
+.nav{background:#fff;border-bottom:1.5px solid #E8C090;padding:0 48px;display:flex;align-items:center;height:60px;gap:32px;position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+.logo-mark{width:34px;height:34px;border-radius:50%;background:#D4600A;display:flex;align-items:center;justify-content:center}
+.logo-text{font-size:18px;font-weight:700;letter-spacing:-0.4px;color:#1A1A1A}
+.logo-text b{color:#D4600A}
+.navlinks{display:flex;gap:2px;flex:1}
+.nl{font-size:13px;color:#7A6A55;padding:6px 12px;border-radius:8px;cursor:pointer;border:none;background:none;font-family:inherit;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.nl:hover{color:#D4600A;background:#FEF0E7}
+.nav-right{display:flex;gap:8px;align-items:center;margin-left:auto}
+.btn-ghost{padding:7px 16px;border:1.5px solid #D4600A;border-radius:9px;font-size:13px;font-weight:600;color:#D4600A;background:none;cursor:pointer;font-family:inherit}
+.btn-ghost:hover{background:#FEF0E7}
+.btn-primary{padding:7px 18px;border:none;border-radius:9px;font-size:13px;font-weight:600;color:#fff;background:#D4600A;cursor:pointer;font-family:inherit}
+.btn-primary:hover{background:#B84F08}
+/* user avatar pill shown after login */
+.nav-user{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 6px;border-radius:20px;background:#FEF0E7;border:1px solid #E8C090}
+.nav-avatar{width:28px;height:28px;border-radius:50%;background:#D4600A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.nav-username{font-size:13px;font-weight:600;color:#D4600A}
+/* MODAL OVERLAY */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(20,10,0,.5);z-index:500;align-items:center;justify-content:center}
+.modal-bg.show{display:flex}
+.modal-box{background:#fff;border-radius:18px;padding:32px;width:380px;max-width:92%;box-shadow:0 20px 60px rgba(0,0,0,.18)}
+.modal-box h3{font-size:20px;font-weight:800;color:#1A1A1A;margin-bottom:4px;letter-spacing:-0.4px}
+.modal-box .modal-sub{font-size:13px;color:#7A6A55;margin-bottom:22px}
+.modal-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.modal-field label{font-size:11px;font-weight:600;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px}
+.modal-field input{padding:10px 13px;border:1.5px solid #E8C090;border-radius:9px;font-size:14px;color:#1A1A1A;font-family:inherit;outline:none;background:#FBF5EB}
+.modal-field input:focus{border-color:#D4600A;background:#fff}
+.modal-err{font-size:12px;color:#993C1D;margin-bottom:10px;display:none;background:#FEF0E7;padding:6px 10px;border-radius:6px}
+.modal-cta{width:100%;padding:12px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:4px}
+.modal-cta:hover{background:#B84F08}
+.modal-switch{font-size:12px;color:#7A6A55;text-align:center;margin-top:14px}
+.modal-switch a{color:#D4600A;font-weight:600;cursor:pointer;text-decoration:none}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;color:#7A6A55;cursor:pointer;font-family:inherit;line-height:1}
+
+/* LAUNCH BANNER */
+@keyframes flash-banner{0%,100%{opacity:1}50%{opacity:.55}}
+.launch-banner{background:#D4600A;padding:10px 48px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;animation:flash-banner 2s ease-in-out infinite}
+.launch-banner p{font-size:13px;color:#fff;font-weight:500}
+.launch-banner b{font-weight:700}
+.launch-code{display:inline-block;background:#fff;color:#D4600A;font-size:12px;font-weight:700;padding:3px 10px;border-radius:5px;letter-spacing:.5px;margin:0 4px}
+.lbsub{font-size:12px;color:#FFD4A8}
+
+/* HERO */
+.hero{padding:18px 48px 16px;display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:center;max-width:1200px;margin:0 auto}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:#FEF0E7;border:1px solid #F0C090;border-radius:20px;padding:4px 12px;margin-bottom:14px}
+.hero-eyebrow span{font-size:12px;font-weight:600;color:#D4600A}
+.hero-h1{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1.08;color:#1A1A1A;margin-bottom:14px}
+.hero-h1 span{color:#D4600A}
+.hero-sub{font-size:15px;color:#7A6A55;line-height:1.7;margin-bottom:26px;max-width:440px}
+.hero-actions{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.hero-cta{padding:14px 28px;background:#D4600A;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.hero-cta:hover{background:#B84F08}
+.hero-cta-sec{font-size:13px;color:#D4600A;font-weight:600;cursor:pointer;border:none;background:none;font-family:inherit;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.hero-cta-sec:hover{opacity:.75}
+.hero-social{display:flex;align-items:center;gap:8px}
+.hero-social .dot{width:7px;height:7px;border-radius:50%;background:#2B7A5E;flex-shrink:0}
+.hero-social span{font-size:13px;color:#7A6A55}
+.hero-social b{color:#1A1A1A}
+.hero-plate{display:flex;flex-direction:column;align-items:center}
+.plate-caption{font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#7A6A55;margin-bottom:8px}
+.cal-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;background:#FBF5EB;border:1px solid #E8C090;border-radius:20px;margin-bottom:12px}
+.cal-badge .cv{font-size:16px;font-weight:700;color:#D4600A}
+.cal-badge .cl{font-size:11px;color:#7A6A55}
+.hero-hint{font-size:12px;color:#D4600A;font-weight:600;margin-top:10px;display:flex;align-items:center;gap:5px}
+
+/* TRUST BAR */
+.trust-bar{background:#fff;border-top:1px solid #E8C090;border-bottom:1px solid #E8C090;padding:14px 48px;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.trust-item{display:flex;align-items:center;gap:12px;padding:0 20px}
+.trust-item+.trust-item{border-left:1px solid #E8C090}
+.trust-icon{width:38px;height:38px;border-radius:10px;background:#FEF0E7;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.trust-item p{font-size:13px;font-weight:600;color:#1A1A1A;margin-bottom:2px}
+.trust-item span{font-size:11px;color:#7A6A55}
+
+/* SECTIONS */
+.section{padding:72px 48px;max-width:1200px;margin:0 auto}
+.section.full{max-width:none;padding:72px 48px}
+.sec-eyebrow{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#D4600A;margin-bottom:10px}
+.sec-h2{font-size:34px;font-weight:800;letter-spacing:-0.8px;color:#1A1A1A;margin-bottom:8px}
+.sec-sub{font-size:15px;color:#7A6A55;margin-bottom:40px;max-width:520px}
+
+/* HOW IT WORKS */
+.how-wrap{background:#FBF5EB;border-top:1px solid #E8C090;border-bottom:1px solid #E8C090;padding:72px 48px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1100px;margin:0 auto}
+.step{background:#fff;border:1px solid #E8D5A8;border-radius:16px;padding:28px 24px;position:relative;overflow:hidden}
+.step-icon{width:46px;height:46px;border-radius:12px;background:#FEF0E7;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.step h3{font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:8px;letter-spacing:-0.2px}
+.step p{font-size:13px;color:#7A6A55;line-height:1.65}
+
+/* VALUE PROPS */
+.vp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.vp-card{background:#fff;border:1px solid #E8D5A8;border-radius:16px;padding:26px 22px}
+.vp-card.featured{background:#D4600A;border-color:#D4600A}
+.vp-icon{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;background:#FEF0E7}
+.vp-card.featured .vp-icon{background:rgba(255,255,255,.18)}
+.vp-card h3{font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:8px;letter-spacing:-0.2px}
+.vp-card.featured h3{color:#fff}
+.vp-card p{font-size:13px;color:#7A6A55;line-height:1.65}
+.vp-card.featured p{color:#FFD4A8}
+
+/* TEASER */
+.teaser-wrap{background:#fff;border:1px solid #E8D5A8;border-radius:24px;overflow:hidden;max-width:1100px;margin:0 auto}
+.teaser-header{padding:28px 32px 20px;border-bottom:1px solid #E8D5A8;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.teaser-header h2{font-size:22px;font-weight:800;letter-spacing:-0.5px;color:#1A1A1A;margin-bottom:3px}
+.teaser-header p{font-size:13px;color:#7A6A55}
+.no-signup{display:inline-flex;align-items:center;gap:6px;background:#E1F5EE;border-radius:20px;padding:5px 14px;font-size:12px;font-weight:600;color:#0F6E56;white-space:nowrap;flex-shrink:0}
+.teaser-body{display:grid;grid-template-columns:1fr 300px;gap:0}
+.teaser-left{padding:22px 26px;border-right:1px solid #E8D5A8}
+.tcats{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tcat{font-size:12px;padding:5px 13px;border-radius:20px;border:1px solid #E8C090;background:#FBF5EB;color:#7A6A55;cursor:pointer;font-family:inherit;font-weight:500}
+.tcat:hover:not(.on){border-color:#D4600A;color:#D4600A}
+.tcat.on{background:#D4600A;color:#fff;border-color:#D4600A}
+.titems{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.titem{background:#FBF5EB;border:1.5px solid #E8D5A8;border-radius:11px;padding:10px 6px 8px;text-align:center;cursor:pointer;position:relative;transition:border .1s,background .1s}
+.titem:hover{border-color:#D4600A}
+.titem.on{border-color:#D4600A;background:#FEF0E7}
+.titem svg{display:block;margin:0 auto 5px}
+.titem .tn{font-size:11px;font-weight:600;color:#1A1A1A;line-height:1.2}
+.titem .tc{font-size:10px;color:#7A6A55;margin-top:1px}
+.titem .tp{font-size:11px;font-weight:700;color:#D4600A;margin-top:2px}
+.titem .tck{position:absolute;top:5px;right:5px;width:15px;height:15px;border-radius:50%;background:#D4600A;display:flex;align-items:center;justify-content:center}
+.teaser-right{padding:22px 20px;display:flex;flex-direction:column;align-items:center;background:#FDFAF5}
+.tr-label{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#7A6A55;margin-bottom:8px;align-self:flex-start}
+.tr-cal{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;background:#fff;border:1px solid #E8C090;border-radius:20px;margin-bottom:12px;align-self:flex-start}
+.tr-cal .cv{font-size:15px;font-weight:700;color:#D4600A}
+.tr-cal .cl{font-size:11px;color:#7A6A55}
+.tr-macros{width:100%;margin-top:10px}
+.tr-mrow{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.tr-mlbl{font-size:10px;color:#7A6A55;width:48px;flex-shrink:0}
+.tr-mtrack{flex:1;height:5px;background:#F2E8D4;border-radius:3px;overflow:hidden}
+.tr-mfill{height:100%;border-radius:3px;transition:width .35s ease}
+.tr-mval{font-size:10px;font-weight:600;color:#1A1A1A;width:42px;text-align:right;flex-shrink:0}
+.tr-sum{width:100%;margin-top:14px;padding-top:12px;border-top:1px solid #E8D5A8}
+.tr-sum-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;gap:8px}
+.tr-sum-row .l{font-size:11px;color:#7A6A55;flex-shrink:0}
+.tr-sum-row .v{font-size:11px;color:#7A6A55;text-align:right;line-height:1.4}
+.tr-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid #E8D5A8}
+.tr-total .l{font-size:13px;font-weight:600;color:#1A1A1A}
+.tr-total .v{font-size:24px;font-weight:800;color:#D4600A;letter-spacing:-0.5px}
+.tr-warn{font-size:10px;color:#993C1D;margin-top:5px;display:none;background:#FEF0E7;padding:4px 8px;border-radius:6px}
+.tr-cta{width:100%;padding:12px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-top:12px;font-family:inherit;transition:background .15s}
+.tr-cta:disabled{background:#E8D5A8;color:#9A8A7A;cursor:not-allowed}
+.tr-cta:hover:not(:disabled){background:#B84F08}
+
+/* CTA BAND */
+.cta-band{background:#1A1A1A;padding:80px 48px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
+.cta-band-inner{max-width:560px}
+.cta-band h2{font-size:38px;font-weight:800;letter-spacing:-1px;color:#fff;margin-bottom:10px;line-height:1.15}
+.cta-band h2 span{color:#F0A050}
+.cta-band p{font-size:15px;color:#A09080;line-height:1.65;margin-bottom:28px}
+.band-cta{padding:15px 34px;background:#F0A050;color:#1A1A1A;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+.band-cta:hover{background:#E09040}
+.band-sub{font-size:12px;color:#605040;margin-top:10px}
+.offer-box{background:#D4600A;border-radius:16px;padding:24px 28px;text-align:center;flex-shrink:0}
+.offer-box .ob-pre{font-size:11px;color:#FFD4A8;margin-bottom:4px;font-weight:500;letter-spacing:.3px}
+.offer-box .ob-code{font-size:28px;font-weight:800;color:#fff;letter-spacing:3px;margin-bottom:4px}
+.offer-box .ob-disc{font-size:13px;color:#FFD4A8;font-weight:500}
+.offer-box .ob-limit{font-size:10px;color:rgba(255,212,168,.6);margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15)}
+
+/* FAQ */
+.faq-wrap{background:#fff;border-top:1px solid #E8C090}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.faq-item{padding:18px 20px;background:#FBF5EB;border:1px solid #E8D5A8;border-radius:12px;cursor:pointer;transition:border .12s}
+.faq-item:hover{border-color:#D4600A}
+.faq-item h4{font-size:14px;font-weight:600;color:#1A1A1A;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none}
+.faq-plus{color:#D4600A;font-size:20px;font-weight:300;flex-shrink:0;transition:transform .2s;line-height:1}
+.faq-item.open .faq-plus{transform:rotate(45deg)}
+.faq-ans{font-size:13px;color:#7A6A55;line-height:1.65;margin-top:0;max-height:0;overflow:hidden;transition:max-height .25s ease, margin-top .2s}
+.faq-item.open .faq-ans{max-height:200px;margin-top:10px}
+
+/* FOOTER */
+.footer{background:#1A1A1A;padding:30px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{display:flex;align-items:center;gap:8px}
+.footer-logo-mark{width:26px;height:26px;border-radius:50%;background:#D4600A;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.footer-logo span{font-size:15px;font-weight:700;color:#fff;letter-spacing:-0.3px}
+.footer-logo span b{color:#F0A050}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:#706050;text-decoration:none;cursor:pointer}
+.footer-links a:hover{color:#F0A050}
+.footer-copy{font-size:12px;color:#504030}
+/* DROPDOWN MENU */
+.dd-item{display:flex;align-items:center;gap:8px;width:100%;padding:9px 14px;background:none;border:none;font-size:13px;color:#1A1A1A;cursor:pointer;font-family:inherit;text-align:left}
+.dd-item:hover{background:#FBF5EB}
+/* PROFILE MODAL */
+.pm-bg{display:none;position:fixed;inset:0;background:rgba(20,10,0,.45);z-index:500;align-items:center;justify-content:center}
+.pm-bg.show{display:flex}
+.pm-box{background:#fff;border-radius:18px;width:540px;max-width:94%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.pm-header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 16px;border-bottom:1px solid #E8D5A8;flex-shrink:0;background:#fff;z-index:2}
+.pm-header h3{font-size:17px;font-weight:700;color:#1A1A1A;letter-spacing:-0.3px}
+.pm-close{width:28px;height:28px;border-radius:50%;border:1px solid #E8C090;background:#FBF5EB;color:#7A6A55;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.pm-body{padding:20px 24px 24px;overflow-y:auto;flex:1}
+.pm-section{margin-bottom:20px}
+.pm-sec-title{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#7A6A55;margin-bottom:10px}
+.pm-order-card{border:1px solid #E8D5A8;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.pm-order-card .oc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.pm-order-card .oc-name{font-size:13px;font-weight:600;color:#1A1A1A}
+.pm-order-card .oc-date{font-size:11px;color:#7A6A55}
+.pm-order-card .oc-items{font-size:12px;color:#7A6A55;margin-bottom:6px}
+.pm-order-card .oc-bottom{display:flex;justify-content:space-between;align-items:center}
+.pm-order-card .oc-price{font-size:14px;font-weight:700;color:#D4600A}
+.status-pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:3px 9px;border-radius:20px}
+.status-preparing{background:#FFF3D0;color:#854F0B}
+.status-delivered{background:#E1F5EE;color:#0F6E56}
+.pm-pay-option{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border:1.5px solid #E8D5A8;border-radius:10px;margin-bottom:8px;cursor:pointer}
+.pm-pay-option.selected{border-color:#D4600A;background:#FEF0E7}
+.pm-pay-option .po-left{display:flex;align-items:center;gap:10px}
+.pm-pay-option .po-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.pm-pay-option p{font-size:13px;font-weight:600;color:#1A1A1A;margin:0}
+.pm-pay-option span{font-size:11px;color:#7A6A55}
+.pm-radio{width:16px;height:16px;border-radius:50%;border:2px solid #E8C090;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pm-radio.on{border-color:#D4600A}
+.pm-radio.on::after{content:'';width:8px;height:8px;border-radius:50%;background:#D4600A;display:block}
+.pm-field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.pm-field label{font-size:11px;font-weight:600;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px}
+.pm-field input{padding:9px 12px;border:1.5px solid #E8C090;border-radius:9px;font-size:13px;color:#1A1A1A;font-family:inherit;outline:none;background:#FBF5EB}
+.pm-field input:focus{border-color:#D4600A;background:#fff}
+.pm-toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #F2E8D4}
+.pm-toggle:last-child{border-bottom:none}
+.pm-toggle p{font-size:13px;font-weight:500;color:#1A1A1A;margin:0}
+.pm-toggle span{font-size:11px;color:#7A6A55}
+.toggle-switch{width:36px;height:20px;border-radius:10px;background:#E8C090;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0}
+.toggle-switch.on{background:#D4600A}
+.toggle-switch::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s}
+.toggle-switch.on::after{left:19px}
+.pm-btn-primary{padding:10px 20px;background:#D4600A;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.pm-btn-ghost{padding:10px 20px;border:1.5px solid #D4600A;color:#D4600A;background:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.pm-btn-danger{padding:10px 20px;background:#FCEBEB;color:#A32D2D;border:1px solid #F09595;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.pm-sub-card{border:1px solid #E8D5A8;border-radius:10px;padding:14px;margin-bottom:8px}
+.pm-empty{text-align:center;padding:32px 0;color:#7A6A55;font-size:13px}
+.pm-empty svg{display:block;margin:0 auto 10px}
+.mb-cat{font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid #E8C090;background:#fff;color:#7A6A55;cursor:pointer;font-family:inherit;white-space:nowrap}
+.mb-cat:hover{border-color:#D4600A;color:#D4600A}
+.mb-cat.on{background:#D4600A;color:#fff;border-color:#D4600A}
+.mb-nf{font-size:11px;padding:4px 11px;border-radius:20px;border:1px solid #E8C090;background:#fff;color:#7A6A55;cursor:pointer;font-family:inherit;white-space:nowrap}
+.mb-nf:hover{border-color:#D4600A;color:#D4600A}
+.mb-nf.on{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.mb-items{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mb-item{background:#FBF5EB;border:1.5px solid #E8D5A8;border-radius:8px;padding:6px 4px 5px;text-align:center;cursor:pointer;position:relative;transition:border .12s}
+.mb-item:hover{border-color:#D4600A}
+.mb-item.on{border-color:#D4600A;background:#FEF0E7}
+.mb-item.dim{opacity:.35;pointer-events:none}
+.mb-item svg{display:block;margin:0 auto 3px}
+.mb-item .mn{font-size:10px;font-weight:600;color:#1A1A1A;line-height:1.2;margin-bottom:1px}
+.mb-item .mc{font-size:8px;color:#7A6A55}
+.mb-item .mp{font-size:10px;font-weight:700;color:#D4600A;margin-top:1px}
+.mb-qty{display:flex;align-items:center;justify-content:center;gap:0;margin-top:4px}
+.mb-qty button{width:18px;height:18px;border-radius:50%;border:1.5px solid #D4600A;background:#fff;color:#D4600A;font-size:12px;font-weight:700;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;font-family:inherit}
+.mb-qty button:hover{background:#FEF0E7}
+.mb-qty span{font-size:11px;font-weight:700;color:#D4600A;min-width:16px;text-align:center}
+.mb-smart-strip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:1px solid #E8C090;background:#FBF5EB;cursor:pointer;flex:1;min-width:200px}
+.mb-smart-strip:hover{border-color:#D4600A;background:#FEF0E7}
+.mb-smart-strip.locked{cursor:pointer;opacity:.85}
+.mb-strip-icon{width:28px;height:28px;border-radius:8px;background:#FEF0E7;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mb-strip-text p{font-size:12px;font-weight:600;color:#1A1A1A;margin:0}
+.mb-strip-text span{font-size:10px;color:#7A6A55}
+.mb-mrow{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.mb-mlbl{font-size:10px;color:#7A6A55;width:44px;flex-shrink:0}
+.mb-mtrack{flex:1;height:4px;background:#F2E8D4;border-radius:2px;overflow:hidden}
+.mb-mfill{height:100%;border-radius:2px;width:0%;transition:width .5s ease-out}
+.mb-mval{font-size:10px;font-weight:600;color:#1A1A1A;width:38px;text-align:right;flex-shrink:0}
+/* suggest sheet */
+.mb-suggest-sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:600;display:none;align-items:flex-end;justify-content:center}
+.mb-suggest-sheet.show{display:flex}
+.mb-suggest-inner{background:#fff;border-radius:20px 20px 0 0;padding:24px 24px 32px;width:500px;max-width:100%}
+.mb-suggest-inner h4{font-size:16px;font-weight:700;color:#1A1A1A;margin-bottom:4px}
+.mb-suggest-inner p{font-size:13px;color:#7A6A55;margin-bottom:14px}
+.mb-scard{border:1px solid #E8D5A8;border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer;transition:all .12s}
+.mb-scard:hover{border-color:#D4600A;background:#FEF0E7}
+.mb-scard h5{font-size:14px;font-weight:600;color:#1A1A1A;margin-bottom:2px}
+.mb-scard p{font-size:12px;color:#7A6A55;margin:0}
+.mb-scard .mb-stags{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.mb-stag{font-size:10px;padding:2px 8px;border-radius:20px;background:#F2E8D4;color:#7A6A55}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="logo" href="#">
+    <div class="logo-mark">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <circle cx="9" cy="9" r="7.5" fill="#FBF5EB" stroke="#E8C070" stroke-width=".6"/>
+        <circle cx="9" cy="9" r="4.5" fill="#F0D060" stroke="#D4A030" stroke-width=".5"/>
+        <circle cx="9" cy="9" r="2" fill="#D4A030"/>
+      </svg>
+    </div>
+    <span class="logo-text"><b>Eazy</b>Meals</span>
+  </a>
+  <div class="navlinks">
+    <a class="nl" href="#how-it-works">How it works</a>
+    <a class="nl" href="#" id="nav-build-btn">Build my meal</a>
+  </div>
+  <div class="nav-right" id="nav-right">
+    <button class="btn-ghost" id="login-btn">Log in</button>
+    <button class="btn-primary" id="signup-btn">Get started free</button>
+  </div>
+</nav>
+
+<!-- LAUNCH BANNER -->
+<div class="launch-banner">
+  <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.6l-3 2.9.7 4.1L8 10.5l-3.7 2.1.7-4.1L2 5.6l4.2-.9L8 1z" fill="#FFD4A8" stroke="#FFD4A8" stroke-width=".5"/></svg>
+  <p>Launching in Hyderabad &nbsp;·&nbsp; <b>Get 10% off your first meal</b> — use code <span class="launch-code">EAZY10</span> at checkout</p>
+  <span class="lbsub">Limited time offer</span>
+</div>
+
+<!-- HERO -->
+<div style="background:#FBF5EB">
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="#D4600A"/></svg>
+      <span>Now serving Hyderabad</span>
+    </div>
+    <h1 class="hero-h1">Your meal.<br><span>Your way.</span></h1>
+    <p class="hero-sub">Fresh, homestyle food built exactly how you want it. Pick your items, see your nutrition live, and pay only for what's on your plate. Pickup or delivered to your door.</p>
+    <div class="hero-actions">
+      <a class="hero-cta" href="#" id="hero-build-btn">
+        Build my meal
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="hero-cta-sec" href="#how-it-works">
+        See how it works
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 3v8M4 8l3 3 3-3" stroke="#D4600A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="hero-social">
+      <div class="dot"></div>
+      <span>Trusted by <b>2,400+ working professionals</b> in Hyderabad</span>
+    </div>
+  </div>
+  <div class="hero-plate">
+    <div style="font-size:11px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#7A6A55;margin-bottom:6px;min-height:16px;text-align:center" id="anim-lbl">Building your meal...</div>
+
+    <svg id="anim-svg" width="260" height="260" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="160" cy="160" r="154" fill="#C49650" id="ap1" opacity="0"/>
+      <circle cx="160" cy="160" r="146" fill="#DDB870" id="ap2" opacity="0"/>
+      <circle cx="160" cy="160" r="138" fill="#EDD490" id="ap3" opacity="0"/>
+      <circle cx="160" cy="160" r="130" fill="#F5E8BC" stroke="#C49650" stroke-width="1" id="ap4" opacity="0"/>
+      <g id="asg"></g>
+      <g id="afg"></g>
+      <circle cx="160" cy="160" r="50" fill="#EDD490" stroke="#C49650" stroke-width="1.5" id="ac1" opacity="0"/>
+      <circle cx="160" cy="160" r="43" fill="#F0DF9C" id="ac2" opacity="0"/>
+      <g id="acg"></g>
+    </svg>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:260px;margin-top:10px">
+      <div style="background:#fff;border:1px solid #E8D5A8;border-radius:8px;padding:7px 4px 6px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:#D4600A;font-variant-numeric:tabular-nums" id="a-cal">0</div>
+        <div style="font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#7A6A55;margin-top:1px">kcal</div>
+        <div style="height:3px;background:#F2E8D4;border-radius:2px;margin-top:5px;overflow:hidden"><div id="af-cal" style="height:100%;border-radius:2px;width:0%;background:#5B8DD9;transition:width .6s ease-out"></div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E8D5A8;border-radius:8px;padding:7px 4px 6px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:#D4600A;font-variant-numeric:tabular-nums" id="a-pro">0g</div>
+        <div style="font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#7A6A55;margin-top:1px">protein</div>
+        <div style="height:3px;background:#F2E8D4;border-radius:2px;margin-top:5px;overflow:hidden"><div id="af-pro" style="height:100%;border-radius:2px;width:0%;background:#C2781A;transition:width .6s ease-out"></div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E8D5A8;border-radius:8px;padding:7px 4px 6px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:#D4600A;font-variant-numeric:tabular-nums" id="a-carb">0g</div>
+        <div style="font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#7A6A55;margin-top:1px">carbs</div>
+        <div style="height:3px;background:#F2E8D4;border-radius:2px;margin-top:5px;overflow:hidden"><div id="af-carb" style="height:100%;border-radius:2px;width:0%;background:#E8A020;transition:width .6s ease-out"></div></div>
+      </div>
+      <div style="background:#fff;border:1px solid #E8D5A8;border-radius:8px;padding:7px 4px 6px;text-align:center">
+        <div style="font-size:14px;font-weight:700;color:#D4600A;font-variant-numeric:tabular-nums" id="a-fib">0g</div>
+        <div style="font-size:8px;text-transform:uppercase;letter-spacing:.5px;color:#7A6A55;margin-top:1px">fiber</div>
+        <div style="height:3px;background:#F2E8D4;border-radius:2px;margin-top:5px;overflow:hidden"><div id="af-fib" style="height:100%;border-radius:2px;width:0%;background:#2B7A5E;transition:width .6s ease-out"></div></div>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:8px">
+      <span style="font-size:12px;color:#7A6A55">total</span>
+      <span style="font-size:28px;font-weight:800;color:#D4600A;letter-spacing:-1px;font-variant-numeric:tabular-nums;min-width:72px" id="a-price">₹0</span>
+      <span style="font-size:11px;color:#7A6A55" id="a-items">0 items</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.5 4.5H15l-3.75 2.75 1.5 4.5L9 11l-3.75 2.75 1.5-4.5L3 6.5h4.5L9 2z" stroke="#D4600A" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    </div>
+    <div><p>Build your own plate</p><span>No fixed combos, ever</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#D4600A" stroke-width="1.3"/><path d="M6 9l2 2 4-4" stroke="#D4600A" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div><p>Pay for what you pick</p><span>Not a rupee more</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="4" width="12" height="10" rx="2" stroke="#D4600A" stroke-width="1.3"/><path d="M6 8h6M6 11h4" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/></svg>
+    </div>
+    <div><p>Know what you eat</p><span>Calories &amp; macros on every item</span></div>
+  </div>
+  <div class="trust-item">
+    <div class="trust-icon">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#D4600A" stroke-width="1.3"/><path d="M6 7c0-1.1.9-2 2-2h.5a1.5 1.5 0 011 2.6L9 8.5V10" stroke="#D4600A" stroke-width="1.2" stroke-linecap="round"/><circle cx="9" cy="12.5" r=".75" fill="#D4600A"/></svg>
+    </div>
+    <div><p>AI meal expert</p><span>Smart suggestions based on your habits</span></div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="how-wrap" id="how-it-works">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-eyebrow">How it works</div>
+    <h2 class="sec-h2">Three steps to a better meal</h2>
+    <p class="sec-sub">No menus to scroll through. No combos you didn't ask for. Just your food.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="9" stroke="#D4600A" stroke-width="1.5"/><path d="M7 11h8M11 7v8" stroke="#D4600A" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Pick your items</h3>
+        <p>Choose from dal, sabzi, roti, rice, sides and more. Mix and match freely — there are no fixed combos here.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><rect x="3" y="5" width="16" height="12" rx="2.5" stroke="#D4600A" stroke-width="1.5"/><path d="M7 9h8M7 13h5" stroke="#D4600A" stroke-width="1.4" stroke-linecap="round"/></svg>
+        </div>
+        <h3>See nutrition &amp; price live</h3>
+        <p>Calories, protein, carbs and fiber update as you build. Your total updates with every item — no surprises at checkout.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 4c-3.9 0-7 3.1-7 7s3.1 7 7 7 7-3.1 7-7" stroke="#D4600A" stroke-width="1.5" stroke-linecap="round"/><path d="M15 4h3v3" stroke="#D4600A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Pickup or delivery</h3>
+        <p>Walk in and collect your ready meal, or get it delivered. Pay via UPI or your EazyMeals wallet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <h2>Stop paying for meals<br><span>you didn't choose.</span></h2>
+    <p>Join 2,400+ working professionals in Hyderabad who eat better, spend less, and actually know what's on their plate.</p>
+    <button class="band-cta" id="band-build-btn">
+      Build my first meal
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="#1A1A1A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="band-sub">Takes 2 minutes. No credit card needed.</div>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;flex-shrink:0">
+    <div class="offer-box">
+      <div class="ob-pre">Launch offer</div>
+      <div class="ob-code">EAZY10</div>
+      <div class="ob-disc">10% off your first meal</div>
+      <div class="ob-limit">Limited time only</div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-wrap">
+  <div style="max-width:1100px;margin:0 auto;padding:72px 48px">
+    <div class="sec-eyebrow">Got questions?</div>
+    <h2 class="sec-h2" style="font-size:28px">We've got answers.</h2>
+    <div class="faq-grid" id="faq-grid">
+      <div class="faq-item" data-a="We currently deliver across Hyderabad. Enter your pincode at checkout to confirm availability in your area.">
+        <h4>Which areas do you deliver to? <span class="faq-plus">+</span></h4>
+        <div class="faq-ans">We currently deliver across Hyderabad. Enter your pincode at checkout to confirm availability in your area.</div>
+      </div>
+      <div class="faq-item" data-a="Yes — you can cancel or modify your order up to 30 minutes before the scheduled preparation time. No questions asked.">
+        <h4>Can I cancel or change my order? <span class="faq-plus">+</span></h4>
+        <div class="faq-ans">Yes — you can cancel or modify your order up to 30 minutes before the scheduled preparation time. No questions asked.</div>
+      </div>
+      <div class="faq-item" data-a="Every meal is prepared fresh by our cloud kitchen partners on the day of your order. We don't store or serve pre-cooked food.">
+        <h4>How fresh is the food? <span class="faq-plus">+</span></h4>
+        <div class="faq-ans">Every meal is prepared fresh by our cloud kitchen partners on the day of your order. We don't store or serve pre-cooked food.</div>
+      </div>
+      <div class="faq-item" data-a="None at all. EazyMeals is pay-per-meal. Order when you want, skip when you don't. No subscription, no lock-in.">
+        <h4>Is there a subscription or lock-in? <span class="faq-plus">+</span></h4>
+        <div class="faq-ans">None at all. EazyMeals is pay-per-meal. Order when you want, skip when you don't. No subscription, no lock-in.</div>
+      </div>
+      <div class="faq-item" data-a="We accept all UPI apps (GPay, PhonePe, Paytm) and your EazyMeals wallet, which you can top up for faster checkout.">
+        <h4>What payment methods do you accept? <span class="faq-plus">+</span></h4>
+        <div class="faq-ans">We accept all UPI apps (GPay, PhonePe, Paytm) and your EazyMeals wallet, which you can top up for faster checkout.</div>
+      </div>
+      <div class="faq-item" data-a="Yes — you can schedule meals up to 7 days in advance. Set a time, choose pickup or delivery, and your meal will be ready when you need it.">
+        <h4>Can I schedule meals in advance? <span class="faq-plus">+</span></h4>
+        <div class="faq-ans">Yes — you can schedule meals up to 7 days in advance. Set a time, choose pickup or delivery, and your meal will be ready when you need it.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-logo">
+    <div class="footer-logo-mark">
+      <svg width="14" height="14" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" fill="#FBF5EB" stroke="#E8C070" stroke-width=".6"/><circle cx="9" cy="9" r="4.5" fill="#F0D060" stroke="#D4A030" stroke-width=".5"/><circle cx="9" cy="9" r="2" fill="#D4A030"/></svg>
+    </div>
+    <span><b>Eazy</b>Meals</span>
+  </div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">How it works</a>
+    <a href="#">Contact</a>
+    <a href="#">Privacy policy</a>
+    <a href="#">Instagram</a>
+  </div>
+  <div class="footer-copy">© 2025 EazyMeals. Hyderabad.</div>
+</footer>
+
+<!-- MEAL BUILDER MODAL -->
+<div class="modal-bg" id="meal-modal" style="align-items:center;justify-content:center;padding:16px">
+  <div id="meal-modal-box" style="background:#fff;border-radius:20px;width:900px;max-width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.22);position:relative">
+    <!-- top-right close button -->
+    <button id="mb-close-x" style="position:absolute;top:10px;right:12px;z-index:10;width:28px;height:28px;border-radius:50%;border:1px solid #E8C090;background:#FBF5EB;color:#7A6A55;font-size:16px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;line-height:1">×</button>
+    <div id="mb-smart-strips" style="display:flex;gap:8px;padding:14px 20px 0;flex-wrap:wrap;padding-right:48px"></div>
+    <div style="display:grid;grid-template-columns:1fr 300px;flex:1;overflow:hidden;min-height:0">
+      <div style="display:flex;flex-direction:column;border-right:1px solid #E8D5A8;overflow:hidden">
+        <div style="padding:10px 20px 6px;border-bottom:1px solid #F2E8D4">
+          <div style="font-size:10px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#7A6A55;margin-bottom:6px">Nutrition filter</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap" id="mb-nutri-filters">
+            <button class="mb-nf on" data-f="">All</button>
+            <button class="mb-nf" data-f="protein">💪 High protein</button>
+            <button class="mb-nf" data-f="fiber">🌿 High fiber</button>
+            <button class="mb-nf" data-f="lowcarb">🥗 Low carb</button>
+          </div>
+        </div>
+        <div style="padding:8px 20px 6px;border-bottom:1px solid #F2E8D4;display:flex;gap:6px;flex-wrap:wrap" id="mb-cats">
+          <button class="mb-cat on" data-c="all">All</button>
+          <button class="mb-cat" data-c="staple">Staples</button>
+          <button class="mb-cat" data-c="dal">Dal</button>
+          <button class="mb-cat" data-c="sabzi">Sabzi</button>
+          <button class="mb-cat" data-c="sides">Sides</button>
+          <button class="mb-cat" data-c="sweet">Sweet</button>
+        </div>
+        <div style="overflow-y:auto;padding:12px 20px;flex:1" id="mb-items-grid"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;background:#FDFAF5;overflow:hidden">
+        <div style="flex:1;overflow-y:auto;padding:14px 16px 0;display:flex;flex-direction:column;align-items:center">
+          <div id="mb-item-lbl" style="font-size:11px;font-weight:600;color:#D4600A;background:#FEF0E7;border:1px solid #E8C090;border-radius:20px;padding:3px 12px;min-height:22px;min-width:140px;text-align:center;margin-bottom:8px">Your plate</div>
+          <svg id="mb-plate" width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="120" cy="120" r="114" fill="#C49650"/>
+            <circle cx="120" cy="120" r="108" fill="#DDB870"/>
+            <circle cx="120" cy="120" r="102" fill="#EDD490"/>
+            <circle cx="120" cy="120" r="96" fill="#F5E8BC" stroke="#C49650" stroke-width=".7"/>
+            <g id="mb-slots"></g>
+            <g id="mb-food"></g>
+            <circle cx="120" cy="120" r="37" fill="#EDD490" stroke="#C49650" stroke-width="1.2"/>
+            <circle cx="120" cy="120" r="31" fill="#F0DF9C"/>
+            <g id="mb-centre"></g>
+          </svg>
+          <div style="width:100%;margin-top:10px">
+            <div style="font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#7A6A55;margin-bottom:6px">Today's nutrition snapshot</div>
+            <div class="mb-mrow"><span class="mb-mlbl">Calories</span><div class="mb-mtrack"><div class="mb-mfill" id="mb-f-cal" style="background:#5B8DD9"></div></div><span class="mb-mval" id="mb-v-cal">0</span></div>
+            <div class="mb-mrow"><span class="mb-mlbl">Protein</span><div class="mb-mtrack"><div class="mb-mfill" id="mb-f-pro" style="background:#C2781A"></div></div><span class="mb-mval" id="mb-v-pro">0g</span></div>
+            <div class="mb-mrow"><span class="mb-mlbl">Carbs</span><div class="mb-mtrack"><div class="mb-mfill" id="mb-f-carb" style="background:#E8A020"></div></div><span class="mb-mval" id="mb-v-carb">0g</span></div>
+            <div class="mb-mrow"><span class="mb-mlbl">Fiber</span><div class="mb-mtrack"><div class="mb-mfill" id="mb-f-fib" style="background:#2B7A5E"></div></div><span class="mb-mval" id="mb-v-fib">0g</span></div>
+          </div>
+        </div>
+        <div style="border-top:1px solid #E8D5A8;padding:12px 16px;background:#fff">
+          <div style="font-size:10px;color:#7A6A55;margin-bottom:8px;text-align:center">Min. order ₹100 · Free delivery on subscriptions</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px">
+            <span style="font-size:11px;color:#7A6A55" id="mb-count-lbl">0 items</span>
+            <div style="display:flex;gap:6px;align-items:center">
+              <button id="mb-fav-load-btn" style="font-size:11px;color:#D4600A;background:none;border:none;cursor:pointer;font-family:inherit;display:none">♡ Load saved</button>
+              <button id="mb-fav-save-btn" style="font-size:11px;color:#D4600A;background:none;border:none;cursor:pointer;font-family:inherit;display:none">🤍 Save meal</button>
+              <button id="mb-clear-btn" style="font-size:11px;color:#993C1D;background:#FCEBEB;border:1px solid #F09595;border-radius:6px;padding:3px 10px;cursor:pointer;font-family:inherit">Clear all</button>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+            <span style="font-size:13px;font-weight:600;color:#1A1A1A">Total</span>
+            <span style="font-size:22px;font-weight:800;color:#D4600A;letter-spacing:-0.5px;font-variant-numeric:tabular-nums" id="mb-total">₹0</span>
+          </div>
+          <div id="mb-min-warn" style="font-size:10px;color:#993C1D;background:#FEF0E7;padding:4px 8px;border-radius:6px;margin-bottom:8px;display:none">Min. order ₹100 — add a bit more</div>
+          <button id="mb-checkout-btn" style="width:100%;padding:12px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit" disabled>Add items to your plate</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-bg" id="checkout-modal" style="align-items:center;justify-content:center">
+  <div style="background:#fff;border-radius:18px;width:500px;max-width:95%;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.18);position:relative">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:1px solid #E8D5A8;position:sticky;top:0;background:#fff;z-index:2">
+      <h3 style="font-size:17px;font-weight:700;color:#1A1A1A;letter-spacing:-0.3px">Checkout</h3>
+      <button id="checkout-close" style="width:28px;height:28px;border-radius:50%;border:1px solid #E8C090;background:#FBF5EB;color:#7A6A55;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit">×</button>
+    </div>
+    <div style="padding:20px 22px 24px" id="checkout-body"></div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="pm-bg" id="profile-modal">
+  <div class="pm-box">
+    <div class="pm-header">
+      <h3 id="pm-title">My Orders</h3>
+      <button class="pm-close" id="pm-close">×</button>
+    </div>
+    <div class="pm-body" id="pm-body"></div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-bg" id="login-modal">
+  <div class="modal-box" style="position:relative">
+    <button class="modal-close" id="login-close">×</button>
+    <h3>Welcome back</h3>
+    <div class="modal-sub">Log in to your EazyMeals account</div>
+    <div style="display:flex;gap:0;margin-bottom:16px;border-radius:8px;overflow:hidden;border:1px solid #E8C090">
+      <button class="login-tab on" data-t="pw" style="flex:1;padding:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;background:#FEF0E7;color:#D4600A">Password</button>
+      <button class="login-tab" data-t="otp" style="flex:1;padding:8px;border:none;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;background:#fff;color:#7A6A55;border-left:1px solid #E8C090">Phone & OTP</button>
+    </div>
+    <div class="modal-err" id="login-err"></div>
+    <div id="login-pw-fields">
+      <div class="modal-field">
+        <label>Email address</label>
+        <input type="email" id="login-user" placeholder="e.g. amit@gmail.com" autocomplete="email"/>
+      </div>
+      <div class="modal-field">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="Enter your password" autocomplete="current-password"/>
+      </div>
+    </div>
+    <div id="login-otp-fields" style="display:none">
+      <div class="modal-field">
+        <label>Mobile number</label>
+        <div style="display:flex;gap:8px">
+          <input type="tel" id="login-phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" style="flex:1;padding:10px 13px;border:1.5px solid #E8C090;border-radius:9px;font-size:14px;font-family:inherit;outline:none;background:#FBF5EB"/>
+          <button id="send-otp-btn" style="padding:10px 14px;background:#D4600A;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">Send OTP</button>
+        </div>
+      </div>
+      <div class="modal-field" id="otp-input-wrap" style="display:none">
+        <label>Enter OTP</label>
+        <input type="text" id="login-otp" placeholder="6-digit OTP" maxlength="6" inputmode="numeric"/>
+        <div style="font-size:11px;color:#2B7A5E;margin-top:4px">OTP sent to your number (demo: use 123456)</div>
+      </div>
+    </div>
+    <button class="modal-cta" id="login-submit">Log in</button>
+    <div class="modal-switch">Don't have an account? <a id="switch-to-signup">Sign up free</a></div>
+  </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+<div class="modal-bg" id="signup-modal">
+  <div class="modal-box" style="position:relative">
+    <button class="modal-close" id="signup-close">×</button>
+    <h3>Create your account</h3>
+    <div class="modal-sub">Fresh meals, your way — starting now</div>
+    <div class="modal-err" id="signup-err">Please fill all fields.</div>
+    <div class="modal-field">
+      <label>Your name</label>
+      <input type="text" id="signup-name" placeholder="e.g. Amit Sharma" autocomplete="name"/>
+    </div>
+    <div class="modal-field">
+      <label>Email address</label>
+      <input type="email" id="signup-email" placeholder="e.g. amit@gmail.com" autocomplete="email"/>
+    </div>
+    <div class="modal-field">
+      <label>Mobile number <span style="color:#D4600A">*</span></label>
+      <input type="tel" id="signup-phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric"/>
+    </div>
+    <div class="modal-field">
+      <label>Password</label>
+      <input type="password" id="signup-pass" placeholder="Choose a password" autocomplete="new-password"/>
+    </div>
+    <button class="modal-cta" id="signup-submit">Create account</button>
+    <div class="modal-switch">Already have an account? <a id="switch-to-login">Log in</a></div>
+  </div>
+</div>
+
+<script>
+// ── AUTH STATE ─────────────────────────────────────────────
+var currentUser = null;
+
+function showNav() {
+  var nr = document.getElementById('nav-right');
+  if (currentUser) {
+    var initials = currentUser.name.split(' ').map(function(w){ return w[0]; }).join('').toUpperCase().slice(0,2);
+    nr.innerHTML =
+      '<div style="position:relative" id="user-menu-wrap">' +
+        '<div class="nav-user" id="user-menu-trigger" style="cursor:pointer;user-select:none">' +
+          '<div class="nav-avatar">' + initials + '</div>' +
+          '<span class="nav-username">Hi, ' + currentUser.name.split(' ')[0] + '</span>' +
+          '<svg width="12" height="12" viewBox="0 0 12 12" style="margin-left:2px"><path d="M2 4l4 4 4-4" stroke="#D4600A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>' +
+        '</div>' +
+        '<div id="user-dropdown" style="display:none;position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid #E8C090;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.12);min-width:200px;z-index:200;overflow:hidden">' +
+          '<div style="padding:10px 14px 8px;border-bottom:1px solid #F2E8D4">' +
+            '<div style="font-size:13px;font-weight:700;color:#1A1A1A">' + currentUser.name + '</div>' +
+            '<div style="font-size:11px;color:#7A6A55">@' + currentUser.username + '</div>' +
+          '</div>' +
+          '<button class="dd-item" data-page="addresses"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a5 5 0 00-5 5c0 3.5 5 8 5 8s5-4.5 5-8a5 5 0 00-5-5z" stroke="#7A6A55" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.5" stroke="#7A6A55" stroke-width="1.2"/></svg>Saved Addresses</button>' +
+          '<button class="dd-item" data-page="favourites"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 13s-6-3.5-6-7.5A3.5 3.5 0 018 2.5 3.5 3.5 0 0114 5.5C14 9.5 8 13 8 13z" stroke="#7A6A55" stroke-width="1.2" stroke-linejoin="round"/></svg>Favourites</button>' +
+          '<button class="dd-item" data-page="orders"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="2" y="2" width="12" height="12" rx="2" stroke="#7A6A55" stroke-width="1.2"/><path d="M5 6h6M5 9h4" stroke="#7A6A55" stroke-width="1.2" stroke-linecap="round"/></svg>My Orders</button>' +
+          '<button class="dd-item" data-page="payments"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><rect x="1" y="4" width="14" height="9" rx="2" stroke="#7A6A55" stroke-width="1.2"/><path d="M1 7h14" stroke="#7A6A55" stroke-width="1.2"/></svg>Payments</button>' +
+          '<button class="dd-item" data-page="subscriptions"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M8 2a6 6 0 100 12A6 6 0 008 2z" stroke="#7A6A55" stroke-width="1.2"/><path d="M8 5v3.5l2 1.2" stroke="#7A6A55" stroke-width="1.2" stroke-linecap="round"/></svg>My Subscriptions</button>' +
+          '<button class="dd-item" data-page="help"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="#7A6A55" stroke-width="1.2"/><path d="M6.5 6a1.5 1.5 0 013 .5c0 1-1.5 1.5-1.5 2.5M8 11.5v.3" stroke="#7A6A55" stroke-width="1.2" stroke-linecap="round"/></svg>Help &amp; Support</button>' +
+          '<div style="height:1px;background:#F2E8D4;margin:4px 0"></div>' +
+          '<button class="dd-item" data-page="logout" style="color:#993C1D"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M6 14H3a1 1 0 01-1-1V3a1 1 0 011-1h3M11 11l3-3-3-3M14 8H6" stroke="#993C1D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Log out</button>' +
+        '</div>' +
+      '</div>';
+    document.getElementById('user-menu-trigger').addEventListener('click', function(e){
+      e.stopPropagation();
+      var dd = document.getElementById('user-dropdown');
+      dd.style.display = dd.style.display === 'none' ? 'block' : 'none';
+    });
+    document.querySelectorAll('.dd-item').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        document.getElementById('user-dropdown').style.display = 'none';
+        var page = btn.getAttribute('data-page');
+        if (page === 'logout') { currentUser = null; showNav(); return; }
+        openProfileModal(page);
+      });
+    });
+  } else {
+    nr.innerHTML =
+      '<button class="btn-ghost" id="login-btn">Log in</button>' +
+      '<button class="btn-primary" id="signup-btn">Get started free</button>';
+    document.getElementById('login-btn').addEventListener('click', openLogin);
+    document.getElementById('signup-btn').addEventListener('click', openSignup);
+  }
+}
+
+document.addEventListener('click', function(){
+  var dd = document.getElementById('user-dropdown');
+  if (dd) dd.style.display = 'none';
+});
+
+function openLogin() {
+  document.getElementById('login-modal').classList.add('show');
+  document.getElementById('login-err').style.display='none';
+  document.getElementById('login-user').value='';
+  document.getElementById('login-pass').value='';
+  setTimeout(function(){ document.getElementById('login-user').focus(); }, 100);
+}
+function openSignup() {
+  document.getElementById('signup-modal').classList.add('show');
+  document.getElementById('signup-err').style.display='none';
+  document.getElementById('signup-name').value='';
+  document.getElementById('signup-email').value='';
+  document.getElementById('signup-phone').value='';
+  document.getElementById('signup-pass').value='';
+  setTimeout(function(){ document.getElementById('signup-name').focus(); }, 100);
+}
+function closeAll() {
+  document.getElementById('login-modal').classList.remove('show');
+  document.getElementById('signup-modal').classList.remove('show');
+}
+
+document.getElementById('login-close').addEventListener('click', closeAll);
+document.getElementById('signup-close').addEventListener('click', closeAll);
+document.getElementById('login-modal').addEventListener('click', function(e){ if(e.target===this) closeAll(); });
+document.getElementById('signup-modal').addEventListener('click', function(e){ if(e.target===this) closeAll(); });
+document.getElementById('switch-to-signup').addEventListener('click', function(){ closeAll(); openSignup(); });
+document.getElementById('switch-to-login').addEventListener('click', function(){ closeAll(); openLogin(); });
+
+// login tab switching
+var activeLoginTab = 'pw';
+document.querySelectorAll('.login-tab').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    activeLoginTab = btn.getAttribute('data-t');
+    document.querySelectorAll('.login-tab').forEach(function(b){
+      var on = b.getAttribute('data-t') === activeLoginTab;
+      b.style.background = on ? '#FEF0E7' : '#fff';
+      b.style.color = on ? '#D4600A' : '#7A6A55';
+      b.classList.toggle('on', on);
+    });
+    document.getElementById('login-pw-fields').style.display = activeLoginTab === 'pw' ? 'block' : 'none';
+    document.getElementById('login-otp-fields').style.display = activeLoginTab === 'otp' ? 'block' : 'none';
+    document.getElementById('login-err').style.display = 'none';
+  });
+});
+
+// OTP flow
+var otpSent = false;
+var generatedOtp = '123456';
+document.getElementById('send-otp-btn').addEventListener('click', function(){
+  var phone = document.getElementById('login-phone').value.trim();
+  var err = document.getElementById('login-err');
+  if (!/^\d{10}$/.test(phone)) { err.textContent='Enter a valid 10-digit mobile number.'; err.style.display='block'; return; }
+  err.style.display='none';
+  otpSent = true;
+  document.getElementById('otp-input-wrap').style.display = 'block';
+  document.getElementById('send-otp-btn').textContent = 'Resend';
+  document.getElementById('login-otp').value = '';
+  document.getElementById('login-otp').focus();
+});
+
+document.getElementById('login-submit').addEventListener('click', function(){
+  var err = document.getElementById('login-err');
+  if (activeLoginTab === 'otp') {
+    if (!otpSent) { err.textContent='Please send an OTP first.'; err.style.display='block'; return; }
+    var otp = document.getElementById('login-otp').value.trim();
+    var phone = document.getElementById('login-phone').value.trim();
+    if (otp !== generatedOtp) { err.textContent='Incorrect OTP. Demo OTP is 123456.'; err.style.display='block'; return; }
+    currentUser = { name: 'User '+phone.slice(-4), username: phone, phone: phone };
+    closeAll(); showNav();
+  } else {
+    var u = document.getElementById('login-user').value.trim();
+    var p = document.getElementById('login-pass').value;
+    if (!u || !p) { err.textContent='Please enter your email and password.'; err.style.display='block'; return; }
+    if (!u.includes('@')) { err.textContent='Please enter a valid email address.'; err.style.display='block'; return; }
+    var emailPrefix = u.split('@')[0];
+    var displayName = emailPrefix
+      .replace(/[._\-]/g, ' ')
+      .replace(/\b\w/g, function(c){ return c.toUpperCase(); });
+    currentUser = { name: displayName, username: u, email: u, phone: '' };
+    closeAll(); showNav();
+  }
+});
+
+document.getElementById('signup-submit').addEventListener('click', function(){
+  var name  = document.getElementById('signup-name').value.trim();
+  var email = document.getElementById('signup-email').value.trim();
+  var phone = document.getElementById('signup-phone').value.trim();
+  var pass  = document.getElementById('signup-pass').value;
+  var err   = document.getElementById('signup-err');
+  if (!name || !email || !phone || !pass) { err.textContent='Please fill all fields.'; err.style.display='block'; return; }
+  if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent='Enter a valid email address.'; err.style.display='block'; return; }
+  if (!/^\d{10}$/.test(phone)) { err.textContent='Enter a valid 10-digit mobile number.'; err.style.display='block'; return; }
+  currentUser = { name: name, username: email, phone: phone, email: email };
+  closeAll(); showNav();
+});
+
+// allow enter key in modals
+document.getElementById('login-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('login-submit').click(); });
+document.getElementById('signup-pass').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('signup-submit').click(); });
+document.getElementById('login-otp').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('login-submit').click(); });
+
+// block non-numeric in phone inputs
+['login-phone','signup-phone'].forEach(function(id){
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.addEventListener('keydown', function(e){
+    var allowed = ['Backspace','Delete','ArrowLeft','ArrowRight','Tab','Home','End'];
+    if (allowed.indexOf(e.key) === -1 && !/^\d$/.test(e.key)) e.preventDefault();
+  });
+  el.addEventListener('input', function(){
+    el.value = el.value.replace(/\D/g,'').slice(0,10);
+  });
+});
+
+// wire initial nav buttons
+document.getElementById('login-btn').addEventListener('click', openLogin);
+document.getElementById('signup-btn').addEventListener('click', openSignup);
+
+// ── MEAL BUILDER MODAL ────────────────────────────────────
+var MB_NS = 'http://www.w3.org/2000/svg';
+var MB_ITEMS = [
+  {id:'roti',   name:'Roti',        cat:'staple', price:6,  cal:80,  pro:2.5, carb:16, fib:1.5, center:true,
+   svg:'<circle cx="22" cy="22" r="20" fill="#F5DFA0" stroke="#C4A03A" stroke-width="1"/><circle cx="22" cy="22" r="13" fill="#EDD080" stroke="#C4A03A" stroke-width=".7"/><circle cx="22" cy="22" r="6" fill="#F0D070"/>'},
+  {id:'rice',   name:'Rice',        cat:'staple', price:20, cal:130, pro:2.7, carb:28, fib:0.4, center:true,
+   svg:'<ellipse cx="22" cy="22" rx="19" ry="12" fill="#F2E8C8" stroke="#C9A86C" stroke-width="1"/><ellipse cx="14" cy="19" rx="3" ry="1.5" fill="#fff" stroke="#D4C090" stroke-width=".4"/><ellipse cx="22" cy="16" rx="3" ry="1.5" fill="#fff" stroke="#D4C090" stroke-width=".4"/><ellipse cx="30" cy="19" rx="3" ry="1.5" fill="#fff" stroke="#D4C090" stroke-width=".4"/><ellipse cx="18" cy="26" rx="3" ry="1.5" fill="#fff" stroke="#D4C090" stroke-width=".4"/><ellipse cx="27" cy="26" rx="3" ry="1.5" fill="#fff" stroke="#D4C090" stroke-width=".4"/>'},
+  {id:'dal',    name:'Dal tadka',   cat:'dal',    price:25, cal:90,  pro:6.0, carb:12, fib:3.0,
+   svg:'<circle cx="22" cy="22" r="20" fill="#E8961A" stroke="#B07010" stroke-width="1"/><circle cx="22" cy="22" r="13" fill="#F0A830"/><circle cx="16" cy="17" r="2.5" fill="#7B4A00"/><circle cx="22" cy="14" r="2.5" fill="#7B4A00"/><circle cx="28" cy="17" r="2.5" fill="#7B4A00"/><path d="M13 27 Q22 23 31 27" stroke="#7B4A00" stroke-width="1" fill="none" stroke-linecap="round"/>'},
+  {id:'rajma',  name:'Rajma',       cat:'dal',    price:35, cal:110, pro:8.0, carb:18, fib:5.0,
+   svg:'<circle cx="22" cy="22" r="20" fill="#7B2200" stroke="#5A1500" stroke-width="1"/><ellipse cx="16" cy="18" rx="5" ry="3.5" fill="#C04020" stroke="#5A1500" stroke-width=".4" transform="rotate(-15 16 18)"/><ellipse cx="26" cy="16" rx="5" ry="3.5" fill="#C04020" stroke="#5A1500" stroke-width=".4" transform="rotate(12 26 16)"/><ellipse cx="21" cy="27" rx="5" ry="3.5" fill="#C04020" stroke="#5A1500" stroke-width=".4"/>'},
+  {id:'rasam',  name:'Rasam',       cat:'dal',    price:20, cal:30,  pro:1.5, carb:5,  fib:1.0,
+   svg:'<circle cx="22" cy="22" r="20" fill="#C0392B" stroke="#922B21" stroke-width="1"/><circle cx="22" cy="22" r="13" fill="#E74C3C" stroke="none"/><circle cx="17" cy="18" r="2" fill="#922B21"/><circle cx="27" cy="18" r="2" fill="#922B21"/><path d="M14 26 Q22 30 30 26" stroke="#922B21" stroke-width="1" fill="none" stroke-linecap="round"/>'},
+  {id:'palak',  name:'Palak sabzi', cat:'sabzi',  price:35, cal:70,  pro:4.0, carb:8,  fib:3.5,
+   svg:'<circle cx="22" cy="22" r="20" fill="#2E7D32" stroke="#1B5E20" stroke-width="1"/><ellipse cx="19" cy="21" rx="9" ry="6" fill="#43A047"/><path d="M11 21 Q19 14 25 21" stroke="#81C784" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="29" cy="16" r="3.5" fill="#C8E6C9"/>'},
+  {id:'aloo',   name:'Aloo gobi',   cat:'sabzi',  price:30, cal:120, pro:3.0, carb:22, fib:3.0,
+   svg:'<circle cx="22" cy="22" r="20" fill="#FDD835" stroke="#F9A825" stroke-width="1"/><circle cx="15" cy="16" r="6" fill="#F5F5F5" stroke="#E0E0E0" stroke-width=".7"/><circle cx="27" cy="16" r="5.5" fill="#F5F5F5" stroke="#E0E0E0" stroke-width=".7"/><circle cx="21" cy="27" r="5.5" fill="#F5F5F5" stroke="#E0E0E0" stroke-width=".7"/>'},
+  {id:'raita',  name:'Raita',       cat:'sides',  price:5,  cal:60,  pro:4.0, carb:5,  fib:0.3,
+   svg:'<circle cx="22" cy="22" r="20" fill="#F8F8F0" stroke="#D0CCA0" stroke-width="1"/><circle cx="22" cy="22" r="13" fill="#FAFAF5"/><circle cx="17" cy="18" r="3" fill="#E53935"/><circle cx="27" cy="22" r="2.5" fill="#43A047"/><circle cx="20" cy="28" r="2" fill="#FF8F00"/>'},
+  {id:'salad',  name:'Salad',       cat:'sides',  price:5,  cal:35,  pro:1.5, carb:6,  fib:2.5,
+   svg:'<circle cx="22" cy="22" r="20" fill="#C8E6C9" stroke="#66BB6A" stroke-width="1"/><ellipse cx="16" cy="18" rx="5" ry="3" fill="#E53935"/><ellipse cx="27" cy="17" rx="5" ry="3" fill="#FF8F00"/><ellipse cx="14" cy="27" rx="5" ry="3" fill="#66BB6A"/><ellipse cx="26" cy="27" rx="5" ry="3" fill="#43A047"/><ellipse cx="22" cy="22" rx="4" ry="2.5" fill="#F9A825"/>'},
+  {id:'pickle', name:'Pickle',      cat:'sides',  price:5,  cal:15,  pro:0.3, carb:2,  fib:0.5,
+   svg:'<circle cx="22" cy="22" r="20" fill="#FFFDE7" stroke="#F9A825" stroke-width="1"/><ellipse cx="15" cy="18" rx="7" ry="2.8" fill="#F9C74F" stroke="#E6A800" stroke-width=".6" transform="rotate(-18 15 18)"/><ellipse cx="27" cy="15" rx="7" ry="2.8" fill="#F9C74F" stroke="#E6A800" stroke-width=".6" transform="rotate(12 27 15)"/><ellipse cx="26" cy="27" rx="7" ry="2.8" fill="#F9C74F" stroke="#E6A800" stroke-width=".6" transform="rotate(-8 26 27)"/>'},
+  {id:'papad',  name:'Papad',       cat:'sides',  price:5,  cal:45,  pro:2.0, carb:7,  fib:0.8,
+   svg:'<circle cx="22" cy="22" r="20" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.2" stroke-dasharray="3.5,2"/><circle cx="22" cy="22" r="12" fill="none" stroke="#F9A825" stroke-width=".6" stroke-dasharray="2,2"/><circle cx="22" cy="3" r="1.8" fill="#F9A825"/><circle cx="35" cy="10" r="1.8" fill="#F9A825"/><circle cx="41" cy="22" r="1.8" fill="#F9A825"/><circle cx="35" cy="34" r="1.8" fill="#F9A825"/><circle cx="22" cy="41" r="1.8" fill="#F9A825"/><circle cx="9" cy="34" r="1.8" fill="#F9A825"/><circle cx="3" cy="22" r="1.8" fill="#F9A825"/><circle cx="9" cy="10" r="1.8" fill="#F9A825"/>'},
+  {id:'halwa',  name:'Halwa',       cat:'sweet',  price:30, cal:180, pro:2.0, carb:32, fib:1.0,
+   svg:'<circle cx="22" cy="22" r="20" fill="#FF8F00" stroke="#E65100" stroke-width="1"/><path d="M9 20 Q22 10 35 20 Q22 35 9 20Z" fill="#FFA726"/><circle cx="22" cy="18" r="5" fill="#FFD54F"/>'},
+  {id:'kheer',  name:'Kheer',       cat:'sweet',  price:30, cal:160, pro:4.0, carb:28, fib:0.3,
+   svg:'<circle cx="22" cy="22" r="20" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1"/><circle cx="22" cy="22" r="13" fill="#FFF8F0"/><circle cx="16" cy="17" r="3" fill="#FF8F00"/><circle cx="27" cy="19" r="2.2" fill="#FF8F00"/><circle cx="19" cy="28" r="2.5" fill="#FF8F00"/>'}
+];
+
+var MB_SLOTS = (function(){
+  var arr=[], R=72, sa=-Math.PI/2;
+  for(var i=0;i<6;i++){
+    var a=sa+i*(2*Math.PI/6);
+    arr.push({x:Math.round(120+R*Math.cos(a)), y:Math.round(120+R*Math.sin(a)), r:21});
+  }
+  return arr;
+})();
+
+var MB_NUTRI_FILTERS = {
+  protein: function(it){ return it.pro >= 4; },
+  fiber:   function(it){ return it.fib >= 2.5; },
+  lowcarb: function(it){ return it.carb <= 10; },
+  light:   function(it){ return it.cal <= 70; }
+};
+
+var MB_MMAX = {cal:800, pro:40, carb:120, fib:20};
+
+var MB_SUGGESTIONS = [
+  {name:'Hyderabadi Power Bowl', desc:'Rajma · Rice · Palak · Raita · Papad', items:{rajma:1,rice:1,palak:1,raita:1,papad:1}, tags:['High protein','~370 kcal','₹100']},
+  {name:'Light & Lean Thali',    desc:'Salad · Raita · Roti ×2 · Dal · Aloo · Papad · Rice', items:{salad:1,raita:1,roti:2,dal:1,aloo:1,papad:1,rice:1}, tags:['Balanced','~460 kcal','₹102']},
+  {name:'Comfort Classic',       desc:'Dal · Rice · Aloo gobi · Papad · Palak', items:{dal:1,rice:1,aloo:1,papad:1,palak:1}, tags:['Homestyle','~365 kcal','₹115']}
+];
+
+var MB_PREV_MEAL = {dal:1, roti:2, palak:1, raita:1, kheer:1}; // ₹107
+
+var mbSel = {}; // {itemId: count}
+var mbCat = 'all';
+var mbNutri = '';
+
+function mbG(id){ return document.getElementById(id); }
+
+function mbTotals() {
+  var t = {price:0, cal:0, pro:0, carb:0, fib:0, count:0, items:0};
+  Object.keys(mbSel).forEach(function(id){
+    var qty = mbSel[id];
+    var it = MB_ITEMS.find(function(i){ return i.id===id; });
+    t.price += it.price * qty;
+    t.cal   += it.cal   * qty;
+    t.pro   += it.pro   * qty;
+    t.carb  += it.carb  * qty;
+    t.fib   += it.fib   * qty;
+    t.count += qty;
+    t.items++;
+  });
+  return t;
+}
+
+function mbDrawFood(name, x, y, r) {
+  var it = MB_ITEMS.find(function(i){ return i.name===name||i.id===name; });
+  if (!it) return '';
+  var scale = r / 22;
+  return '<g transform="translate('+(x-22*scale)+','+(y-22*scale)+') scale('+scale+')">'+it.svg+'</g>';
+}
+
+function mbDrawRiceCentre(cx, cy, R) {
+  var s='', bx=cx, by=cy+R*0.25, bw=R*1.5, bh=R*0.5, hh=R*0.9;
+  s+='<ellipse cx="'+bx+'" cy="'+(by+bh*0.15)+'" rx="'+(bw*0.52)+'" ry="'+(bh*0.28)+'" fill="#E8C87A" stroke="#C4965A" stroke-width="0.8"/>';
+  s+='<path d="M'+(bx-bw*0.52)+' '+by+' Q'+bx+' '+(by+bh)+' '+(bx+bw*0.52)+' '+by+' Z" fill="#D4A850" stroke="#C4965A" stroke-width="0.6"/>';
+  s+='<ellipse cx="'+bx+'" cy="'+by+'" rx="'+(bw*0.52)+'" ry="'+(bh*0.2)+'" fill="#EDD890" stroke="#C4965A" stroke-width="0.6"/>';
+  [[0.14,5],[-0.14,4],[0,3],[-0.06,2.5],[0.1,2]].forEach(function(row,ri){
+    var baseY=by+row[0]*hh, grains=Math.round(row[1]*2);
+    for(var g=0;g<grains;g++){
+      var t2=grains===1?0.5:g/(grains-1);
+      var gx=(bx-R*0.55)+t2*R*1.1;
+      var angle=(t2-0.5)*20+(Math.sin(g*5)*8);
+      s+='<ellipse cx="'+gx.toFixed(1)+'" cy="'+baseY.toFixed(1)+'" rx="'+(R*0.085).toFixed(1)+'" ry="'+(R*0.038).toFixed(1)+'" fill="#FAFAF0" stroke="#D4C090" stroke-width="0.3" transform="rotate('+angle.toFixed(1)+','+gx.toFixed(1)+','+baseY.toFixed(1)+')" />';
+    }
+  });
+  return s;
+}
+
+function mbRenderPlate() {
+  var sg = mbG('mb-slots'), fg = mbG('mb-food'), cg = mbG('mb-centre');
+  if (!sg) return;
+  sg.innerHTML=''; fg.innerHTML=''; cg.innerHTML='';
+
+  var centreIds = ['roti','rice'].filter(function(id){ return mbSel[id]; });
+  var sideIds = Object.keys(mbSel).filter(function(id){ return id!=='roti'&&id!=='rice'; });
+  var slotIdx = 0;
+
+  MB_SLOTS.forEach(function(sl, i){
+    var itemId = sideIds[i] || null;
+    var qty = itemId ? mbSel[itemId] : 0;
+    sg.innerHTML += '<circle cx="'+sl.x+'" cy="'+sl.y+'" r="'+sl.r+'" fill="'+(itemId?'#F5E8BC':'#E0C888')+'" stroke="#C49650" stroke-width="0.8"/>';
+    if (itemId) {
+      var it = MB_ITEMS.find(function(x){ return x.id===itemId; });
+      fg.innerHTML += mbDrawFood(itemId, sl.x, sl.y, sl.r-2);
+      var lbl = it.name.split(' ')[0];
+      fg.innerHTML += '<text x="'+sl.x+'" y="'+(sl.y+sl.r+10)+'" text-anchor="middle" font-size="7" fill="#8B6530" font-family="Inter,sans-serif">'+lbl+'</text>';
+      if (qty > 1) {
+        fg.innerHTML += '<circle cx="'+(sl.x+sl.r-4)+'" cy="'+(sl.y-sl.r+4)+'" r="7" fill="#D4600A"/>';
+        fg.innerHTML += '<text x="'+(sl.x+sl.r-4)+'" y="'+(sl.y-sl.r+8)+'" text-anchor="middle" font-size="8" font-weight="700" fill="#fff" font-family="Inter,sans-serif">×'+qty+'</text>';
+      }
+    } else {
+      fg.innerHTML += '<text x="'+sl.x+'" y="'+(sl.y+5)+'" text-anchor="middle" font-size="14" fill="#C49650" font-family="sans-serif">+</text>';
+    }
+  });
+
+  if (centreIds.length === 0) {
+    cg.innerHTML = '<text x="120" y="117" text-anchor="middle" font-size="9" fill="#A08050" font-family="Inter,sans-serif">+ roti</text><text x="120" y="130" text-anchor="middle" font-size="8" fill="#C49650" font-family="Inter,sans-serif">or rice</text>';
+  } else if (centreIds.length === 1) {
+    var cid = centreIds[0];
+    var cqty = mbSel[cid];
+    if (cid === 'rice') {
+      cg.innerHTML = mbDrawRiceCentre(120,120,28);
+    } else {
+      cg.innerHTML = mbDrawFood(cid, 120, 120, 28);
+    }
+    if (cqty > 1) {
+      cg.innerHTML += '<circle cx="140" cy="100" r="8" fill="#D4600A"/>';
+      cg.innerHTML += '<text x="140" y="104" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Inter,sans-serif">×'+cqty+'</text>';
+    }
+    cg.innerHTML += '<text x="120" y="158" text-anchor="middle" font-size="7" fill="#8B6530" font-family="Inter,sans-serif">'+(cid==='rice'?'Rice':'Roti')+'</text>';
+  } else {
+    var rqty = mbSel['roti']||0, riqty = mbSel['rice']||0;
+    cg.innerHTML = mbDrawFood('roti', 110, 120, 18);
+    cg.innerHTML += mbDrawRiceCentre(132, 120, 18);
+    if (rqty>1) cg.innerHTML += '<circle cx="128" cy="104" r="6" fill="#D4600A"/><text x="128" y="108" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="Inter,sans-serif">×'+rqty+'</text>';
+    if (riqty>1) cg.innerHTML += '<circle cx="146" cy="104" r="6" fill="#D4600A"/><text x="146" y="108" text-anchor="middle" font-size="7" font-weight="700" fill="#fff" font-family="Inter,sans-serif">×'+riqty+'</text>';
+    cg.innerHTML += '<text x="110" y="144" text-anchor="middle" font-size="7" fill="#8B6530" font-family="Inter,sans-serif">Roti</text>';
+    cg.innerHTML += '<text x="132" y="144" text-anchor="middle" font-size="7" fill="#8B6530" font-family="Inter,sans-serif">Rice</text>';
+  }
+}
+
+function mbUpdateUI() {
+  var t = mbTotals();
+  mbG('mb-count-lbl').textContent = t.count+' item'+(t.count!==1?'s':'')+' selected';
+  mbG('mb-total').textContent = '₹'+Math.round(t.price);
+  var warn = mbG('mb-min-warn');
+  warn.style.display = (t.price>0 && t.price<100) ? 'block' : 'none';
+  var cta = mbG('mb-checkout-btn');
+  cta.disabled = t.price < 100;
+  cta.textContent = t.price===0 ? 'Add items to your plate' : t.price<100 ? 'Add ₹'+(100-Math.round(t.price))+' more to order' : 'Proceed to checkout →';
+  mbG('mb-f-cal').style.width  = Math.min(100,Math.round(t.cal /MB_MMAX.cal *100))+'%';
+  mbG('mb-f-pro').style.width  = Math.min(100,Math.round(t.pro /MB_MMAX.pro *100))+'%';
+  mbG('mb-f-carb').style.width = Math.min(100,Math.round(t.carb/MB_MMAX.carb*100))+'%';
+  mbG('mb-f-fib').style.width  = Math.min(100,Math.round(t.fib /MB_MMAX.fib *100))+'%';
+  mbG('mb-v-cal').textContent  = Math.round(t.cal);
+  mbG('mb-v-pro').textContent  = Math.round(t.pro*10)/10+'g';
+  mbG('mb-v-carb').textContent = Math.round(t.carb)+'g';
+  mbG('mb-v-fib').textContent  = Math.round(t.fib*10)/10+'g';
+  mbRenderPlate();
+  if (typeof mbUpdateFavBtns === 'function') mbUpdateFavBtns();
+}
+
+function mbRenderItems() {
+  var grid = mbG('mb-items-grid');
+  grid.innerHTML = '';
+  var div = document.createElement('div');
+  div.className = 'mb-items';
+  var show = MB_ITEMS.filter(function(it){
+    if (mbCat !== 'all' && it.cat !== mbCat) return false;
+    if (mbNutri && MB_NUTRI_FILTERS[mbNutri] && !MB_NUTRI_FILTERS[mbNutri](it)) return false;
+    return true;
+  });
+  show.forEach(function(item){
+    var qty = mbSel[item.id] || 0;
+    var card = document.createElement('div');
+    card.className = 'mb-item' + (qty>0?' on':'');
+    card.innerHTML =
+      '<svg width="34" height="34" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">'+item.svg+'</svg>'+
+      '<div class="mn">'+item.name+'</div>'+
+      '<div class="mc">'+item.cal+' kcal</div>'+
+      '<div class="mp">₹'+item.price+'</div>'+
+      (qty > 0
+        ? '<div class="mb-qty">'+
+            '<button class="mb-minus" data-id="'+item.id+'">−</button>'+
+            '<span>'+qty+'</span>'+
+            '<button class="mb-plus" data-id="'+item.id+'">+</button>'+
+          '</div>'
+        : '<div class="mb-qty"><button class="mb-plus" data-id="'+item.id+'" style="width:auto;padding:0 6px;border-radius:8px;font-size:10px">+ Add</button></div>'
+      );
+    card.querySelector('.mb-plus').addEventListener('click', function(e){
+      e.stopPropagation();
+      mbSel[item.id] = (mbSel[item.id]||0) + 1;
+      mbG('mb-item-lbl').textContent = item.name+'  +1  →  ₹'+item.price;
+      mbRenderItems(); mbUpdateUI();
+    });
+    var minusBtn = card.querySelector('.mb-minus');
+    if (minusBtn) minusBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      mbSel[item.id]--;
+      if (mbSel[item.id] <= 0) delete mbSel[item.id];
+      mbRenderItems(); mbUpdateUI();
+    });
+    div.appendChild(card);
+  });
+  if (show.length === 0) {
+    div.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:24px;color:#7A6A55;font-size:13px">No items match this filter</div>';
+  }
+  grid.appendChild(div);
+}
+
+function mbRenderSmartStrips() {
+  var container = mbG('mb-smart-strips');
+  container.innerHTML = '';
+
+  // Repeat strip
+  var repeatStrip = document.createElement('div');
+  repeatStrip.className = 'mb-smart-strip';
+  if (currentUser) {
+    repeatStrip.innerHTML =
+      '<div class="mb-strip-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 106-6" stroke="#D4600A" stroke-width="1.4" stroke-linecap="round"/><path d="M5.5 4.5L8 2 5.5-.5" stroke="#D4600A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>'+
+      '<div class="mb-strip-text"><p>Repeat last meal</p><span>Dal · Roti ×2 · Palak · Raita · Kheer — ₹107</span></div>'+
+      '<svg width="12" height="12" viewBox="0 0 12 12" style="margin-left:auto;flex-shrink:0"><path d="M4 2l4 4-4 4" stroke="#7A6A55" stroke-width="1.2" stroke-linecap="round"/></svg>';
+    repeatStrip.addEventListener('click', function(){
+      mbSel = Object.assign({}, MB_PREV_MEAL);
+      mbRenderItems(); mbUpdateUI();
+      mbG('mb-item-lbl').textContent = 'Last meal loaded ✓';
+    });
+  } else {
+    repeatStrip.innerHTML =
+      '<div class="mb-strip-icon"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M2 8a6 6 0 106-6" stroke="#7A6A55" stroke-width="1.4" stroke-linecap="round"/></svg></div>'+
+      '<div class="mb-strip-text"><p style="color:#7A6A55">Repeat last meal</p><span>Log in to access</span></div>'+
+      '<span style="font-size:10px;color:#D4600A;font-weight:600;margin-left:auto;flex-shrink:0;white-space:nowrap">Log in →</span>';
+    repeatStrip.addEventListener('click', function(){
+      closeMealModal(); openLogin();
+    });
+  }
+  container.appendChild(repeatStrip);
+
+  // Suggest strip
+  var suggestStrip = document.createElement('div');
+  suggestStrip.className = 'mb-smart-strip';
+  if (currentUser) {
+    suggestStrip.innerHTML =
+      '<div class="mb-strip-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#D4600A" stroke-width="1.2"/><path d="M7 4.5v3M7 9v.3" stroke="#D4600A" stroke-width="1.3" stroke-linecap="round"/></svg></div>'+
+      '<div class="mb-strip-text"><p>Not sure what to eat?</p><span>We\'ll decide based on your past orders</span></div>'+
+      '<svg width="12" height="12" viewBox="0 0 12 12" style="margin-left:auto;flex-shrink:0"><path d="M4 2l4 4-4 4" stroke="#7A6A55" stroke-width="1.2" stroke-linecap="round"/></svg>';
+    suggestStrip.addEventListener('click', mbShowSuggestions);
+  } else {
+    suggestStrip.innerHTML =
+      '<div class="mb-strip-icon"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#7A6A55" stroke-width="1.2"/><path d="M7 4.5v3M7 9v.3" stroke="#7A6A55" stroke-width="1.3" stroke-linecap="round"/></svg></div>'+
+      '<div class="mb-strip-text"><p style="color:#7A6A55">Not sure what to eat?</p><span>Log in for personalised suggestions</span></div>'+
+      '<span style="font-size:10px;color:#D4600A;font-weight:600;margin-left:auto;flex-shrink:0;white-space:nowrap">Log in →</span>';
+    suggestStrip.addEventListener('click', function(){
+      closeMealModal(); openLogin();
+    });
+  }
+  container.appendChild(suggestStrip);
+}
+
+function mbShowSuggestions() {
+  var sheet = document.getElementById('mb-suggest-sheet');
+  if (!sheet) {
+    sheet = document.createElement('div');
+    sheet.className = 'mb-suggest-sheet';
+    sheet.id = 'mb-suggest-sheet';
+    var inner = document.createElement('div');
+    inner.className = 'mb-suggest-inner';
+    inner.innerHTML = '<h4>Suggested for you</h4><p>Based on your past orders & preferences</p>'+
+      MB_SUGGESTIONS.map(function(s,i){
+        return '<div class="mb-scard" data-i="'+i+'"><h5>'+s.name+'</h5><p>'+s.desc+'</p>'+
+          '<div class="mb-stags">'+s.tags.map(function(t){ return '<span class="mb-stag">'+t+'</span>'; }).join('')+'</div></div>';
+      }).join('')+
+      '<button style="width:100%;padding:10px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;background:#FBF5EB;border:1.5px solid #E8C090;color:#7A6A55;margin-top:4px" id="mb-sug-close">Maybe later</button>';
+    sheet.appendChild(inner);
+    document.body.appendChild(sheet);
+    inner.querySelectorAll('.mb-scard').forEach(function(card){
+      card.addEventListener('click', function(){
+        var s = MB_SUGGESTIONS[parseInt(card.getAttribute('data-i'))];
+        mbSel = Object.assign({}, s.items);
+        mbRenderItems(); mbUpdateUI();
+        mbG('mb-item-lbl').textContent = s.name+' loaded ✓';
+        sheet.classList.remove('show');
+      });
+    });
+    document.getElementById('mb-sug-close').addEventListener('click', function(){
+      sheet.classList.remove('show');
+    });
+    sheet.addEventListener('click', function(e){ if(e.target===sheet) sheet.classList.remove('show'); });
+  }
+  sheet.classList.add('show');
+}
+
+function openMealModal() {
+  mbSel = {};
+  mbCat = 'all';
+  mbNutri = '';
+  mbRenderSmartStrips();
+  mbRenderItems();
+  mbUpdateUI();
+  mbG('mb-item-lbl').textContent = 'Your plate';
+  document.querySelectorAll('.mb-cat').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-c')==='all'); });
+  document.querySelectorAll('.mb-nf').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-f')===''); });
+  document.getElementById('meal-modal').classList.add('show');
+}
+
+function closeMealModal() {
+  document.getElementById('meal-modal').classList.remove('show');
+}
+
+document.getElementById('meal-modal').addEventListener('click', function(e){
+  if (e.target === this) closeMealModal();
+});
+mbG('mb-close-x').addEventListener('click', closeMealModal);
+mbG('mb-clear-btn').addEventListener('click', function(){
+  mbSel = {}; mbRenderItems(); mbUpdateUI();
+  mbG('mb-item-lbl').textContent = 'Your plate';
+});
+
+function mbUpdateFavBtns() {
+  var hasSel = Object.keys(mbSel).length > 0;
+  var fl = mbG('mb-fav-load-btn'); var fs = mbG('mb-fav-save-btn');
+  if (fl) fl.style.display = savedMeals.length > 0 ? 'inline' : 'none';
+  if (fs) fs.style.display = hasSel ? 'inline' : 'none';
+}
+
+mbG('mb-fav-save-btn').addEventListener('click', function(){
+  var t = mbTotals();
+  var name = prompt('Name this meal:', 'My favourite meal');
+  if (!name) return;
+  var desc = Object.keys(mbSel).map(function(id){
+    var it = MB_ITEMS.find(function(i){return i.id===id;});
+    return it.name + (mbSel[id]>1?' ×'+mbSel[id]:'');
+  }).join(' · ');
+  savedMeals.push({name:name, items:Object.assign({},mbSel), itemsDesc:desc, price:Math.round(t.price), cal:Math.round(t.cal)});
+  mbG('mb-item-lbl').textContent = '♥ Saved to Favourites';
+  mbUpdateFavBtns();
+});
+
+mbG('mb-fav-load-btn').addEventListener('click', function(){
+  if (!savedMeals.length) return;
+  var overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:700;display:flex;align-items:flex-end;justify-content:center;padding:0';
+  var inner = '<div style="background:#fff;border-radius:20px 20px 0 0;padding:22px 20px 32px;width:500px;max-width:100%">';
+  inner += '<div style="font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:14px">Your saved meals</div>';
+  savedMeals.forEach(function(m,i){
+    inner += '<div style="border:1px solid #E8D5A8;border-radius:10px;padding:11px 14px;margin-bottom:8px;cursor:pointer;background:#fff" class="fav-pick" data-i="'+i+'">' +
+      '<div style="font-size:13px;font-weight:700;color:#1A1A1A;margin-bottom:3px">'+m.name+'</div>' +
+      '<div style="font-size:11px;color:#7A6A55;margin-bottom:5px">'+m.itemsDesc+'</div>' +
+      '<div style="font-size:12px;font-weight:700;color:#D4600A">₹'+m.price+' · '+m.cal+' kcal</div>' +
+    '</div>';
+  });
+  inner += '<button id="fav-close" style="width:100%;padding:10px;border:none;background:#F2E8D4;color:#7A6A55;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:4px">Cancel</button></div>';
+  overlay.innerHTML = inner;
+  document.body.appendChild(overlay);
+  overlay.querySelectorAll('.fav-pick').forEach(function(el){
+    el.addEventListener('click', function(){
+      var meal = savedMeals[parseInt(el.getAttribute('data-i'))];
+      mbSel = Object.assign({}, meal.items);
+      mbRenderItems(); mbUpdateUI();
+      mbG('mb-item-lbl').textContent = meal.name+' loaded ✓';
+      overlay.remove();
+    });
+  });
+  document.getElementById('fav-close').addEventListener('click', function(){ overlay.remove(); });
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) overlay.remove(); });
+});
+
+mbG('mb-checkout-btn').addEventListener('click', function(){
+  if (!currentUser) { closeMealModal(); openLogin(); return; }
+  openCheckout();
+});
+
+mbG('mb-cats').addEventListener('click', function(e){
+  var btn = e.target.closest('.mb-cat');
+  if (!btn) return;
+  mbCat = btn.getAttribute('data-c');
+  document.querySelectorAll('.mb-cat').forEach(function(b){ b.classList.toggle('on', b===btn); });
+  mbRenderItems();
+});
+
+mbG('mb-nutri-filters').addEventListener('click', function(e){
+  var btn = e.target.closest('.mb-nf');
+  if (!btn) return;
+  mbNutri = btn.getAttribute('data-f');
+  document.querySelectorAll('.mb-nf').forEach(function(b){ b.classList.toggle('on', b===btn); });
+  mbRenderItems();
+});
+
+// ── PROFILE MODAL ─────────────────────────────────────────
+var pmPaySel = 'upi';
+var pmUpiType = 'gpay';
+var pmToggles = {autoDeduct: false, autoRenew: false};
+var activeSub = null;
+var savedMeals = []; // [{name, items:{id:qty}, price, cal}]
+
+var MOCK_ORDERS = [
+  {id:'#EM2048', date:'Today, 12:30 PM', items:'Dal tadka · Roti ×2 · Palak · Raita', price:'₹107', status:'preparing', itemMap:{dal:1,roti:2,palak:1,raita:1}},
+  {id:'#EM2041', date:'Yesterday, 1:00 PM', items:'Rajma · Rice · Palak · Raita · Papad', price:'₹100', status:'delivered', itemMap:{rajma:1,rice:1,palak:1,raita:1,papad:1}},
+  {id:'#EM2035', date:'12 Jul, 12:45 PM', items:'Dal tadka · Rice · Aloo gobi · Papad', price:'₹80', status:'delivered', itemMap:{dal:1,rice:1,aloo:1,papad:1}},
+  {id:'#EM2028', date:'10 Jul, 1:15 PM', items:'Palak · Dal tadka · Rice · Kheer', price:'₹115', status:'delivered', itemMap:{palak:1,dal:1,rice:1,kheer:1}},
+];
+
+function openProfileModal(page) {
+  document.getElementById('profile-modal').classList.add('show');
+  renderProfilePage(page);
+}
+function closeProfileModal() {
+  document.getElementById('profile-modal').classList.remove('show');
+  if (window._returnToCheckout) {
+    window._returnToCheckout = false;
+    setTimeout(function(){ openCheckout(); }, 100);
+  } else if (window._returnToSubStep4) {
+    window._returnToSubStep4 = false;
+    setTimeout(function(){
+      window._subState = window._subState || {};
+      window._subState.step = 4;
+      openProfileModal('subscriptions');
+    }, 100);
+  }
+}
+document.getElementById('pm-close').addEventListener('click', closeProfileModal);
+document.getElementById('profile-modal').addEventListener('click', function(e){ if(e.target===this) closeProfileModal(); });
+
+function renderProfilePage(page) {
+  var titles = {addresses:'Saved Addresses', favourites:'Favourites', orders:'My Orders', payments:'Payments', subscriptions:'My Subscriptions', help:'Help & Support', 'card-debit':'Add Debit Card', 'card-credit':'Add Credit Card'};
+  document.getElementById('pm-title').textContent = titles[page] || page;
+  var body = document.getElementById('pm-body');
+  body.style.overflowY = (page === 'payments') ? 'hidden' : 'auto';
+  var orderRatings = {};
+
+  if (page === 'favourites') {
+    if (savedMeals.length === 0) {
+      body.innerHTML =
+        '<div style="text-align:center;padding:40px 20px">' +
+          '<div style="font-size:40px;margin-bottom:12px">🤍</div>' +
+          '<div style="font-size:15px;font-weight:700;color:#1A1A1A;margin-bottom:6px">No saved meals yet</div>' +
+          '<div style="font-size:13px;color:#7A6A55;margin-bottom:20px;line-height:1.6">Build a meal you love and tap "Save meal" to store it here for quick access.</div>' +
+          '<button class="pm-btn-primary" id="fav-build-btn">Build my meal</button>' +
+        '</div>';
+      document.getElementById('fav-build-btn').addEventListener('click', function(){ closeProfileModal(); openMealModal(); });
+    } else {
+      var html = '<div class="pm-sec-title" style="margin-bottom:10px">Your saved meals</div>';
+      savedMeals.forEach(function(meal, idx){
+        html += '<div style="border:1px solid #E8D5A8;border-radius:10px;padding:12px 14px;margin-bottom:8px;background:#fff">' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">' +
+            '<div style="font-size:13px;font-weight:700;color:#1A1A1A">'+meal.name+'</div>' +
+            '<button class="fav-del" data-idx="'+idx+'" style="font-size:11px;color:#993C1D;background:none;border:none;cursor:pointer;font-family:inherit;flex-shrink:0;margin-left:8px">Remove</button>' +
+          '</div>' +
+          '<div style="font-size:11px;color:#7A6A55;margin-bottom:8px">'+meal.itemsDesc+'</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center">' +
+            '<span style="font-size:13px;font-weight:700;color:#D4600A">₹'+meal.price+' · '+meal.cal+' kcal</span>' +
+            '<button class="fav-load" data-idx="'+idx+'" class="pm-btn-ghost" style="padding:5px 12px;font-size:11px;border:1.5px solid #D4600A;color:#D4600A;background:none;border-radius:8px;cursor:pointer;font-family:inherit;font-weight:600">Order this</button>' +
+          '</div></div>';
+      });
+      body.innerHTML = html;
+      body.querySelectorAll('.fav-del').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          savedMeals.splice(parseInt(btn.getAttribute('data-idx')),1);
+          renderProfilePage('favourites');
+        });
+      });
+      body.querySelectorAll('.fav-load').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var meal = savedMeals[parseInt(btn.getAttribute('data-idx'))];
+          mbSel = Object.assign({}, meal.items);
+          closeProfileModal();
+          setTimeout(function(){
+            mbRenderItems(); mbUpdateUI();
+            openCheckout();
+          }, 100);
+        });
+      });
+    }
+  }
+
+  else if (page === 'addresses') {
+    var addrs = [
+      {label:'Home', addr:'Flat 4B, Silicon Valley Apts, Madhapur, Hyderabad – 500081', default:true},
+      {label:'Office', addr:'Plot 12, Cyber Towers, HITEC City, Hyderabad – 500081', default:false},
+    ];
+    var html = '<div class="pm-section"><div class="pm-sec-title">Saved addresses</div>';
+    addrs.forEach(function(a){
+      html += '<div style="border:1px solid '+(a.default?'#D4600A':'#E8D5A8')+';border-radius:10px;padding:12px 14px;margin-bottom:8px;background:'+(a.default?'#FEF0E7':'#fff')+'">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">' +
+          '<span style="font-size:12px;font-weight:700;color:#1A1A1A">'+a.label+'</span>' +
+          (a.default ? '<span style="font-size:10px;font-weight:600;color:#D4600A;background:#fff;border:1px solid #E8C090;border-radius:20px;padding:2px 8px">Default</span>' : '<button style="font-size:11px;color:#D4600A;background:none;border:none;cursor:pointer;font-family:inherit">Set default</button>') +
+        '</div>' +
+        '<div style="font-size:12px;color:#7A6A55;line-height:1.5">'+a.addr+'</div>' +
+        '<div style="display:flex;gap:8px;margin-top:8px">' +
+          '<button style="font-size:11px;color:#7A6A55;background:none;border:1px solid #E8C090;border-radius:6px;padding:3px 10px;cursor:pointer;font-family:inherit">Edit</button>' +
+          '<button style="font-size:11px;color:#993C1D;background:none;border:1px solid #F09595;border-radius:6px;padding:3px 10px;cursor:pointer;font-family:inherit">Remove</button>' +
+        '</div></div>';
+    });
+    html += '</div>' +
+      '<div class="pm-field"><label>Add new address</label><input placeholder="Street, area, city..." id="new-addr-input"></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">' +
+        '<div class="pm-field" style="margin:0"><label>Label</label><input placeholder="Home / Office / Other"></div>' +
+        '<div class="pm-field" style="margin:0"><label>Pincode</label><input placeholder="500081" maxlength="6"></div>' +
+      '</div>' +
+      '<button class="pm-btn-primary" style="width:100%">+ Save address</button>';
+    body.innerHTML = html;
+  }
+
+  else if (page === 'orders') {
+    var html = '<div class="pm-section"><div class="pm-sec-title">Order history</div>';
+    MOCK_ORDERS.forEach(function(o, oidx){
+      var pill = o.status === 'preparing'
+        ? '<span class="status-pill status-preparing">⏳ Preparing</span>'
+        : '<span class="status-pill status-delivered">✓ Delivered</span>';
+      var rating = orderRatings[o.id] || 0;
+      var stars = '';
+      for (var s=1;s<=5;s++) {
+        stars += '<span class="star-btn" data-order="'+o.id+'" data-star="'+s+'" style="font-size:18px;cursor:pointer;color:'+(s<=rating?'#D4600A':'#E8C090')+'">★</span>';
+      }
+      html += '<div class="pm-order-card">' +
+        '<div class="oc-top"><span class="oc-name">'+o.id+'</span>'+pill+'</div>' +
+        '<div class="oc-date">'+o.date+'</div>' +
+        '<div class="oc-items">'+o.items+'</div>' +
+        '<div class="oc-bottom"><span class="oc-price">'+o.price+'</span>' +
+          (o.status === 'delivered' ? '<button class="pm-btn-ghost reorder-btn" data-oidx="'+oidx+'" style="padding:5px 12px;font-size:11px">Reorder</button>' : '') +
+        '</div>' +
+        (o.status === 'delivered' ? '<div style="margin-top:8px;padding-top:8px;border-top:1px solid #F2E8D4"><div style="font-size:10px;font-weight:600;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Rate this meal</div>'+stars+'</div>' : '') +
+      '</div>';
+    });
+    html += '</div>';
+    body.innerHTML = html;
+    body.querySelectorAll('.reorder-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var order = MOCK_ORDERS[parseInt(btn.getAttribute('data-oidx'))];
+        mbSel = Object.assign({}, order.itemMap);
+        closeProfileModal();
+        setTimeout(function(){
+          mbRenderItems(); mbUpdateUI();
+          openCheckout();
+        }, 100);
+      });
+    });
+    body.querySelectorAll('.star-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var oid = btn.getAttribute('data-order');
+        var star = parseInt(btn.getAttribute('data-star'));
+        orderRatings[oid] = star;
+        btn.parentNode.querySelectorAll('.star-btn').forEach(function(s,i){
+          s.style.color = (i+1) <= star ? '#D4600A' : '#E8C090';
+        });
+      });
+    });
+  }
+
+  else if (page === 'payments') {
+    var methods = [
+      {id:'upi',    icon:'📲', label:'UPI',              sub:'GPay · PhonePe · Paytm'},
+      {id:'debit',  icon:'💳', label:'Debit card',        sub:'Add & save your card'},
+      {id:'credit', icon:'🏦', label:'Credit card',       sub:'Add & save your card'},
+      {id:'cash',   icon:'💵', label:'Cash on delivery',  sub:'Pay when you receive'},
+    ];
+    var html = '<div class="pm-sec-title">Preferred payment</div>';
+    methods.forEach(function(m){
+      html += '<div class="pm-pay-option'+(pmPaySel===m.id?' selected':'')+'" data-pm="'+m.id+'">' +
+        '<div class="po-left"><div class="po-icon">'+m.icon+'</div>' +
+        '<div><p>'+m.label+'</p><span>'+m.sub+'</span></div></div>' +
+        '<div class="pm-radio'+(pmPaySel===m.id?' on':'')+'"></div></div>';
+    });
+    if (pmPaySel === 'upi') {
+      var upis = [{id:'gpay',label:'Google Pay'},{id:'phonepe',label:'PhonePe'},{id:'paytm',label:'Paytm'},{id:'other',label:'Other UPI'}];
+      html += '<div style="margin-top:14px"><div class="pm-sec-title">UPI app</div><div style="display:flex;gap:8px;flex-wrap:wrap">';
+      upis.forEach(function(u){
+        html += '<button class="upi-opt'+(pmUpiType===u.id?' on':'')+'" data-upi="'+u.id+'" style="padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;border:1.5px solid '+(pmUpiType===u.id?'#D4600A':'#E8C090')+';background:'+(pmUpiType===u.id?'#FEF0E7':'#fff')+';color:'+(pmUpiType===u.id?'#D4600A':'#7A6A55')+'">'+u.label+'</button>';
+      });
+      html += '</div></div>';
+    }
+    html += '<div style="margin-top:16px"><button class="pm-btn-danger" id="pm-reset-pay">Reset payment</button></div>';
+    body.innerHTML = html;
+    body.querySelectorAll('.pm-pay-option').forEach(function(el){
+      el.addEventListener('click', function(){
+        var pm = el.getAttribute('data-pm');
+        if (pm === 'debit' || pm === 'credit') { renderProfilePage('card-'+pm); return; }
+        pmPaySel = pm;
+        renderProfilePage('payments');
+      });
+    });
+    body.querySelectorAll('.upi-opt').forEach(function(el){
+      el.addEventListener('click', function(){ pmUpiType = el.getAttribute('data-upi'); renderProfilePage('payments'); });
+    });
+    var resetBtn = document.getElementById('pm-reset-pay');
+    if (resetBtn) resetBtn.addEventListener('click', function(){
+      pmPaySel='upi'; pmUpiType='gpay'; pmToggles={autoDeduct:false,autoRenew:false};
+      renderProfilePage('payments');
+    });
+  }
+
+  else if (page === 'card-debit' || page === 'card-credit') {
+    var lbl = page === 'card-debit' ? 'Debit' : 'Credit';
+    body.innerHTML =
+      '<button id="pm-card-back" style="display:flex;align-items:center;gap:5px;font-size:12px;color:#D4600A;background:none;border:none;cursor:pointer;font-family:inherit;margin-bottom:16px;padding:0">' +
+        '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="#D4600A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Back to Payments</button>' +
+      '<div class="pm-field"><label>Card number</label><input id="card-num" placeholder="•••• •••• •••• ••••" maxlength="19" inputmode="numeric"></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+        '<div class="pm-field"><label>Expiry</label><input id="card-exp" placeholder="MM / YY" maxlength="7" inputmode="numeric"></div>' +
+        '<div class="pm-field"><label>CVV</label><input id="card-cvv" placeholder="•••" maxlength="3" type="password" inputmode="numeric"></div>' +
+      '</div>' +
+      '<div class="pm-field"><label>Name on card</label><input id="card-name" placeholder="As on card"></div>' +
+      '<div style="background:#FBF5EB;border:1px solid #E8D5A8;border-radius:10px;padding:12px 14px;margin-bottom:14px">' +
+        '<div class="pm-toggle"><div><p>Auto deduct</p><span>Charge card automatically on each order</span></div><div class="toggle-switch'+(pmToggles.autoDeduct?' on':'')+'" data-toggle="autoDeduct"></div></div>' +
+        '<div class="pm-toggle"><div><p>Auto renew</p><span>Automatically renew subscription payments</span></div><div class="toggle-switch'+(pmToggles.autoRenew?' on':'')+'" data-toggle="autoRenew"></div></div>' +
+      '</div>' +
+      '<button class="pm-btn-primary" style="width:100%" id="pm-save-card">Save '+lbl+' card</button>';
+
+    document.getElementById('pm-card-back').addEventListener('click', function(){ renderProfilePage('payments'); });
+
+    var cardNum = document.getElementById('card-num');
+    cardNum.addEventListener('input', function(){
+      var v = this.value.replace(/\D/g,'').slice(0,16);
+      this.value = v.replace(/(.{4})/g,'$1 ').trim();
+    });
+
+    var cardExp = document.getElementById('card-exp');
+    cardExp.addEventListener('input', function(){
+      var raw = this.value.replace(/\D/g,'');
+      if (raw.length === 0) { this.value = ''; return; }
+      var mm = raw.slice(0,2);
+      var yy = raw.slice(2,4);
+      if (parseInt(mm) > 12) mm = '12';
+      this.value = yy.length ? mm + ' / ' + yy : mm;
+      this.style.borderColor = (raw.length === 4 && isValidExpiry(mm, yy)) ? '#2B7A5E' : (raw.length === 4 ? '#E53935' : '#E8C090');
+    });
+
+    body.querySelectorAll('.toggle-switch').forEach(function(el){
+      el.addEventListener('click', function(){
+        var key = el.getAttribute('data-toggle');
+        pmToggles[key] = !pmToggles[key];
+        el.classList.toggle('on', pmToggles[key]);
+      });
+    });
+
+    document.getElementById('pm-save-card').addEventListener('click', function(){
+      pmPaySel = page === 'card-debit' ? 'debit' : 'credit';
+      renderProfilePage('payments');
+    });
+  }
+
+  else if (page === 'subscriptions') {
+
+    var DURATIONS = [
+      {id:'1m',  label:'1 Month',  months:1,  discount:0,   badge:''},
+      {id:'3m',  label:'3 Months', months:3,  discount:5,   badge:'5% off'},
+      {id:'6m',  label:'6 Months', months:6,  discount:10,  badge:'10% off'},
+      {id:'1y',  label:'1 Year',   months:12, discount:15,  badge:'Best value'},
+    ];
+
+    var BENEFITS = [
+      {icon:'🚀', text:'Free delivery on every meal'},
+      {icon:'🥗', text:'Set your calorie, protein & allergen preferences'},
+      {icon:'📅', text:'Weekly meal schedule — AI-built or custom'},
+      {icon:'🔔', text:'WhatsApp notifications with meal preview & edit option'},
+      {icon:'♻️', text:'Auto-repeat meals you love'},
+      {icon:'❌', text:'Cancel anytime, no lock-in'},
+    ];
+
+    var MEAL_SUGGESTIONS = [
+      {name:'Hyderabadi Power Bowl', items:'Rajma · Rice · Palak · Raita · Papad', cal:370, pro:21},
+      {name:'Light & Lean Thali',    items:'Dal · Roti ×2 · Salad · Raita · Aloo', cal:360, pro:18},
+      {name:'Comfort Classic',       items:'Dal · Rice · Aloo gobi · Papad · Palak', cal:365, pro:17},
+    ];
+
+    var subState = window._subState || {step:1, durId:'1m', prefKcal:'', prefPro:'', prefAllergens:[], scheduleMode:'ai', lunchTime:'12:30', dinnerTime:'19:30', days:['Mon','Tue','Wed','Thu','Fri'], selectedSuggestion:0};
+    window._subState = subState;
+
+    var payLabel = {upi:'UPI — '+({gpay:'Google Pay',phonepe:'PhonePe',paytm:'Paytm',other:'Other UPI'}[pmUpiType]||'UPI'), debit:'Debit card (saved)', credit:'Credit card (saved)', cash:'Cash on delivery'}[pmPaySel] || 'UPI';
+
+    body.style.overflowY = 'auto';
+
+    function renderSubStep() {
+      var s = window._subState;
+
+      if (activeSub) {
+        body.innerHTML =
+          '<div style="background:#E1F5EE;border:1px solid #9FE1CB;border-radius:12px;padding:16px;margin-bottom:16px">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
+              '<div>' +
+                '<div style="font-size:14px;font-weight:700;color:#0F6E56;margin-bottom:2px">'+activeSub.name+' <span class="status-pill status-delivered" style="margin-left:4px">Active</span></div>' +
+                '<div style="font-size:12px;color:#2B7A5E;margin-bottom:6px">'+activeSub.durLabel+' plan · Renews '+activeSub.renew+'</div>' +
+                '<div style="font-size:16px;font-weight:800;color:#D4600A">₹'+activeSub.totalPrice+' <span style="font-size:11px;font-weight:400;color:#7A6A55">total</span></div>' +
+              '</div>' +
+              '<button id="sub-cancel-btn" class="pm-btn-danger" style="padding:6px 14px;font-size:12px;flex-shrink:0">Cancel</button>' +
+            '</div>' +
+            '<div style="margin-top:10px;padding-top:10px;border-top:1px solid #9FE1CB;display:grid;grid-template-columns:1fr 1fr;gap:6px">' +
+              '<div style="font-size:11px;color:#2B7A5E">📅 '+activeSub.scheduleMode+'</div>' +
+              '<div style="font-size:11px;color:#2B7A5E">🍱 Lunch: '+activeSub.lunchTime+'</div>' +
+              '<div style="font-size:11px;color:#2B7A5E">🌙 Dinner: '+activeSub.dinnerTime+'</div>' +
+              '<div style="font-size:11px;color:#2B7A5E">📆 '+activeSub.days+'</div>' +
+              (activeSub.prefKcal ? '<div style="font-size:11px;color:#2B7A5E">🔥 '+activeSub.prefKcal+' kcal/meal</div>' : '') +
+            '</div>' +
+          '</div>' +
+          '<button class="pm-btn-primary" style="width:100%" id="sub-new-btn">+ Subscribe to another plan</button>';
+        document.getElementById('sub-cancel-btn').addEventListener('click', function(){
+          var ov = document.createElement('div');
+          ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:700;display:flex;align-items:center;justify-content:center;padding:16px';
+          ov.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;width:320px;max-width:100%;box-shadow:0 16px 48px rgba(0,0,0,.18);text-align:center">' +
+            '<div style="font-size:26px;margin-bottom:10px">❌</div>' +
+            '<div style="font-size:16px;font-weight:700;color:#1A1A1A;margin-bottom:6px">Cancel subscription?</div>' +
+            '<div style="font-size:13px;color:#7A6A55;margin-bottom:18px;line-height:1.5">Your plan will end immediately. Free delivery and scheduling will no longer apply.</div>' +
+            '<button id="sub-cancel-yes" style="width:100%;padding:11px;background:#FCEBEB;border:1.5px solid #F09595;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;color:#A32D2D;margin-bottom:8px">Yes, cancel plan</button>' +
+            '<button id="sub-cancel-no" style="width:100%;padding:10px;background:#FBF5EB;border:1.5px solid #E8C090;border-radius:10px;font-size:13px;font-weight:600;color:#7A6A55;cursor:pointer;font-family:inherit">Keep my plan</button>' +
+          '</div>';
+          document.body.appendChild(ov);
+          document.getElementById('sub-cancel-no').addEventListener('click', function(){ ov.remove(); });
+          ov.addEventListener('click', function(e){ if(e.target===ov) ov.remove(); });
+          document.getElementById('sub-cancel-yes').addEventListener('click', function(){
+            ov.remove();
+            activeSub=null;
+            window._subState={step:1,durId:'1m',prefKcal:'',prefPro:'',prefAllergens:[],scheduleMode:'ai',lunchTime:'12:30',dinnerTime:'19:30',days:['Mon','Tue','Wed','Thu','Fri'],selectedSuggestion:0};
+            renderSubStep();
+          });
+        });
+        document.getElementById('sub-new-btn').addEventListener('click', function(){ activeSub=null; window._subState={step:1,durId:'1m',prefKcal:'',prefPro:'',prefAllergens:[],scheduleMode:'ai',lunchTime:'12:30',dinnerTime:'19:30',days:['Mon','Tue','Wed','Thu','Fri'],selectedSuggestion:0}; renderSubStep(); });
+        return;
+      }
+
+      var steps = ['Benefits','Preferences','Schedule','Duration & Pay'];
+      var stepsHtml = '<div style="display:flex;gap:0;margin-bottom:18px;border-radius:8px;overflow:hidden;border:1px solid #E8D5A8">';
+      steps.forEach(function(st,i){
+        var active = i+1 === s.step;
+        var done = i+1 < s.step;
+        stepsHtml += '<div style="flex:1;padding:7px 4px;text-align:center;font-size:10px;font-weight:'+(active?700:500)+';color:'+(active?'#D4600A':done?'#2B7A5E':'#7A6A55')+';background:'+(active?'#FEF0E7':done?'#E1F5EE':'#fff')+';border-right:'+(i<3?'1px solid #E8D5A8':'none')+'">'+(done?'✓ ':'')+st+'</div>';
+      });
+      stepsHtml += '</div>';
+
+      var content = '';
+
+      if (s.step === 1) {
+        content = '<div class="pm-sec-title">What you get with EazyMeals subscription</div>';
+        BENEFITS.forEach(function(b){
+          content += '<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid #E8D5A8;border-radius:9px;margin-bottom:7px;background:#fff">' +
+            '<span style="font-size:18px">'+b.icon+'</span>' +
+            '<span style="font-size:13px;color:#1A1A1A">'+b.text+'</span></div>';
+        });
+        content += '<button class="pm-btn-primary" style="width:100%;margin-top:6px" id="sub-next-1">Get started →</button>';
+      }
+
+      else if (s.step === 2) {
+        var allergens = ['Gluten','Dairy','Nuts','Soy','Shellfish','Egg'];
+        content = '<div class="pm-sec-title">Your nutrition preferences</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">' +
+            '<div class="pm-field" style="margin:0"><label>Daily calorie limit (kcal)</label><input id="pref-kcal" type="number" placeholder="e.g. 600" value="'+s.prefKcal+'" min="200" max="2000"></div>' +
+            '<div class="pm-field" style="margin:0"><label>Protein goal (g/meal)</label><input id="pref-pro" type="number" placeholder="e.g. 20" value="'+s.prefPro+'" min="0" max="80"></div>' +
+          '</div>' +
+          '<div class="pm-sec-title" style="margin-bottom:8px">Allergens to avoid</div>' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px">';
+        allergens.forEach(function(a){
+          var on = s.prefAllergens.indexOf(a) >= 0;
+          content += '<button class="allergen-btn" data-a="'+a+'" style="font-size:11px;padding:5px 12px;border-radius:20px;border:1.5px solid '+(on?'#D4600A':'#E8C090')+';background:'+(on?'#FEF0E7':'#fff')+';color:'+(on?'#D4600A':'#7A6A55')+';cursor:pointer;font-family:inherit">'+a+'</button>';
+        });
+        content += '</div>' +
+          '<div style="display:flex;gap:8px">' +
+            '<button class="pm-btn-ghost" id="sub-back-2" style="flex:1">← Back</button>' +
+            '<button class="pm-btn-primary" id="sub-next-2" style="flex:2">Continue →</button>' +
+          '</div>';
+      }
+
+      else if (s.step === 3) {
+        var allDays = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+        var timeInput = function(id, val, label) {
+          return '<div style="flex:1"><div style="font-size:11px;font-weight:600;color:#7A6A55;margin-bottom:4px">'+label+'</div>' +
+            '<input id="'+id+'" type="time" value="'+val+'" style="width:100%;padding:8px 10px;border:1.5px solid #E8C090;border-radius:8px;font-size:13px;font-family:inherit;color:#1A1A1A;background:#fff;outline:none"/></div>';
+        };
+        content = '<div class="pm-sec-title">Schedule your meals</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">' +
+            '<div data-mode="ai" class="sched-mode" style="border:2px solid '+(s.scheduleMode==='ai'?'#D4600A':'#E8D5A8')+';border-radius:12px;padding:14px;cursor:pointer;background:'+(s.scheduleMode==='ai'?'#FEF0E7':'#fff')+';text-align:center">' +
+              '<div style="font-size:22px;margin-bottom:6px">🤖</div>' +
+              '<div style="font-size:13px;font-weight:700;color:#1A1A1A;margin-bottom:3px">AI Meal Expert</div>' +
+              '<div style="font-size:11px;color:#7A6A55">We build your week based on your preferences & past orders</div>' +
+            '</div>' +
+            '<div data-mode="custom" class="sched-mode" style="border:2px solid '+(s.scheduleMode==='custom'?'#D4600A':'#E8D5A8')+';border-radius:12px;padding:14px;cursor:pointer;background:'+(s.scheduleMode==='custom'?'#FEF0E7':'#fff')+';text-align:center">' +
+              '<div style="font-size:22px;margin-bottom:6px">✏️</div>' +
+              '<div style="font-size:13px;font-weight:700;color:#1A1A1A;margin-bottom:3px">Build my own</div>' +
+              '<div style="font-size:11px;color:#7A6A55">Pick meals for each day of the week yourself</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:12px 14px;margin-bottom:10px">' +
+            '<div style="font-size:11px;font-weight:700;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">🕐 Meal times</div>' +
+            '<div style="display:flex;gap:10px">' +
+              timeInput('lunch-time', s.lunchTime, '🍱 Lunch') +
+              timeInput('dinner-time', s.dinnerTime, '🌙 Dinner') +
+            '</div>' +
+          '</div>' +
+
+          '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:12px 14px;margin-bottom:10px">' +
+            '<div style="font-size:11px;font-weight:700;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">📅 Days to receive meals</div>' +
+            '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
+            allDays.map(function(d){
+              var on = s.days.indexOf(d) >= 0;
+              return '<button class="day-toggle" data-day="'+d+'" style="padding:5px 10px;border-radius:8px;border:1.5px solid '+(on?'#D4600A':'#E8C090')+';background:'+(on?'#D4600A':'#fff')+';color:'+(on?'#fff':'#7A6A55')+';font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">'+d+'</button>';
+            }).join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:12px 14px;margin-bottom:10px">' +
+            '<div style="font-size:11px;font-weight:700;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px">🔔 WhatsApp notification</div>' +
+            '<div style="font-size:12px;color:#7A6A55">You\'ll receive today\'s meal plan on WhatsApp at lunch time with 3 alternatives to edit before your meal is placed.</div>' +
+          '</div>';
+
+        if (s.scheduleMode === 'ai') {
+          content += '<div class="pm-sec-title" style="margin-bottom:8px">Preview — suggested meals</div>';
+          MEAL_SUGGESTIONS.forEach(function(m,i){
+            var on = s.selectedSuggestion === i;
+            content += '<div class="meal-sug" data-i="'+i+'" style="border:1.5px solid '+(on?'#D4600A':'#E8D5A8')+';border-radius:10px;padding:10px 14px;margin-bottom:7px;cursor:pointer;background:'+(on?'#FEF0E7':'#fff')+'">' +
+              '<div style="display:flex;justify-content:space-between;align-items:flex-start">' +
+                '<div><div style="font-size:13px;font-weight:700;color:#1A1A1A;margin-bottom:2px">'+m.name+'</div>' +
+                '<div style="font-size:11px;color:#7A6A55">'+m.items+'</div></div>' +
+                '<div style="text-align:right;flex-shrink:0;margin-left:8px"><div style="font-size:11px;color:#D4600A;font-weight:600">'+m.cal+' kcal</div><div style="font-size:10px;color:#7A6A55">'+m.pro+'g protein</div></div>' +
+              '</div></div>';
+          });
+        }
+
+        content += '<div style="display:flex;gap:8px;margin-top:8px">' +
+          '<button class="pm-btn-ghost" id="sub-back-3" style="flex:1">← Back</button>' +
+          '<button class="pm-btn-primary" id="sub-next-3" style="flex:2">Continue →</button></div>';
+      }
+
+      else if (s.step === 4) {
+        var GST = 0.18;
+        var BASE_PM = 199; // per month base
+        content = '<div class="pm-sec-title">Choose duration</div>' +
+          '<div style="font-size:12px;color:#7A6A55;margin-bottom:10px">Subscription fee covers free delivery, scheduling & AI recommendations. Meal costs are billed separately per order.</div>' +
+          '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">';
+        DURATIONS.forEach(function(d){
+          var on = s.durId === d.id;
+          var priceBeforeGst = Math.round(BASE_PM * d.months * (1 - d.discount/100));
+          var gstAmt = Math.round(priceBeforeGst * GST);
+          var totalPrice = priceBeforeGst + gstAmt;
+          var perMonth = Math.round(totalPrice / d.months);
+          content += '<div class="dur-opt" data-dur="'+d.id+'" data-price="'+totalPrice+'" style="border:2px solid '+(on?'#D4600A':'#E8D5A8')+';border-radius:11px;padding:12px;cursor:pointer;background:'+(on?'#FEF0E7':'#fff')+';position:relative;text-align:center">' +
+            (d.badge?'<span style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:9px;font-weight:700;background:#D4600A;color:#fff;padding:2px 8px;border-radius:20px">'+d.badge+'</span>':'') +
+            '<div style="font-size:12px;font-weight:700;color:#1A1A1A;margin-bottom:2px">'+d.label+'</div>' +
+            '<div style="font-size:18px;font-weight:800;color:#D4600A;letter-spacing:-0.5px">₹'+totalPrice.toLocaleString('en-IN')+'</div>' +
+            '<div style="font-size:10px;color:#7A6A55;margin-top:1px">₹'+perMonth+'/mo · incl. 18% GST</div>' +
+            (d.discount?'<div style="font-size:10px;color:#2B7A5E;font-weight:600;margin-top:2px">Save '+d.discount+'%</div>':'') +
+          '</div>';
+        });
+        content += '</div>';
+
+        var selDur = DURATIONS.find(function(d){return d.id===s.durId;});
+        var selBase = Math.round(BASE_PM * selDur.months * (1 - selDur.discount/100));
+        var selGst = Math.round(selBase * GST);
+        var selTotal = selBase + selGst;
+
+        content +=
+          '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:10px 14px;margin-bottom:8px">' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;color:#7A6A55;margin-bottom:4px"><span>Subscription fee</span><span>₹'+selBase+'</span></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:12px;color:#7A6A55;margin-bottom:6px"><span>GST (18%)</span><span>₹'+selGst+'</span></div>' +
+            '<div style="display:flex;justify-content:space-between;padding-top:6px;border-top:1px solid #E8D5A8">' +
+              '<span style="font-size:13px;font-weight:700;color:#1A1A1A">Total</span>' +
+              '<span style="font-size:16px;font-weight:800;color:#D4600A">₹'+selTotal.toLocaleString('en-IN')+'</span>' +
+            '</div>' +
+          '</div>' +
+          '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between">' +
+            '<div><div style="font-size:11px;font-weight:600;color:#7A6A55;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">Payment</div>' +
+            '<div style="font-size:13px;font-weight:600;color:#1A1A1A">'+payLabel+'</div></div>' +
+            '<button id="sub-change-pay" style="font-size:11px;color:#D4600A;background:none;border:none;cursor:pointer;font-family:inherit">Change</button>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px">' +
+            '<button class="pm-btn-ghost" id="sub-back-4" style="flex:1">← Back</button>' +
+            '<button class="pm-btn-primary" id="sub-pay-btn" style="flex:2;font-size:13px" data-price="'+selTotal+'">Subscribe · ₹'+selTotal.toLocaleString('en-IN')+'</button>' +
+          '</div>';
+      }
+
+      body.innerHTML = stepsHtml + content;
+
+      // step 1
+      var n1 = document.getElementById('sub-next-1');
+      if (n1) n1.addEventListener('click', function(){ s.step=2; renderSubStep(); });
+
+      // step 2
+      body.querySelectorAll('.allergen-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var a = btn.getAttribute('data-a');
+          var idx = s.prefAllergens.indexOf(a);
+          if (idx>=0) s.prefAllergens.splice(idx,1); else s.prefAllergens.push(a);
+          s.prefKcal = document.getElementById('pref-kcal') ? document.getElementById('pref-kcal').value : s.prefKcal;
+          s.prefPro  = document.getElementById('pref-pro')  ? document.getElementById('pref-pro').value  : s.prefPro;
+          renderSubStep();
+        });
+      });
+      var b2 = document.getElementById('sub-back-2'); if (b2) b2.addEventListener('click', function(){ s.step=1; renderSubStep(); });
+      var n2 = document.getElementById('sub-next-2');
+      if (n2) n2.addEventListener('click', function(){
+        s.prefKcal = document.getElementById('pref-kcal').value;
+        s.prefPro  = document.getElementById('pref-pro').value;
+        s.step=3; renderSubStep();
+      });
+
+      // step 3
+      body.querySelectorAll('.sched-mode').forEach(function(el){
+        el.addEventListener('click', function(){
+          var lt = document.getElementById('lunch-time'); if(lt) s.lunchTime=lt.value;
+          var dt = document.getElementById('dinner-time'); if(dt) s.dinnerTime=dt.value;
+          s.scheduleMode=el.getAttribute('data-mode'); renderSubStep();
+        });
+      });
+      body.querySelectorAll('.day-toggle').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var d = btn.getAttribute('data-day');
+          var idx = s.days.indexOf(d);
+          if (idx>=0) s.days.splice(idx,1); else s.days.push(d);
+          var lt=document.getElementById('lunch-time'); if(lt) s.lunchTime=lt.value;
+          var dt=document.getElementById('dinner-time'); if(dt) s.dinnerTime=dt.value;
+          renderSubStep();
+        });
+      });
+      body.querySelectorAll('.meal-sug').forEach(function(el){
+        el.addEventListener('click', function(){ s.selectedSuggestion=parseInt(el.getAttribute('data-i')); renderSubStep(); });
+      });
+      var b3 = document.getElementById('sub-back-3'); if (b3) b3.addEventListener('click', function(){ s.step=2; renderSubStep(); });
+      var n3 = document.getElementById('sub-next-3');
+      if (n3) n3.addEventListener('click', function(){
+        var lt=document.getElementById('lunch-time'); if(lt) s.lunchTime=lt.value;
+        var dt=document.getElementById('dinner-time'); if(dt) s.dinnerTime=dt.value;
+        s.step=4; renderSubStep();
+      });
+
+      // step 4
+      body.querySelectorAll('.dur-opt').forEach(function(el){
+        el.addEventListener('click', function(){
+          s.durId = el.getAttribute('data-dur');
+          renderSubStep();
+        });
+      });
+      var cp = document.getElementById('sub-change-pay');
+      if (cp) cp.addEventListener('click', function(){
+        window._returnToSubStep4 = true;
+        closeProfileModal();
+        openProfileModal('payments');
+      });
+      var b4 = document.getElementById('sub-back-4'); if (b4) b4.addEventListener('click', function(){ s.step=3; renderSubStep(); });
+      var pb = document.getElementById('sub-pay-btn');
+      if (pb) pb.addEventListener('click', function(){
+        var selDur = DURATIONS.find(function(d){return d.id===s.durId;});
+        var BASE_PM = 199;
+        var GST = 0.18;
+        var base = Math.round(BASE_PM * selDur.months * (1 - selDur.discount/100));
+        var selTotal = base + Math.round(base * GST);
+        showSubConfirm2(selDur, selTotal, s);
+      });
+    }
+
+    renderSubStep();
+  }
+
+  else if (page === 'help') {
+    var faqs = [
+      ['How do I cancel an order?', 'Go to My Orders and tap Cancel on any active order. You can cancel up to 30 minutes before the scheduled prep time. Orders already in preparation cannot be cancelled.'],
+      ['What is the minimum order amount?', 'The minimum order is ₹100. This helps us maintain quality and keep delivery costs fair. You can always add sides or a sweet dish to reach the minimum.'],
+      ['How do I change my delivery address?', 'You can save multiple addresses under Saved Addresses in your account. Select your preferred address at checkout, or add a new one on the spot.'],
+      ['When will my food be ready?', 'Preparation begins close to your scheduled time. For live updates, check My Orders. You\'ll also receive a notification when your order is ready for pickup or out for delivery.'],
+      ['Which payment methods are accepted?', 'We accept all major UPI apps (GPay, PhonePe, Paytm), debit cards, credit cards, and cash on delivery. Set your preferred method under Payments.'],
+      ['Can I schedule meals in advance?', 'Yes — you can schedule meals up to 7 days ahead. Set your preferred time and pickup or delivery preference, and your meal will be ready when you need it.'],
+      ['Is there a subscription or lock-in?', 'No lock-in at all. EazyMeals is fully pay-per-meal. Order when you want, skip when you don\'t. Subscriptions are optional and can be cancelled anytime.'],
+    ];
+    var html = '<div class="pm-section"><div class="pm-sec-title">Frequently asked questions</div>';
+    faqs.forEach(function(f){
+      html += '<div style="border:1px solid #E8D5A8;border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer" class="help-faq">' +
+        '<div style="font-size:13px;font-weight:600;color:#1A1A1A;display:flex;justify-content:space-between;align-items:center;gap:8px">'+f[0]+'<span style="color:#D4600A;font-size:18px;font-weight:300;flex-shrink:0">+</span></div>' +
+        '<div style="font-size:12px;color:#7A6A55;margin-top:8px;line-height:1.6;display:none">'+f[1]+'</div></div>';
+    });
+    html += '</div><div class="pm-section"><div class="pm-sec-title">Need more help?</div>' +
+      '<button id="chat-btn" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;background:#D4600A;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">' +
+        '<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 3a1 1 0 011-1h12a1 1 0 011 1v9a1 1 0 01-1 1H6l-4 3V3z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><path d="M5 7h8M5 10h5" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg>' +
+        'Chat with us' +
+      '</button>' +
+      '<div style="text-align:center;font-size:11px;color:#7A6A55;margin-top:8px">Typically replies in under 2 minutes · Mon–Sun, 9am–9pm</div>' +
+      '</div>';
+    body.innerHTML = html;
+    body.querySelectorAll('.help-faq').forEach(function(el){
+      el.addEventListener('click', function(){
+        var ans = el.querySelector('div:last-child');
+        var icon = el.querySelector('span');
+        var open = ans.style.display !== 'none';
+        ans.style.display = open ? 'none' : 'block';
+        icon.textContent = open ? '+' : '−';
+      });
+    });
+    document.getElementById('chat-btn').addEventListener('click', function(){
+      this.textContent = ''; this.innerHTML = '✓ Chat opened — we\'ll be right with you!';
+      this.style.background = '#2B7A5E';
+    });
+  }
+}
+
+function showSubConfirm2(dur, price, s) {
+  var payLabel = {upi:'UPI — '+({gpay:'Google Pay',phonepe:'PhonePe',paytm:'Paytm',other:'Other UPI'}[pmUpiType]||'UPI'), debit:'Debit card', credit:'Credit card', cash:'Cash on delivery'}[pmPaySel] || 'UPI';
+  var overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:700;display:flex;align-items:center;justify-content:center;padding:16px';
+  overlay.innerHTML =
+    '<div style="background:#fff;border-radius:16px;padding:28px;width:400px;max-width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2)">' +
+      '<div style="text-align:center;margin-bottom:16px">' +
+        '<div style="width:48px;height:48px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">' +
+          '<svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M5 11l4 4 8-8" stroke="#2B7A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+        '<div style="font-size:17px;font-weight:700;color:#1A1A1A;margin-bottom:4px">Confirm subscription</div>' +
+      '</div>' +
+      '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:14px;margin-bottom:16px">' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Plan</span><span style="font-size:12px;font-weight:600;color:#1A1A1A">EazyMeals · '+dur.label+'</span></div>' +
+        (s.prefKcal ? '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Calorie limit</span><span style="font-size:12px;font-weight:600;color:#1A1A1A">'+s.prefKcal+' kcal/meal</span></div>' : '') +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Schedule</span><span style="font-size:12px;font-weight:600;color:#1A1A1A">'+(s.scheduleMode==='ai'?'AI Meal Expert':'Custom')+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Lunch</span><span style="font-size:12px;font-weight:600;color:#1A1A1A">'+s.lunchTime+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Dinner</span><span style="font-size:12px;font-weight:600;color:#1A1A1A">'+s.dinnerTime+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Days</span><span style="font-size:12px;font-weight:600;color:#1A1A1A">'+(s.days.join(', ') || 'None')+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:12px;color:#7A6A55">Free delivery</span><span style="font-size:12px;font-weight:600;color:#2B7A5E">✓ Included</span></div>' +
+        '<div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #E8D5A8"><span style="font-size:13px;font-weight:600;color:#1A1A1A">Total</span><span style="font-size:18px;font-weight:800;color:#D4600A">₹'+price.toLocaleString('en-IN')+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;margin-top:4px"><span style="font-size:11px;color:#7A6A55">Payment</span><span style="font-size:11px;font-weight:600;color:#1A1A1A">'+payLabel+'</span></div>' +
+      '</div>' +
+      '<button id="sub-confirm-yes" style="width:100%;padding:13px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px">Confirm &amp; Subscribe</button>' +
+      '<button id="sub-confirm-no" style="width:100%;padding:10px;background:none;color:#7A6A55;border:none;cursor:pointer;font-family:inherit;font-size:13px">Go back</button>' +
+    '</div>';
+  document.body.appendChild(overlay);
+  document.getElementById('sub-confirm-no').addEventListener('click', function(){ overlay.remove(); });
+  overlay.addEventListener('click', function(e){ if(e.target===overlay) overlay.remove(); });
+  document.getElementById('sub-confirm-yes').addEventListener('click', function(){
+    var now = new Date();
+    now.setMonth(now.getMonth() + dur.months);
+    var renew = now.toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'});
+    activeSub = {
+      id: dur.id,
+      name: 'EazyMeals · '+dur.label,
+      desc: (s.scheduleMode==='ai'?'AI-scheduled':'Custom') + ' meals' + (s.prefKcal?' · '+s.prefKcal+' kcal limit':''),
+      totalPrice: price.toLocaleString('en-IN'),
+      durLabel: dur.label,
+      renew: renew,
+      scheduleMode: s.scheduleMode==='ai'?'AI Expert':'Custom',
+      lunchTime: s.lunchTime,
+      dinnerTime: s.dinnerTime,
+      days: s.days.join(', '),
+      prefKcal: s.prefKcal,
+    };
+    window._subState = {step:1,durId:'1m',prefKcal:'',prefPro:'',prefAllergens:[],scheduleMode:'ai',lunchTime:'12:30',dinnerTime:'19:30',days:['Mon','Tue','Wed','Thu','Fri'],selectedSuggestion:0};
+    overlay.remove();
+    openProfileModal('subscriptions');
+  });
+}
+
+function isValidExpiry(mm, yy) {
+  var m = parseInt(mm), y = parseInt('20'+yy);
+  var now = new Date(); var cm = now.getMonth()+1; var cy = now.getFullYear();
+  return m>=1 && m<=12 && (y > cy || (y === cy && m >= cm));
+}
+
+document.getElementById('nav-build-btn').addEventListener('click', function(e){ e.preventDefault(); openMealModal(); });
+document.getElementById('hero-build-btn').addEventListener('click', function(e){ e.preventDefault(); openMealModal(); });
+document.getElementById('band-build-btn').addEventListener('click', openMealModal);
+
+// ── CHECKOUT ───────────────────────────────────────────────
+document.getElementById('checkout-close').addEventListener('click', function(){ document.getElementById('checkout-modal').classList.remove('show'); });
+document.getElementById('checkout-modal').addEventListener('click', function(e){ if(e.target===this) this.classList.remove('show'); });
+
+function openCheckout(preloadedSel) {
+  if (preloadedSel) { mbSel = preloadedSel; mbRenderItems(); mbUpdateUI(); }
+  var t = mbTotals();
+  var DELIVERY_FEE = 30;
+  var GST_RATE = 0.05;
+  var addrs = [{label:'Home', addr:'Flat 4B, Silicon Valley Apts, Madhapur'},{label:'Office', addr:'Plot 12, Cyber Towers, HITEC City'}];
+  var chMode = 'delivery';
+  var chAddr = 0;
+
+  function getPayLabel() {
+    return {upi:'UPI — '+({gpay:'Google Pay',phonepe:'PhonePe',paytm:'Paytm',other:'Other UPI'}[pmUpiType]||'UPI'), debit:'Debit card (saved)', credit:'Credit card (saved)', cash:'Cash on delivery'}[pmPaySel] || 'UPI';
+  }
+
+  function renderCO() {
+    t = mbTotals();
+    var subtotal = Math.round(t.price);
+    var deliveryFee = chMode === 'pickup' ? 0 : DELIVERY_FEE;
+    var gst = Math.round((subtotal + deliveryFee) * GST_RATE);
+    var grandTotal = subtotal + deliveryFee + gst;
+
+    var html =
+      '<div class="pm-sec-title" style="margin-bottom:8px">Delivery or pickup?</div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">' +
+        '<div class="co-mode" data-m="delivery" style="border:2px solid '+(chMode==='delivery'?'#D4600A':'#E8D5A8')+';border-radius:11px;padding:12px;cursor:pointer;background:'+(chMode==='delivery'?'#FEF0E7':'#fff')+';text-align:center">' +
+          '<div style="font-size:20px;margin-bottom:4px">🛵</div><div style="font-size:13px;font-weight:700;color:#1A1A1A">Delivery</div><div style="font-size:11px;color:#7A6A55">30–40 min · ₹'+DELIVERY_FEE+' fee</div></div>' +
+        '<div class="co-mode" data-m="pickup" style="border:2px solid '+(chMode==='pickup'?'#D4600A':'#E8D5A8')+';border-radius:11px;padding:12px;cursor:pointer;background:'+(chMode==='pickup'?'#FEF0E7':'#fff')+';text-align:center">' +
+          '<div style="font-size:20px;margin-bottom:4px">🏃</div><div style="font-size:13px;font-weight:700;color:#1A1A1A">Pickup</div><div style="font-size:11px;color:#7A6A55">Ready in 20 min · Free</div></div>' +
+      '</div>';
+
+    if (chMode === 'delivery') {
+      html += '<div class="pm-sec-title" style="margin-bottom:8px">Deliver to</div>';
+      addrs.forEach(function(a,i){
+        html += '<div class="co-addr" data-a="'+i+'" style="border:1.5px solid '+(chAddr===i?'#D4600A':'#E8D5A8')+';border-radius:9px;padding:10px 14px;margin-bottom:7px;cursor:pointer;background:'+(chAddr===i?'#FEF0E7':'#fff')+';display:flex;align-items:center;gap:10px">' +
+          '<div style="width:14px;height:14px;border-radius:50%;border:2px solid '+(chAddr===i?'#D4600A':'#E8C090')+';flex-shrink:0;display:flex;align-items:center;justify-content:center">'+(chAddr===i?'<div style="width:6px;height:6px;border-radius:50%;background:#D4600A"></div>':'')+'</div>' +
+          '<div><div style="font-size:12px;font-weight:700;color:#1A1A1A">'+a.label+'</div><div style="font-size:11px;color:#7A6A55">'+a.addr+'</div></div></div>';
+      });
+    }
+
+    var items = Object.keys(mbSel).map(function(id){
+      var it = MB_ITEMS.find(function(i){return i.id===id;}); var qty=mbSel[id];
+      return it.name+(qty>1?' ×'+qty:'')+' <span style="float:right">₹'+(it.price*qty)+'</span>';
+    });
+
+    html +=
+      '<div class="pm-sec-title" style="margin-bottom:8px;margin-top:4px">Order summary</div>' +
+      '<div style="background:#FBF5EB;border:1px solid #E8C090;border-radius:10px;padding:12px 14px;margin-bottom:12px">' +
+        items.map(function(s){ return '<div style="font-size:12px;color:#7A6A55;margin-bottom:4px;overflow:hidden">'+s+'</div>'; }).join('') +
+        '<div style="height:1px;background:#E8C090;margin:8px 0"></div>' +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;color:#7A6A55;margin-bottom:4px"><span>Subtotal</span><span>₹'+subtotal+'</span></div>' +
+        (chMode==='delivery' ? '<div style="display:flex;justify-content:space-between;font-size:12px;color:#7A6A55;margin-bottom:4px"><span>Delivery fee</span><span>₹'+deliveryFee+'</span></div>' : '') +
+        '<div style="display:flex;justify-content:space-between;font-size:12px;color:#7A6A55;margin-bottom:6px"><span>GST (5%)</span><span>₹'+gst+'</span></div>' +
+        '<div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #E8D5A8">' +
+          '<span style="font-size:13px;font-weight:700;color:#1A1A1A">Total</span>' +
+          '<span style="font-size:18px;font-weight:800;color:#D4600A">₹'+grandTotal+'</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pm-sec-title" style="margin-bottom:8px">Payment</div>' +
+      '<div style="border:1px solid #E8D5A8;border-radius:9px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between">' +
+        '<span style="font-size:13px;font-weight:600;color:#1A1A1A">'+getPayLabel()+'</span>' +
+        '<button id="co-change-pay" style="font-size:11px;color:#D4600A;background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600">Change →</button>' +
+      '</div>' +
+      '<button id="co-place-btn" style="width:100%;padding:13px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit">Place order · ₹'+grandTotal+'</button>';
+
+    document.getElementById('checkout-body').innerHTML = html;
+
+    document.querySelectorAll('.co-mode').forEach(function(el){
+      el.addEventListener('click', function(){ chMode=el.getAttribute('data-m'); renderCO(); });
+    });
+    document.querySelectorAll('.co-addr').forEach(function(el){
+      el.addEventListener('click', function(){ chAddr=parseInt(el.getAttribute('data-a')); renderCO(); });
+    });
+
+    document.getElementById('co-change-pay').addEventListener('click', function(){
+      window._returnToCheckout = true;
+      document.getElementById('checkout-modal').classList.remove('show');
+      openProfileModal('payments');
+    });
+
+    document.getElementById('co-place-btn').addEventListener('click', function(){
+      var confirmOverlay = document.createElement('div');
+      confirmOverlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:950;display:flex;align-items:center;justify-content:center;padding:16px';
+      confirmOverlay.innerHTML = '<div style="background:#fff;border-radius:14px;padding:24px;width:320px;max-width:100%;box-shadow:0 16px 48px rgba(0,0,0,.18);text-align:center">' +
+        '<div style="font-size:28px;margin-bottom:10px">🍽️</div>' +
+        '<div style="font-size:16px;font-weight:700;color:#1A1A1A;margin-bottom:6px">Confirm your order?</div>' +
+        '<div style="font-size:13px;color:#7A6A55;margin-bottom:18px">Total: <b style="color:#D4600A">₹'+grandTotal+'</b> · Payment: '+getPayLabel()+'</div>' +
+        '<button id="co-confirm-yes" style="width:100%;padding:12px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:8px">Yes, place order</button>' +
+        '<button id="co-confirm-no" style="width:100%;padding:10px;background:#FBF5EB;border:1.5px solid #E8C090;border-radius:10px;font-size:13px;font-weight:600;color:#7A6A55;cursor:pointer;font-family:inherit">Go back</button>' +
+      '</div>';
+      document.body.appendChild(confirmOverlay);
+      document.getElementById('co-confirm-no').addEventListener('click', function(){ confirmOverlay.remove(); });
+      confirmOverlay.addEventListener('click', function(e){ if(e.target===confirmOverlay) confirmOverlay.remove(); });
+      document.getElementById('co-confirm-yes').addEventListener('click', function(){
+        confirmOverlay.remove();
+        var overlay = document.createElement('div');
+        overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:900;display:flex;align-items:center;justify-content:center;padding:16px';
+        overlay.innerHTML = '<div style="background:#fff;border-radius:16px;padding:32px;width:340px;max-width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.2)">' +
+          '<div style="width:56px;height:56px;border-radius:50%;background:#E1F5EE;display:flex;align-items:center;justify-content:center;margin:0 auto 14px">' +
+            '<svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M5 13l5 5 11-11" stroke="#2B7A5E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+          '<div style="font-size:18px;font-weight:800;color:#1A1A1A;margin-bottom:6px">Order placed! 🎉</div>' +
+          '<div style="font-size:13px;color:#7A6A55;margin-bottom:4px">Your meal is being prepared.</div>' +
+          '<div style="font-size:12px;color:#7A6A55;margin-bottom:20px">Track it under <b>My Orders</b></div>' +
+          '<button id="co-ok" style="width:100%;padding:12px;background:#D4600A;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Done</button>' +
+        '</div>';
+        document.body.appendChild(overlay);
+        document.getElementById('co-ok').addEventListener('click', function(){
+          overlay.remove();
+          document.getElementById('checkout-modal').classList.remove('show');
+          closeMealModal();
+          mbSel = {}; mbRenderItems(); mbUpdateUI();
+        });
+      });
+    });
+  }
+
+  renderCO();
+  document.getElementById('checkout-modal').classList.add('show');
+}
+
+document.querySelectorAll('.faq-item').forEach(function(item) {
+  item.addEventListener('click', function() {
+    var wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){ i.classList.remove('open'); });
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+// ── HERO ANIMATION (looping) ───────────────────────────────
+(function(){
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var atimer = null;
+  var astep = 0;
+  var atotals = {cal:0,pro:0,carb:0,fib:0,price:0,count:0};
+  var aSlotEls = [];
+
+  var SLOTS = (function(){
+    var arr=[], R=95, sa=-Math.PI/2;
+    for(var i=0;i<6;i++){
+      var a=sa+i*(2*Math.PI/6);
+      arr.push({x:Math.round(160+R*Math.cos(a)), y:Math.round(160+R*Math.sin(a)), r:27});
+    }
+    return arr;
+  })();
+
+  var MMAX = {cal:700, pro:35, carb:110, fib:18};
+
+  var SEQ = [
+    {type:'centre', name:'Steamed rice', price:20, cal:130, pro:2.7, carb:28, fib:0.4},
+    {type:'side', idx:0, name:'Dal tadka',   price:25, cal:90,  pro:6.0, carb:12, fib:3.0},
+    {type:'side', idx:1, name:'Aloo gobi',   price:30, cal:120, pro:3.0, carb:22, fib:3.0},
+    {type:'side', idx:2, name:'Palak sabzi', price:35, cal:70,  pro:4.0, carb:8,  fib:3.5},
+    {type:'side', idx:3, name:'Pickle',      price:5,  cal:15,  pro:0.3, carb:2,  fib:0.5},
+    {type:'side', idx:4, name:'Papad',       price:5,  cal:45,  pro:2.0, carb:7,  fib:0.8},
+    {type:'side', idx:5, name:'Kheer',       price:30, cal:160, pro:4.0, carb:28, fib:0.3}
+  ];
+
+  function gel(id){ return document.getElementById(id); }
+  function sop(id,v){ gel(id).setAttribute('opacity',v); }
+
+  function animNum(elId, from, to, prefix, suffix) {
+    prefix = prefix||''; suffix = suffix||'';
+    var el = gel(elId), dur = 420, t0 = null;
+    function tick(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts-t0)/dur, 1);
+      var e = 1 - Math.pow(1-p, 3);
+      el.textContent = prefix + Math.round(from + (to-from)*e) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  function popIn(parent, html, cx, cy) {
+    var g = document.createElementNS(SVG_NS, 'g');
+    g.innerHTML = html;
+    parent.appendChild(g);
+    var dur = 420, t0 = null;
+    function tick(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts-t0)/dur, 1);
+      var sc = p < 0.65 ? (p/0.65)*1.15 : 1.15 - ((p-0.65)/0.35)*0.15;
+      g.setAttribute('transform',
+        'translate('+cx+','+cy+') scale('+sc+') translate(-'+cx+',-'+cy+')');
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    g.setAttribute('transform','translate('+cx+','+cy+') scale(0) translate(-'+cx+',-'+cy+')');
+    requestAnimationFrame(tick);
+  }
+
+  function applyItem(item) {
+    var pc=atotals.cal, pp=atotals.pro, pb=atotals.carb, pf=atotals.fib, pr=atotals.price;
+    atotals.cal+=item.cal; atotals.pro+=item.pro; atotals.carb+=item.carb;
+    atotals.fib+=item.fib; atotals.price+=item.price; atotals.count++;
+    animNum('a-cal',  pc, atotals.cal,   '', '');
+    animNum('a-pro',  pp, atotals.pro,   '', 'g');
+    animNum('a-carb', pb, atotals.carb,  '', 'g');
+    animNum('a-fib',  pf, atotals.fib,   '', 'g');
+    animNum('a-price',pr, atotals.price, '₹','');
+    gel('a-items').textContent = atotals.count + ' item' + (atotals.count!==1?'s':'');
+    setTimeout(function(){
+      gel('af-cal').style.width  = Math.min(100,Math.round(atotals.cal /MMAX.cal *100))+'%';
+      gel('af-pro').style.width  = Math.min(100,Math.round(atotals.pro /MMAX.pro *100))+'%';
+      gel('af-carb').style.width = Math.min(100,Math.round(atotals.carb/MMAX.carb*100))+'%';
+      gel('af-fib').style.width  = Math.min(100,Math.round(atotals.fib /MMAX.fib *100))+'%';
+    }, 60);
+  }
+
+  function foodSVG(name, x, y, r) {
+    var s = '';
+    if (name==='Dal tadka') {
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#E8961A" stroke="#B07010" stroke-width="1"/>';
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*0.6)+'" fill="#F0A830"/>';
+      s+='<circle cx="'+(x-r*0.27)+'" cy="'+(y-r*0.27)+'" r="'+(r*0.12)+'" fill="#7B4A00"/>';
+      s+='<circle cx="'+x+'" cy="'+(y-r*0.4)+'" r="'+(r*0.12)+'" fill="#7B4A00"/>';
+      s+='<circle cx="'+(x+r*0.27)+'" cy="'+(y-r*0.27)+'" r="'+(r*0.12)+'" fill="#7B4A00"/>';
+      s+='<path d="M'+(x-r*0.4)+' '+(y+r*0.2)+' Q'+x+' '+(y+r*0.04)+' '+(x+r*0.4)+' '+(y+r*0.2)+'" stroke="#7B4A00" stroke-width="1" fill="none" stroke-linecap="round"/>';
+    } else if (name==='Aloo gobi') {
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FDD835" stroke="#F9A825" stroke-width="1"/>';
+      s+='<circle cx="'+(x-r*0.27)+'" cy="'+(y-r*0.2)+'" r="'+(r*0.29)+'" fill="#F5F5F5" stroke="#E0E0E0" stroke-width="0.7"/>';
+      s+='<circle cx="'+(x+r*0.25)+'" cy="'+(y-r*0.16)+'" r="'+(r*0.25)+'" fill="#F5F5F5" stroke="#E0E0E0" stroke-width="0.7"/>';
+      s+='<circle cx="'+(x-r*0.04)+'" cy="'+(y+r*0.26)+'" r="'+(r*0.25)+'" fill="#F5F5F5" stroke="#E0E0E0" stroke-width="0.7"/>';
+    } else if (name==='Palak sabzi') {
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#2E7D32" stroke="#1B5E20" stroke-width="1"/>';
+      s+='<ellipse cx="'+(x-r*0.1)+'" cy="'+y+'" rx="'+(r*0.5)+'" ry="'+(r*0.3)+'" fill="#43A047"/>';
+      s+='<path d="M'+(x-r*0.46)+' '+y+' Q'+(x-r*0.1)+' '+(y-r*0.38)+' '+(x+r*0.2)+' '+y+'" stroke="#81C784" stroke-width="1" fill="none" stroke-linecap="round"/>';
+      s+='<circle cx="'+(x+r*0.4)+'" cy="'+(y-r*0.26)+'" r="'+(r*0.15)+'" fill="#C8E6C9"/>';
+    } else if (name==='Pickle') {
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFFDE7" stroke="#F9A825" stroke-width="1"/>';
+      var sd=[{dx:-0.12,dy:-0.30,rot:-18},{dx:0.30,dy:-0.12,rot:15},{dx:0.26,dy:0.26,rot:-8},{dx:-0.28,dy:0.20,rot:22},{dx:-0.30,dy:-0.04,rot:-30}];
+      sd.forEach(function(sl){
+        var sx=(x+r*sl.dx).toFixed(1), sy=(y+r*sl.dy).toFixed(1);
+        var rx=r*0.3, ry=r*0.11;
+        s+='<ellipse cx="'+sx+'" cy="'+sy+'" rx="'+rx+'" ry="'+ry+'" fill="#F9C74F" stroke="#E6A800" stroke-width="0.7" transform="rotate('+sl.rot+','+sx+','+sy+')"/>';
+      });
+    } else if (name==='Papad') {
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFF9C4" stroke="#F9A825" stroke-width="1.2" stroke-dasharray="'+(r*0.16)+','+(r*0.09)+'"/>';
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*0.58)+'" fill="none" stroke="#F9A825" stroke-width="0.6" stroke-dasharray="2,2"/>';
+      for(var a=0;a<8;a++){
+        var ang=a*45*Math.PI/180;
+        s+='<circle cx="'+(x+r*0.94*Math.cos(ang)).toFixed(1)+'" cy="'+(y+r*0.94*Math.sin(ang)).toFixed(1)+'" r="1.8" fill="#F9A825"/>';
+      }
+    } else if (name==='Kheer') {
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#FFF3E0" stroke="#FFCC80" stroke-width="1"/>';
+      s+='<circle cx="'+x+'" cy="'+y+'" r="'+(r*0.66)+'" fill="#FFF8F0"/>';
+      s+='<circle cx="'+(x-r*0.28)+'" cy="'+(y-r*0.22)+'" r="'+(r*0.13)+'" fill="#FF8F00"/>';
+      s+='<circle cx="'+(x+r*0.22)+'" cy="'+(y-r*0.06)+'" r="'+(r*0.1)+'" fill="#FF8F00"/>';
+      s+='<circle cx="'+(x-r*0.06)+'" cy="'+(y+r*0.26)+'" r="'+(r*0.12)+'" fill="#FF8F00"/>';
+    }
+    var lbl = name==='Palak sabzi'?'Palak':name==='Dal tadka'?'Dal':name==='Aloo gobi'?'Aloo':name;
+    s += '<text x="'+x+'" y="'+(y+r+13)+'" text-anchor="middle" font-size="8" fill="#8B6530" font-family="Inter,sans-serif">'+lbl+'</text>';
+    return s;
+  }
+
+  function riceSVG(cx, cy, R) {
+    var s='', bx=cx, by=cy+R*0.3, bw=R*1.7, bh=R*0.55, hh=R*1.1;
+    s+='<ellipse cx="'+bx+'" cy="'+(by+bh*0.15)+'" rx="'+(bw*0.52)+'" ry="'+(bh*0.28)+'" fill="#E8C87A" stroke="#C4965A" stroke-width="1"/>';
+    s+='<path d="M'+(bx-bw*0.52)+' '+by+' Q'+bx+' '+(by+bh)+' '+(bx+bw*0.52)+' '+by+' Z" fill="#D4A850" stroke="#C4965A" stroke-width="0.8"/>';
+    s+='<ellipse cx="'+bx+'" cy="'+by+'" rx="'+(bw*0.52)+'" ry="'+(bh*0.22)+'" fill="#EDD890" stroke="#C4965A" stroke-width="0.8"/>';
+    var rows=[
+      {y:0.18,g:13,rx:R*0.096,ry:R*0.042,sp:R*0.72},
+      {y:0.02, g:11,rx:R*0.1,  ry:R*0.044,sp:R*0.60},
+      {y:-0.14,g:9, rx:R*0.104,ry:R*0.046,sp:R*0.48},
+      {y:-0.28,g:7, rx:R*0.108,ry:R*0.048,sp:R*0.36},
+      {y:-0.40,g:5, rx:R*0.11, ry:R*0.05, sp:R*0.24},
+      {y:-0.50,g:3, rx:R*0.112,ry:R*0.052,sp:R*0.14},
+      {y:-0.57,g:1, rx:R*0.114,ry:R*0.053,sp:0}
+    ];
+    rows.forEach(function(row){
+      var baseY = by + row.y*hh;
+      for(var g=0; g<row.g; g++){
+        var t = row.g===1 ? 0.5 : g/(row.g-1);
+        var gx = (bx-row.sp) + t*row.sp*2;
+        var angle = (t-0.5)*25 + (Math.sin(g*7.3+row.y*11)*12);
+        var jy = Math.sin(g*3.7)*R*0.02;
+        s+='<ellipse cx="'+gx.toFixed(1)+'" cy="'+(baseY+jy).toFixed(1)+'" rx="'+row.rx.toFixed(1)+'" ry="'+row.ry.toFixed(1)+'" fill="#FAFAF0" stroke="#D4C090" stroke-width="0.35" transform="rotate('+angle.toFixed(1)+','+gx.toFixed(1)+','+(baseY+jy).toFixed(1)+')"/>';
+      }
+    });
+    s+='<text x="'+cx+'" y="'+(by+bh+14)+'" text-anchor="middle" font-size="8" fill="#8B6530" font-family="Inter,sans-serif">Rice</text>';
+    return s;
+  }
+
+  function tick() {
+    if (astep >= SEQ.length) {
+      gel('anim-lbl').textContent = '7 items  ·  630 kcal  ·  ₹150';
+      atimer = setTimeout(astart, 5000);
+      return;
+    }
+    var item = SEQ[astep];
+    gel('anim-lbl').textContent = item.name + '  —  ₹' + item.price;
+    if (item.type === 'centre') {
+      gel('ac2').setAttribute('opacity','0');
+      gel('acg').innerHTML = '';
+      popIn(gel('acg'), riceSVG(160, 160, 38), 160, 160);
+      setTimeout(function(){ gel('ac2').setAttribute('opacity','1'); }, 40);
+    } else {
+      var sl = SLOTS[item.idx];
+      aSlotEls[item.idx].setAttribute('fill','#F5E8BC');
+      popIn(gel('afg'), foodSVG(item.name, sl.x, sl.y, sl.r-2), sl.x, sl.y);
+    }
+    applyItem(item);
+    astep++;
+    atimer = setTimeout(tick, item.type==='centre' ? 950 : 850);
+  }
+
+  function astart() {
+    if (atimer) clearTimeout(atimer);
+    astep = 0;
+    atotals = {cal:0, pro:0, carb:0, fib:0, price:0, count:0};
+    aSlotEls = [];
+
+    gel('asg').innerHTML  = '';
+    gel('afg').innerHTML  = '';
+    gel('acg').innerHTML  = '';
+    gel('anim-lbl').textContent = 'Building your meal...';
+    gel('a-price').textContent  = '₹0';
+    gel('a-items').textContent  = '0 items';
+    ['a-cal','a-pro','a-carb','a-fib'].forEach(function(id){
+      gel(id).textContent = id==='a-cal' ? '0' : '0g';
+    });
+    ['af-cal','af-pro','af-carb','af-fib'].forEach(function(id){
+      gel(id).style.width = '0%';
+    });
+    ['ap1','ap2','ap3','ap4','ac1','ac2'].forEach(function(id){ sop(id,0); });
+
+    SLOTS.forEach(function(sl){
+      var c = document.createElementNS(SVG_NS,'circle');
+      c.setAttribute('cx', sl.x); c.setAttribute('cy', sl.y); c.setAttribute('r', sl.r);
+      c.setAttribute('fill','#E0C888'); c.setAttribute('stroke','#C49650'); c.setAttribute('stroke-width','1');
+      gel('asg').appendChild(c);
+      aSlotEls.push(c);
+    });
+
+    var plus = document.createElementNS(SVG_NS,'text');
+    plus.setAttribute('x','160'); plus.setAttribute('y','165');
+    plus.setAttribute('text-anchor','middle'); plus.setAttribute('font-size','18');
+    plus.setAttribute('fill','#C49650'); plus.setAttribute('font-family','sans-serif');
+    plus.textContent = '+';
+    gel('acg').appendChild(plus);
+
+    ['ap1','ap2','ap3','ap4'].forEach(function(id,i){
+      setTimeout(function(){ sop(id,1); }, i*55);
+    });
+    setTimeout(function(){ sop('ac1',1); sop('ac2',1); }, 280);
+    setTimeout(tick, 700);
+  }
+
+  astart();
+})();
+</script>
+
+</body>
+</html>

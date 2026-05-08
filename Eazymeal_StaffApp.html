@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EazyMeals Kitchen Ops</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#2C1A0E;display:flex;justify-content:center;align-items:flex-start;min-height:100vh;padding:24px 0 48px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Nunito Sans',sans-serif;}
+
+/* ── DEVICE ── */
+.iphone-outer{width:375px;background:#1A0E06;border-radius:50px;padding:0 14px 14px;box-shadow:0 0 0 1.5px #5C3A1E,0 0 0 3px #2C1A0E,0 40px 80px rgba(0,0,0,.6),inset 0 0 0 1px #7A4A20;}
+.iphone-notch{width:120px;height:30px;background:#1A0E06;border-radius:0 0 20px 20px;margin:0 auto 0;}
+.iphone-screen{background:#FBF5EB;border-radius:40px;overflow:hidden;height:780px;display:flex;flex-direction:column;position:relative;margin-top:0;}
+
+/* ── HEADER ── */
+.app-header{background:#fff;padding:14px 18px 12px;border-bottom:1px solid #E8C090;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;}
+.date-text{font-size:10px;color:#7A6A55;font-weight:600;text-transform:uppercase;letter-spacing:.5px;}
+.time-text{font-size:22px;color:#1A1A1A;font-weight:700;letter-spacing:-0.5px;margin-top:1px;}
+.header-right{display:flex;align-items:center;gap:10px;}
+.manager-name{font-size:12px;color:#1A1A1A;font-weight:700;text-align:right;}
+.manager-role{font-size:10px;color:#7A6A55;margin-top:1px;text-align:right;}
+.avatar{width:36px;height:36px;border-radius:50%;background:#D4600A;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0;}
+
+/* ── SUMMARY STRIP ── */
+.summary-strip{background:#fff;padding:10px 12px 12px;border-bottom:1px solid #E8C090;flex-shrink:0;}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+.summary-card{background:#FBF5EB;border:1.5px solid #E8C090;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.summary-card:active{transform:scale(0.95);}
+.summary-card.active{border-color:#D4600A;background:#FEF0E7;}
+.summary-card.active-red{border-color:#C0392B;background:#FEE8E8;}
+.summary-count{font-size:20px;font-weight:800;color:#1A1A1A;display:block;}
+.summary-label{font-size:9px;color:#7A6A55;margin-top:2px;font-weight:600;text-transform:uppercase;letter-spacing:0.3px;}
+.count-new{color:#D4600A;}.count-prep{color:#C2781A;}.count-sla{color:#C0392B;}.count-ready{color:#2B7A5E;}
+.filter-bar{margin-top:8px;font-size:11px;color:#D4600A;font-weight:600;padding:0 2px;min-height:14px;}
+
+/* ── ORDER CARDS ── */
+.orders-scroll{flex:1;overflow-y:auto;padding:10px 12px 10px;scrollbar-width:none;background:#FBF5EB;}
+.orders-scroll::-webkit-scrollbar{display:none;}
+.order-card{background:#fff;border:1.5px solid #E8C090;border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.order-card:active{transform:scale(0.98);}
+.order-card.sla-urgent{border-color:#C0392B;}
+.order-card.sla-pulse{animation:borderPulse 1.2s ease-in-out infinite;}
+@keyframes borderPulse{0%,100%{border-color:#C0392B;box-shadow:0 0 0 0px rgba(192,57,43,0.15);}50%{border-color:#E74C3C;box-shadow:0 0 0 3px rgba(192,57,43,0.08);}}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.order-num{font-size:16px;font-weight:800;color:#1A1A1A;}
+.status-pill{font-size:11px;font-weight:700;padding:5px 10px;border-radius:20px;cursor:pointer;-webkit-tap-highlight-color:transparent;border:none;white-space:nowrap;min-height:28px;display:flex;align-items:center;}
+.status-pill:active{transform:scale(0.95);}
+.pill-new{background:#FEF0E7;color:#D4600A;}
+.pill-preparing{background:#FEF8E7;color:#C2781A;}
+.pill-packed{background:#E1F5EE;color:#2B7A5E;}
+.pill-out{background:#FFF3E0;color:#E07020;}
+.pill-picked{background:#F2E8D4;color:#7A6A55;}
+.card-mid{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;}
+.items-text{font-size:12px;color:#7A6A55;line-height:1.4;flex:1;text-align:left;}
+.sla-display{font-size:11px;font-weight:700;color:#7A6A55;white-space:nowrap;flex-shrink:0;text-align:right;}
+.sla-display.warning{color:#C2781A;}.sla-display.danger{color:#C0392B;}.sla-display.safe{color:#2B7A5E;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{background:#fff;border-top:1px solid #E8C090;display:flex;flex-shrink:0;}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0 12px;cursor:pointer;-webkit-tap-highlight-color:transparent;gap:4px;}
+.nav-tab:active{background:#FBF5EB;}
+.nav-icon{font-size:20px;color:#C4A06A;}
+.nav-label{font-size:10px;color:#C4A06A;font-weight:600;}
+.nav-tab.active .nav-icon,.nav-tab.active .nav-label{color:#D4600A;}
+
+/* ── STATUS MODAL ── */
+.modal-overlay{position:absolute;inset:0;background:rgba(42,18,4,0.7);z-index:100;display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.show{display:flex;}
+.modal-sheet{background:#fff;border-radius:24px 24px 0 0;width:100%;padding:16px 20px 32px;border-top:1px solid #E8C090;}
+.modal-handle{width:36px;height:4px;background:#E8C090;border-radius:2px;margin:0 auto 16px;}
+.modal-title{font-size:16px;font-weight:800;color:#1A1A1A;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:#7A6A55;margin-bottom:16px;}
+.status-options{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.status-option{padding:14px 16px;border-radius:12px;border:1.5px solid #E8C090;background:#FBF5EB;cursor:pointer;display:flex;align-items:center;gap:10px;-webkit-tap-highlight-color:transparent;}
+.status-option:active{transform:scale(0.98);}
+.status-option.selected{border-color:#D4600A;background:#FEF0E7;}
+.status-option-text{font-size:13px;font-weight:600;color:#1A1A1A;}
+.status-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.dot-new{background:#D4600A;}.dot-prep{background:#C2781A;}.dot-packed{background:#2B7A5E;}.dot-out{background:#E07020;}.dot-picked{background:#7A6A55;}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.btn-cancel{padding:14px;border-radius:12px;font-size:14px;font-weight:700;background:#FBF5EB;color:#7A6A55;border:1.5px solid #E8C090;cursor:pointer;}
+.btn-confirm{padding:14px;border-radius:12px;font-size:14px;font-weight:700;background:#D4600A;color:#fff;border:none;cursor:pointer;}
+.btn-confirm:active,.btn-cancel:active{transform:scale(0.97);}
+
+/* ── DETAILS OVERLAY ── */
+.details-overlay{position:absolute;inset:0;background:rgba(42,18,4,0.85);z-index:200;display:none;flex-direction:column;}
+.details-overlay.show{display:flex;}
+.details-sheet{background:#FBF5EB;flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.details-header-bar{background:#fff;padding:14px 18px;border-bottom:1px solid #E8C090;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.details-order-num{font-size:18px;font-weight:800;color:#1A1A1A;}
+.details-order-dt{font-size:11px;color:#7A6A55;margin-top:2px;}
+.details-close-btn{width:32px;height:32px;border-radius:50%;background:#FBF5EB;border:1.5px solid #E8C090;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#7A6A55;font-size:15px;}
+.details-body{flex:1;overflow-y:auto;padding:14px 16px 20px;scrollbar-width:none;}
+.details-body::-webkit-scrollbar{display:none;}
+.section-card{background:#fff;border:1px solid #E8C090;border-radius:14px;padding:14px;margin-bottom:10px;}
+.sec-title{font-size:10px;color:#7A6A55;text-transform:uppercase;letter-spacing:0.5px;font-weight:700;margin-bottom:10px;}
+.customer-row{display:flex;align-items:center;justify-content:space-between;}
+.customer-info{display:flex;align-items:center;gap:10px;}
+.cust-avatar{width:36px;height:36px;border-radius:50%;background:#FEF0E7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#D4600A;flex-shrink:0;}
+.cust-name{font-size:14px;font-weight:700;color:#1A1A1A;}
+.cust-sub{font-size:11px;color:#7A6A55;margin-top:1px;}
+.call-btn{width:36px;height:36px;border-radius:50%;background:#E1F5EE;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;-webkit-tap-highlight-color:transparent;}
+.call-btn:active{transform:scale(0.92);}
+.item-row-d{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid #F2E8D4;}
+.item-row-d:last-child{border-bottom:none;}
+.item-left{display:flex;align-items:center;gap:8px;}
+.item-dot{width:6px;height:6px;border-radius:50%;background:#D4600A;flex-shrink:0;}
+.item-name-qty{font-size:13px;color:#1A1A1A;}
+.item-qty-badge{font-size:11px;color:#C2781A;font-weight:700;}
+.item-price{font-size:13px;color:#1A1A1A;font-weight:600;}
+.billing-row{display:flex;justify-content:space-between;padding:6px 0;}
+.billing-label{font-size:13px;color:#7A6A55;}
+.billing-val{font-size:13px;color:#1A1A1A;}
+.billing-divider{height:1px;background:#E8C090;margin:6px 0;}
+.billing-total-row{display:flex;justify-content:space-between;padding:8px 0 0;}
+.billing-total-label{font-size:14px;font-weight:700;color:#1A1A1A;}
+.billing-total-val{font-size:16px;font-weight:800;color:#D4600A;}
+.discount-val{color:#2B7A5E;}
+.special-text{font-size:13px;color:#C2781A;line-height:1.5;}
+.info-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #F2E8D4;}
+.info-row:last-child{border-bottom:none;}
+.info-label{font-size:12px;color:#7A6A55;}
+.info-val{font-size:12px;color:#1A1A1A;font-weight:600;}
+.details-actions{padding:12px 16px 16px;background:#fff;flex-shrink:0;border-top:1px solid #E8C090;}
+.btn-close-details{width:100%;padding:15px;border-radius:14px;background:#FBF5EB;border:1.5px solid #E8C090;color:#7A6A55;font-size:15px;font-weight:700;cursor:pointer;}
+
+/* ── CALL OVERLAY ── */
+.call-overlay{position:absolute;inset:0;background:rgba(42,18,4,0.9);z-index:300;display:none;align-items:center;justify-content:center;}
+.call-overlay.show{display:flex;}
+.call-sheet{background:#fff;border-radius:24px;width:80%;padding:28px 20px 24px;border:1px solid #E8C090;text-align:center;}
+.call-avatar{width:60px;height:60px;border-radius:50%;background:#FEF0E7;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#D4600A;margin:0 auto 12px;}
+.call-name{font-size:16px;font-weight:800;color:#1A1A1A;margin-bottom:4px;}
+.call-number{font-size:13px;color:#7A6A55;margin-bottom:24px;}
+.call-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.btn-call-go{padding:14px;border-radius:12px;background:#E1F5EE;color:#2B7A5E;font-size:14px;font-weight:700;border:none;cursor:pointer;}
+.btn-call-cancel{padding:14px;border-radius:12px;background:#FBF5EB;color:#7A6A55;font-size:14px;font-weight:700;border:1.5px solid #E8C090;cursor:pointer;}
+
+/* ── KITCHEN VIEW ── */
+.kv-wrap{flex:1;display:flex;flex-direction:column;overflow:hidden;padding:8px 12px 6px;background:#FBF5EB;gap:6px;}
+.kv-section-label{font-size:10px;color:#7A6A55;text-transform:uppercase;letter-spacing:0.6px;font-weight:700;margin-bottom:6px;padding:0 2px;}
+.ai-card{background:#fff;border:1.5px solid #E8C090;border-radius:14px;padding:9px 13px;flex-shrink:0;}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:#FEF0E7;border:1px solid #E8C090;border-radius:6px;padding:3px 8px;margin-bottom:6px;}
+.ai-badge-dot{width:6px;height:6px;border-radius:50%;background:#D4600A;animation:aiPulse 1.5s ease-in-out infinite;}
+@keyframes aiPulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.ai-badge-text{font-size:9px;color:#D4600A;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;}
+.ai-insight-text{font-size:12px;color:#1A1A1A;line-height:1.4;font-weight:500;}
+.ai-insight-tag{display:inline-block;font-size:10px;font-weight:800;margin-right:4px;}
+.tag-high{color:#C0392B;}.tag-shortage{color:#C2781A;}.tag-prep{color:#E07020;}.tag-info{color:#2563EB;}.tag-ok{color:#2B7A5E;}
+.ai-dots{display:flex;gap:5px;margin-top:8px;}
+.ai-dot{width:5px;height:5px;border-radius:50%;background:#E8C090;transition:background 0.3s;}
+.ai-dot.active{background:#D4600A;}
+.prep-card{background:#fff;border:1px solid #E8C090;border-radius:14px;padding:7px 13px 7px;min-height:0;display:flex;flex-direction:column;}
+.prep-updated{font-size:9px;color:#7A6A55;margin-bottom:3px;}
+.prep-rows{overflow:hidden;}
+.prep-row{display:flex;align-items:center;justify-content:space-between;padding:3px 0;border-bottom:1px solid #F2E8D4;}
+.prep-row:last-child{border-bottom:none;padding-bottom:0;}
+.prep-row:last-child{border-bottom:none;padding-bottom:0;}
+.prep-bar-wrap{flex:1;margin:0 8px;}
+.prep-bar-bg{background:#F2E8D4;border-radius:3px;height:4px;overflow:hidden;}
+.prep-bar-fill{height:100%;border-radius:3px;background:#D4600A;}
+.prep-name{font-size:12px;color:#1A1A1A;}
+.prep-count{font-size:12px;font-weight:800;color:#D4600A;min-width:24px;text-align:right;}
+
+.inv-card{background:#fff;border:1px solid #E8C090;border-radius:12px;padding:7px 12px;position:relative;flex-shrink:0;}
+.inv-sub-label{font-size:9px;color:#C0392B;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;}
+.inv-row{display:flex;align-items:center;justify-content:space-between;padding:3px 0;border-bottom:1px solid #F2E8D4;gap:4px;}
+.inv-row:last-child{border-bottom:none;}
+.inv-name{font-size:12px;color:#1A1A1A;flex:1;}
+.inv-stocks{display:flex;gap:10px;flex-shrink:0;}
+.inv-stock-line{font-size:10px;color:#7A6A55;white-space:nowrap;}
+.inv-stock-val{color:#C2781A;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="iphone-outer">
+  <div class="iphone-notch"></div>
+  <div class="iphone-screen">
+
+    <div class="app-header">
+      <div>
+        <div class="date-text" id="dateDisplay"></div>
+        <div class="time-text" id="timeDisplay"></div>
+      </div>
+      <div class="header-right">
+        <div>
+          <div class="manager-name">Ravi Kumar</div>
+          <div class="manager-role">Kitchen Manager</div>
+        </div>
+        <div class="avatar">RK</div>
+      </div>
+    </div>
+
+    <!-- ORDERS VIEW -->
+    <div id="viewOrders" style="display:flex;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="summary-strip">
+        <div class="summary-grid">
+          <div class="summary-card active" id="card-all" onclick="filterOrders('all',this)"><span class="summary-count" style="color:#D4600A" id="cnt-all">0</span><div class="summary-label">All</div></div>
+          <div class="summary-card" id="card-new" onclick="filterOrders('New Order',this)"><span class="summary-count count-new" id="cnt-new">0</span><div class="summary-label">New</div></div>
+          <div class="summary-card" id="card-preparing" onclick="filterOrders('Preparing',this)"><span class="summary-count count-prep" id="cnt-prep">0</span><div class="summary-label">Preparing</div></div>
+          <div class="summary-card" id="card-packed" onclick="filterOrders('Packed',this)"><span class="summary-count count-ready" id="cnt-ready">0</span><div class="summary-label">Ready</div></div>
+        </div>
+        <div class="filter-bar" id="filterBar" style="margin-top:8px">Showing: All Orders</div>
+      </div>
+      <div class="orders-scroll" id="ordersList"></div>
+    </div>
+
+    <!-- KITCHEN VIEW -->
+    <div id="viewKitchen" style="display:none;flex-direction:column;flex:1;overflow:hidden;">
+      <div class="kv-wrap">
+        <div>
+          <div class="kv-section-label">AI Insights</div>
+          <div class="ai-card">
+            <div class="ai-badge"><span class="ai-badge-dot"></span><span class="ai-badge-text">Live AI</span></div>
+            <div class="ai-insight-text" id="aiText"></div>
+            <div class="ai-dots" id="aiDots"></div>
+          </div>
+        </div>
+        <div>
+          <div class="kv-section-label">Prep Queue</div>
+          <div class="prep-card">
+            <div class="prep-updated">Updated 2 mins ago</div>
+            <div class="prep-rows" id="prepQueue"></div>
+          </div>
+        </div>
+        <div>
+          <div class="kv-section-label">Running Low</div>
+          <div class="inv-card" style="margin-bottom:6px">
+            <div class="inv-sub-label">🥬 Ingredients</div>
+            <div id="invIngredients"></div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-sub-label">📦 Packaging</div>
+            <div id="invPackaging"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-nav">
+      <div class="nav-tab active" id="tab-orders" onclick="switchTab('orders')"><span class="nav-icon">📋</span><span class="nav-label">Orders</span></div>
+      <div class="nav-tab" id="tab-kitchen" onclick="switchTab('kitchen')"><span class="nav-icon">🍳</span><span class="nav-label">Kitchen View</span></div>
+    </div>
+
+    <!-- STATUS MODAL -->
+    <div class="modal-overlay" id="statusModal">
+      <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title" id="statusModalTitle"></div>
+        <div class="modal-sub" id="statusModalSub"></div>
+        <div class="status-options" id="statusOptions"></div>
+        <div class="modal-btns">
+          <button class="btn-cancel" onclick="closeStatusModal()">Cancel</button>
+          <button class="btn-confirm" onclick="confirmStatus()">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DETAILS OVERLAY -->
+    <div class="details-overlay" id="detailsOverlay">
+      <div class="details-sheet">
+        <div class="details-header-bar">
+          <div><div class="details-order-num" id="d-orderNum"></div><div class="details-order-dt" id="d-orderDt"></div></div>
+          <button class="details-close-btn" onclick="closeDetailsModal()">✕</button>
+        </div>
+        <div class="details-body" id="detailsBody"></div>
+        <div class="details-actions"><button class="btn-close-details" onclick="closeDetailsModal()">Close</button></div>
+      </div>
+    </div>
+
+    <!-- CALL OVERLAY -->
+    <div class="call-overlay" id="callOverlay">
+      <div class="call-sheet">
+        <div class="call-avatar" id="callAvatar"></div>
+        <div class="call-name" id="callName"></div>
+        <div class="call-number" id="callNumber"></div>
+        <div class="call-btns">
+          <button class="btn-call-go" onclick="closeCallModal()">📞 Call</button>
+          <button class="btn-call-cancel" onclick="closeCallModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const STATUSES=['New Order','Preparing','Packed','Out for Delivery','Picked Up'];
+const PILL_CLASS={'New Order':'pill-new','Preparing':'pill-preparing','Packed':'pill-packed','Out for Delivery':'pill-out','Picked Up':'pill-picked'};
+const DOT_CLASS={'New Order':'dot-new','Preparing':'dot-prep','Packed':'dot-packed','Out for Delivery':'dot-out','Picked Up':'dot-picked'};
+const GST_RATE=0.05;
+const COUPON_MAP={'SAVE20':0.20,'FIRST50':50};
+
+const INSIGHTS=[
+  {tag:'HIGH DEMAND',cls:'tag-high',text:'Rice demand expected to spike between 8 PM – 9 PM. Start pre-cooking now.'},
+  {tag:'SHORTAGE RISK',cls:'tag-shortage',text:'Only enough containers for 18 more orders. Restock packaging urgently.'},
+  {tag:'PREP DELAY',cls:'tag-prep',text:'High roti load expected in the next 20 mins. Assign extra hands to tawa.'},
+  {tag:'INFO',cls:'tag-info',text:'Order volume is 32% higher than last Tuesday. Peak window: 1 PM – 2 PM.'},
+  {tag:'OK',cls:'tag-ok',text:'Paneer Curry prep is on track. All active orders within SLA.'},
+  {tag:'SHORTAGE RISK',cls:'tag-shortage',text:'Curd stock will last only 9 more servings. Reorder or substitute now.'},
+  {tag:'HIGH DEMAND',cls:'tag-high',text:'Biryani orders trending up. Pre-portion 20 extra rice servings.'},
+];
+
+const PREP_QUEUE=[
+  {name:'Rotis',count:24},{name:'Rice Portions',count:18},{name:'Dal Portions',count:16},
+  {name:'Butter Chicken',count:12},{name:'Curd Cups',count:9},{name:'Chutney Cups',count:6},
+];
+
+const INV_INGREDIENTS=[
+  {name:'Paneer',stock:'1.2 kg',req:'2.0 kg'},
+  {name:'Curd',stock:'900 g',req:'1.5 kg'},
+];
+
+const INV_PACKAGING=[
+  {name:'500ml Containers',stock:'18 pcs',req:'35 pcs'},
+  {name:'Paper Bags',stock:'22 pcs',req:'30 pcs'},
+];
+
+let aiIndex=0;
+
+function renderAI(){
+  const dots=document.getElementById('aiDots');
+  dots.innerHTML=INSIGHTS.map((_,i)=>`<div class="ai-dot${i===aiIndex?' active':''}"></div>`).join('');
+  const t=INSIGHTS[aiIndex];
+  document.getElementById('aiText').innerHTML=`<span class="ai-insight-tag ${t.cls}">${t.tag}:</span> ${t.text}`;
+}
+
+function rotateAI(){aiIndex=(aiIndex+1)%INSIGHTS.length;renderAI();}
+
+function renderPrepQueue(){
+  const max=PREP_QUEUE[0].count;
+  document.getElementById('prepQueue').innerHTML=PREP_QUEUE.map(p=>`
+    <div class="prep-row">
+      <span class="prep-name">${p.name}</span>
+      <div class="prep-bar-wrap"><div class="prep-bar-bg"><div class="prep-bar-fill" style="width:${Math.round((p.count/max)*100)}%"></div></div></div>
+      <span class="prep-count">${p.count}</span>
+    </div>`).join('');
+}
+
+function renderInventory(){
+  document.getElementById('invIngredients').innerHTML=INV_INGREDIENTS.map(it=>`
+    <div class="inv-row">
+      <span class="inv-name">${it.name}</span>
+      <div class="inv-stocks">
+        <span class="inv-stock-line">Stock: <span class="inv-stock-val">${it.stock}</span></span>
+        <span class="inv-stock-line">Need: <span class="inv-stock-val">${it.req}</span></span>
+      </div>
+    </div>`).join('');
+  document.getElementById('invPackaging').innerHTML=INV_PACKAGING.map(it=>`
+    <div class="inv-row">
+      <span class="inv-name">${it.name}</span>
+      <div class="inv-stocks">
+        <span class="inv-stock-line">Stock: <span class="inv-stock-val">${it.stock}</span></span>
+        <span class="inv-stock-line">Need: <span class="inv-stock-val">${it.req}</span></span>
+      </div>
+    </div>`).join('');
+}
+
+function showInvModal(type){
+  const data=type==='ingredients'?INV_INGREDIENTS:INV_PACKAGING;
+  const title=type==='ingredients'?'🥬 Ingredients Running Low':'📦 Packaging Running Low';
+  const ov=document.createElement('div');
+  ov.style.cssText='position:absolute;inset:0;background:rgba(42,18,4,0.75);z-index:400;display:flex;align-items:flex-end;';
+  ov.innerHTML=`<div style="background:#fff;border-radius:24px 24px 0 0;width:100%;padding:16px 20px 32px;border-top:1px solid #E8C090;">
+    <div style="width:36px;height:4px;background:#E8C090;border-radius:2px;margin:0 auto 14px;"></div>
+    <div style="font-size:14px;font-weight:800;color:#1A1A1A;margin-bottom:12px;">${title}</div>
+    ${data.map(it=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #F2E8D4;">
+      <span style="font-size:13px;color:#1A1A1A;font-weight:600;">${it.name}</span>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:#7A6A55;">Stock: <span style="color:#C0392B;font-weight:700;">${it.stock}</span></div>
+        <div style="font-size:11px;color:#7A6A55;">Need: <span style="color:#C2781A;font-weight:700;">${it.req}</span></div>
+      </div>
+    </div>`).join('')}
+    <button onclick="this.closest('[style]').remove()" style="width:100%;margin-top:16px;padding:13px;border-radius:12px;background:#FBF5EB;border:1.5px solid #E8C090;color:#7A6A55;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;">Close</button>
+  </div>`;
+  document.querySelector('.iphone-screen').appendChild(ov);
+  ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});
+}
+
+let orders=[
+  {key:0,id:'#241',status:'Preparing',items:[{n:'Paneer Curry',q:2,p:280},{n:'Roti',q:4,p:20},{n:'Curd',q:1,p:40}],slaRemaining:90,customer:{name:'Ananya Sharma',phone:'98765 43210'},dt:'Today, 12:32 PM',special:'Less spicy, no onions',delivery:'Delivery',payment:'Paid Online',coupon:'SAVE20'},
+  {key:1,id:'#238',status:'New Order',items:[{n:'Dal Tadka',q:1,p:160},{n:'Jeera Rice',q:2,p:120}],slaRemaining:600,customer:{name:'Rohan Mehta',phone:'91234 56789'},dt:'Today, 12:28 PM',special:'',delivery:'Pickup',payment:'Cash on Delivery',coupon:''},
+  {key:2,id:'#239',status:'Preparing',items:[{n:'Butter Chicken',q:2,p:320},{n:'Garlic Naan',q:3,p:45}],slaRemaining:120,customer:{name:'Priya Nair',phone:'87654 32109'},dt:'Today, 12:30 PM',special:'Extra gravy',delivery:'Delivery',payment:'Paid Online',coupon:'FIRST50'},
+  {key:3,id:'#235',status:'Packed',items:[{n:'Veg Biryani',q:1,p:220},{n:'Raita',q:1,p:50}],slaRemaining:900,customer:{name:'Karan Singh',phone:'99887 76655'},dt:'Today, 12:15 PM',special:'',delivery:'Pickup',payment:'UPI',coupon:''},
+  {key:4,id:'#240',status:'New Order',items:[{n:'Masala Dosa',q:2,p:130},{n:'Sambhar',q:1,p:40},{n:'Chutney',q:2,p:20}],slaRemaining:480,customer:{name:'Divya Reddy',phone:'88776 65544'},dt:'Today, 12:26 PM',special:'Extra sambhar on the side',delivery:'Delivery',payment:'Paid Online',coupon:''},
+  {key:5,id:'#237',status:'Preparing',items:[{n:'Chole Bhature',q:2,p:180}],slaRemaining:180,customer:{name:'Amit Joshi',phone:'77665 54433'},dt:'Today, 12:24 PM',special:'',delivery:'Delivery',payment:'Cash on Delivery',coupon:'SAVE20'},
+  {key:6,id:'#236',status:'Out for Delivery',items:[{n:'Paneer Tikka',q:1,p:260},{n:'Lassi',q:2,p:80}],slaRemaining:0,customer:{name:'Sneha Iyer',phone:'66554 43322'},dt:'Today, 12:10 PM',special:'',delivery:'Delivery',payment:'UPI',coupon:''},
+  {key:7,id:'#234',status:'Packed',items:[{n:'Fish Curry',q:1,p:300},{n:'Steamed Rice',q:2,p:90}],slaRemaining:900,customer:{name:'Rahul Das',phone:'55443 32211'},dt:'Today, 12:05 PM',special:'No coconut milk',delivery:'Pickup',payment:'Paid Online',coupon:''},
+];
+
+let currentFilter='all',statusModalOrder=null,selectedNewStatus=null;
+
+function isNearSla(o){return o.slaRemaining<=120&&!['Packed','Out for Delivery','Picked Up'].includes(o.status);}
+function isVisible(o){return !['Out for Delivery','Picked Up'].includes(o.status);}
+function formatItems(items){return items.map(it=>it.q>1?`${it.n} (${it.q})`:it.n).join(' · ');}
+function formatSla(sec,status){
+  if(['Packed','Out for Delivery','Picked Up'].includes(status))return '';
+  if(sec<=0)return '⚠ Overdue';
+  const m=Math.floor(sec/60),s=sec%60;
+  return m===0?`${s}s left`:`${m}m${s>0?' '+s+'s':''} left`;
+}
+function getSlaClass(sec){return sec<=0?'danger':sec<=120?'danger':sec<=300?'warning':'safe';}
+function sortOrders(list){return [...list].sort((a,b)=>{const aU=isNearSla(a)?0:1,bU=isNearSla(b)?0:1;if(aU!==bU)return aU-bU;return a.slaRemaining-b.slaRemaining;});}
+function getFiltered(){
+  const visible=orders.filter(isVisible);
+  if(currentFilter==='all')return sortOrders(visible);
+  return sortOrders(visible.filter(o=>o.status===currentFilter));
+}
+function updateCounts(){
+  const visible=orders.filter(isVisible);
+  if(document.getElementById('cnt-all'))document.getElementById('cnt-all').textContent=visible.length;
+  document.getElementById('cnt-new').textContent=visible.filter(o=>o.status==='New Order').length;
+  document.getElementById('cnt-prep').textContent=visible.filter(o=>o.status==='Preparing').length;
+  document.getElementById('cnt-ready').textContent=visible.filter(o=>o.status==='Packed').length;
+}
+function clearFilter(){
+  currentFilter='all';
+  document.querySelectorAll('.summary-card').forEach(c=>c.classList.remove('active','active-red'));
+  document.getElementById('card-all').classList.add('active');
+  document.getElementById('filterBar').textContent='Showing: All Orders';
+  document.getElementById('ordersList').innerHTML='';
+  renderOrders();
+}
+function renderOrders(){
+  updateCounts();
+  const list=getFiltered();
+  const el=document.getElementById('ordersList');
+  if(list.length===0){el.innerHTML='<div style="text-align:center;padding:40px 20px;color:#C4A06A;font-size:13px;font-weight:600;">No orders in this category</div>';return;}
+  const allKeys=new Set(list.map(o=>'oc-'+o.key));
+  el.querySelectorAll('.order-card').forEach(c=>{c.style.display=allKeys.has(c.id)?'':'none';});
+  list.forEach(order=>{
+    let card=document.getElementById('oc-'+order.key);
+    const near=isNearSla(order),slaText=formatSla(order.slaRemaining,order.status),slaClass=getSlaClass(order.slaRemaining);
+    if(!card){card=document.createElement('div');card.id='oc-'+order.key;card.className='order-card';el.appendChild(card);}
+    card.className='order-card'+(near?' sla-urgent sla-pulse':'');
+    card.onclick=()=>openDetailsModal(order.key);
+    card.innerHTML=`<div class="card-top"><span class="order-num">${order.id}</span><button class="status-pill ${PILL_CLASS[order.status]||'pill-new'}" onclick="(function(e){e.stopPropagation();openStatusModal(${order.key});})(event)">${order.status}</button></div><div class="card-mid"><div class="items-text">${formatItems(order.items)}</div><div class="sla-display ${slaClass}">${slaText}</div></div>`;
+  });
+  const orderMap={};list.forEach((o,i)=>{orderMap['oc-'+o.key]=i;});
+  const cards=Array.from(el.querySelectorAll('.order-card')).filter(c=>c.style.display!=='none');
+  cards.sort((a,b)=>(orderMap[a.id]??99)-(orderMap[b.id]??99));
+  cards.forEach(c=>el.appendChild(c));
+}
+function filterOrders(filter,el){
+  if(currentFilter===filter){clearFilter();return;}
+  currentFilter=filter;
+  document.querySelectorAll('.summary-card').forEach(c=>c.classList.remove('active','active-red'));
+  const labels={'all':'Showing: All Orders','New Order':'Showing: New Orders','Preparing':'Showing: Preparing','Packed':'Showing: Ready'};
+  document.getElementById('filterBar').textContent=labels[filter]||'';
+  el.classList.add('active');
+  document.getElementById('ordersList').innerHTML='';
+  renderOrders();
+}
+function openStatusModal(key){
+  statusModalOrder=orders.find(o=>o.key===key);selectedNewStatus=statusModalOrder.status;
+  document.getElementById('statusModalTitle').textContent='Update '+statusModalOrder.id;
+  document.getElementById('statusModalSub').textContent='Current: '+statusModalOrder.status;
+  document.getElementById('statusOptions').innerHTML=STATUSES.map(s=>`<div class="status-option ${s===selectedNewStatus?'selected':''}" onclick="selectStatus('${s}',this)"><div class="status-dot ${DOT_CLASS[s]}"></div><span class="status-option-text">${s}</span></div>`).join('');
+  document.getElementById('statusModal').classList.add('show');
+}
+function selectStatus(s,el){selectedNewStatus=s;document.querySelectorAll('.status-option').forEach(o=>o.classList.remove('selected'));el.classList.add('selected');}
+function confirmStatus(){if(!statusModalOrder||!selectedNewStatus)return;const o=orders.find(o=>o.key===statusModalOrder.key);if(o)o.status=selectedNewStatus;closeStatusModal();document.getElementById('ordersList').innerHTML='';renderOrders();}
+function closeStatusModal(){document.getElementById('statusModal').classList.remove('show');statusModalOrder=null;}
+function openDetailsModal(key){
+  const order=orders.find(o=>o.key===key);if(!order)return;
+  const subtotal=order.items.reduce((s,it)=>s+(it.p*it.q),0);
+  const gst=Math.round(subtotal*GST_RATE);
+  let couponDiscount=0;
+  if(order.coupon&&COUPON_MAP[order.coupon]){const cv=COUPON_MAP[order.coupon];couponDiscount=cv<1?Math.round(subtotal*cv):cv;}
+  const total=subtotal+gst-couponDiscount;
+  const initials=order.customer.name.split(' ').map(w=>w[0]).join('').slice(0,2);
+  document.getElementById('d-orderNum').textContent='Order '+order.id;
+  document.getElementById('d-orderDt').textContent=order.dt;
+  document.getElementById('detailsBody').innerHTML=`
+    <div class="section-card"><div class="sec-title">Customer</div><div class="customer-row"><div class="customer-info"><div class="cust-avatar">${initials}</div><div><div class="cust-name">${order.customer.name}</div><div class="cust-sub">${order.customer.phone}</div></div></div><button class="call-btn" onclick="openCallModal(${key})">📞</button></div></div>
+    <div class="section-card"><div class="sec-title">Items</div>${order.items.map(it=>`<div class="item-row-d"><div class="item-left"><div class="item-dot"></div><span class="item-name-qty">${it.n} <span class="item-qty-badge">×${it.q}</span></span></div><span class="item-price">₹${it.p*it.q}</span></div>`).join('')}</div>
+    <div class="section-card"><div class="sec-title">Billing</div><div class="billing-row"><span class="billing-label">Subtotal</span><span class="billing-val">₹${subtotal}</span></div><div class="billing-row"><span class="billing-label">GST (5%)</span><span class="billing-val">₹${gst}</span></div>${order.coupon?`<div class="billing-row"><span class="billing-label">Coupon (${order.coupon})</span><span class="billing-val discount-val">−₹${couponDiscount}</span></div>`:''}<div class="billing-divider"></div><div class="billing-total-row"><span class="billing-total-label">Total</span><span class="billing-total-val">₹${total}</span></div></div>
+    ${order.special?`<div class="section-card"><div class="sec-title">Special Instructions</div><div class="special-text">💬 ${order.special}</div></div>`:''}
+    <div class="section-card"><div class="sec-title">Additional Info</div><div class="info-row"><span class="info-label">Order Type</span><span class="info-val">${order.delivery}</span></div><div class="info-row"><span class="info-label">Payment</span><span class="info-val">${order.payment}</span></div><div class="info-row"><span class="info-label">Status</span><span class="info-val">${order.status}</span></div></div>`;
+  document.getElementById('detailsOverlay').classList.add('show');
+}
+function closeDetailsModal(){document.getElementById('detailsOverlay').classList.remove('show');}
+function openCallModal(key){
+  const order=orders.find(o=>o.key===key);if(!order)return;
+  const initials=order.customer.name.split(' ').map(w=>w[0]).join('').slice(0,2);
+  document.getElementById('callAvatar').textContent=initials;
+  document.getElementById('callName').textContent=order.customer.name;
+  document.getElementById('callNumber').textContent=order.customer.phone;
+  document.getElementById('callOverlay').classList.add('show');
+}
+function closeCallModal(){document.getElementById('callOverlay').classList.remove('show');}
+function switchTab(tab){
+  document.getElementById('viewOrders').style.display=tab==='orders'?'flex':'none';
+  document.getElementById('viewKitchen').style.display=tab==='kitchen'?'flex':'none';
+  document.getElementById('tab-orders').classList.toggle('active',tab==='orders');
+  document.getElementById('tab-kitchen').classList.toggle('active',tab==='kitchen');
+}
+function updateClock(){
+  const now=new Date();
+  const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('dateDisplay').textContent=`${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]}`;
+  let h=now.getHours(),m=now.getMinutes();const ampm=h>=12?'PM':'AM';h=h%12||12;
+  document.getElementById('timeDisplay').textContent=`${h}:${String(m).padStart(2,'0')} ${ampm}`;
+}
+function tickSLA(){orders.filter(o=>isVisible(o)).forEach(o=>{if(isNearSla(o)&&o.slaRemaining>0)o.slaRemaining--;});renderOrders();}
+
+renderAI();renderPrepQueue();renderInventory();
+setInterval(rotateAI,5000);
+updateClock();setInterval(updateClock,1000);
+renderOrders();setInterval(tickSLA,1000);
+document.getElementById('statusModal').addEventListener('click',function(e){if(e.target===this)closeStatusModal();});
+document.getElementById('detailsOverlay').addEventListener('click',function(e){if(e.target===this)closeDetailsModal();});
+
+// ── NEW ORDER NOTIFICATION (10s delay) ─────────────────────
+setTimeout(function(){
+  // Add new order to data
+  const newOrder={
+    key:99,id:'#248',status:'New Order',
+    items:[{n:'Butter Chicken',q:1,p:320},{n:'Garlic Naan',q:2,p:45},{n:'Raita',q:1,p:50}],
+    slaRemaining:720,
+    customer:{name:'Meera Pillai',phone:'98112 34567'},
+    dt:'Today, '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),
+    special:'Extra gravy please',delivery:'Delivery',payment:'Paid Online',coupon:''
+  };
+  orders.unshift(newOrder);
+
+  // Toast notification
+  const toast=document.createElement('div');
+  toast.style.cssText='position:absolute;top:58px;left:12px;right:12px;background:#1A1A1A;border-radius:12px;padding:11px 14px;display:flex;align-items:center;gap:10px;z-index:500;box-shadow:0 4px 20px rgba(0,0,0,.25);animation:slideDown .3s ease-out;';
+  toast.innerHTML=
+    '<div style="width:32px;height:32px;border-radius:50%;background:#D4600A;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;">🔔</div>'+
+    '<div style="flex:1"><div style="font-size:12px;font-weight:700;color:#fff;">New Order Received</div><div style="font-size:11px;color:rgba(255,255,255,.65);margin-top:1px;">#248 · Butter Chicken · Garlic Naan · Raita</div></div>'+
+    '<button onclick="this.parentNode.remove()" style="background:none;border:none;color:rgba(255,255,255,.5);font-size:16px;cursor:pointer;padding:0 2px;line-height:1;">×</button>';
+  document.querySelector('.iphone-screen').appendChild(toast);
+
+  // Add slide-down animation
+  if(!document.getElementById('toast-style')){
+    const st=document.createElement('style');
+    st.id='toast-style';
+    st.textContent='@keyframes slideDown{from{transform:translateY(-20px);opacity:0;}to{transform:translateY(0);opacity:1;}}@keyframes newCardPulse{0%,100%{background:#fff;}20%,60%{background:#FEF0E7;}}';
+    document.head.appendChild(st);
+  }
+
+  // Re-render and highlight
+  document.getElementById('ordersList').innerHTML='';
+  renderOrders();
+
+  // Pulse the new card
+  setTimeout(function(){
+    const card=document.getElementById('oc-99');
+    if(card){
+      card.style.animation='newCardPulse 1.2s ease-in-out 3';
+      card.style.borderColor='#D4600A';
+      setTimeout(function(){card.style.borderColor='';card.style.animation='';},3600);
+    }
+  },100);
+
+  // Auto-dismiss toast after 4s
+  setTimeout(function(){if(toast.parentNode)toast.remove();},4000);
+},10000);
+</script>
+</body>
+</html>
